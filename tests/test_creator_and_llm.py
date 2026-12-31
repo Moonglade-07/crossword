@@ -1,4 +1,4 @@
-"""Tests for creator candidate validation, fact-checking, and quota/503 LLM behavior."""
+"""Tests for creator per-topic generation, validation, editor pass, and quota behavior."""
 
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ def _sample_articles() -> list[dict[str, str]]:
             "published_date": "2026-12-20",
             "body": (
                 "Kylian Mbappé struck twice at the stadium while the BBC and UEFA watched. "
-                "The striker celebrated a dramatic victory in the Madrid derby before fans cheered."
+                "The striker celebrated a dramatic victory before Anthony Barry watched from the stands."
             ),
             "topic": "sports",
         },
@@ -46,90 +46,106 @@ def _sample_articles() -> list[dict[str, str]]:
             "published_date": "2026-12-20",
             "body": (
                 "Regulators reviewed the airline deal after months of negotiations in the House of Lords "
-                "concerning annual spending and passenger fares."
+                "concerning annual spending and passenger fares across Wessex Water routes."
             ),
             "topic": "current_affairs",
         },
     ]
 
 
-def test_creator_validation_and_factcheck_models():
+def test_creator_per_topic_validation_and_strict_editor_pass():
     articles = _sample_articles()
 
-    fake_gen = {
+    sports_batch = {
         "candidates": [
-            # Valid headline answer with accent folding (Mbappé -> MBAPPE)
-            {"answer": "MBAPPE", "clue": "French forward who scored twice for Madrid", "article_id": "A00"},
-            # Valid body-only answer
-            {"answer": "STRIKER", "clue": "Attacking footballer who netted two goals", "article_id": "A00"},
-            # Reject: unknown article_id
-            {"answer": "VICTORY", "clue": "Sweet triumph in the Spanish capital", "article_id": "A99"},
-            # Reject: too short (<3)
-            {"answer": "IN", "clue": "Short preposition", "article_id": "A00"},
-            # Reject: joined multi-word phrase (not a whole word in article)
-            {"answer": "HOUSELORDS", "clue": "Upper legislative chamber in London", "article_id": "A02"},
+            # Valid common headline word
+            {"answer": "DERBY", "clue": "Local football rivalry won by Real Madrid", "article_id": "A00", "word_type": "common"},
+            # Valid common body word
+            {"answer": "STRIKER", "clue": "Forward footballer who netted two winning goals", "article_id": "A00", "word_type": "common"},
+            # Valid widely known name (accent-folded Mbappé -> MBAPPE)
+            {"answer": "MBAPPE", "clue": "French forward who scored twice for Madrid", "article_id": "A00", "word_type": "name"},
+            # Reject: split-name clue continuing partner name ('Barry ...' for ANTHONY)
+            {"answer": "ANTHONY", "clue": "Barry watched the match from the stands", "article_id": "A00", "word_type": "name"},
+            # Reject: clue over 12 words
+            {"answer": "STADIUM", "clue": "The very large sports venue where the famous French forward scored twice today", "article_id": "A00", "word_type": "common"},
             # Reject: all-caps acronym
-            {"answer": "BBC", "clue": "British public broadcaster", "article_id": "A00"},
-            # Reject: known Title-Case acronym
-            {"answer": "UEFA", "clue": "European football governing body", "article_id": "A00"},
+            {"answer": "BBC", "clue": "British public television and radio broadcaster", "article_id": "A00", "word_type": "name"},
+            # Reject: Title-Case acronym
+            {"answer": "UEFA", "clue": "European football governing association", "article_id": "A00", "word_type": "name"},
+        ]
+    }
+    ent_batch = {
+        "candidates": [
+            # Valid common word
+            {"answer": "ARENA", "clue": "Large concert venue hosting five extra dates", "article_id": "A01", "word_type": "common"},
             # Reject: clue contains inflected form of answer ('singing' vs SINGER)
-            {"answer": "SINGER", "clue": "Artist known for singing live at arenas", "article_id": "A01"},
-            # Reject: clue contains answer directly (check_puzzle rule)
-            {"answer": "ALBUM", "clue": "Eleven-track album dropped at midnight", "article_id": "A01"},
-            # Valid entertainment word
-            {"answer": "ARENA", "clue": "Large venue booked for five extra shows", "article_id": "A01"},
-            # Valid current_affairs headline word (will fail fact-check as unsupported/ambiguous)
-            {"answer": "BUDGET", "clue": "Secret military defense package", "article_id": "A02"},
-            # Valid current_affairs headline word
-            {"answer": "MERGER", "clue": "Deal combining two competing carriers", "article_id": "A02"},
-            # Reject: duplicate answer
-            {"answer": "MERGER", "clue": "Another clue for the same airline deal", "article_id": "A02"},
+            {"answer": "SINGER", "clue": "Artist known for singing live on stage", "article_id": "A01", "word_type": "common"},
+            # Reject: clue contains answer directly
+            {"answer": "ALBUM", "clue": "Eleven-track album released at midnight", "article_id": "A01", "word_type": "common"},
+        ]
+    }
+    ca_batch = {
+        "candidates": [
+            # Valid common headline word
+            {"answer": "MERGER", "clue": "Corporate deal combining two rival airlines", "article_id": "A02", "word_type": "common"},
+            # Valid common headline word (will be dropped by editor for score < 4)
+            {"answer": "BUDGET", "clue": "Secret military defense spending plan", "article_id": "A02", "word_type": "common"},
+            # Reject: split proper-noun clue ('Water ...' for WESSEX)
+            {"answer": "WESSEX", "clue": "Water routes reviewed during airline talks", "article_id": "A02", "word_type": "name"},
+            # Reject: joined multi-word phrase
+            {"answer": "HOUSELORDS", "clue": "Upper legislative chamber in London", "article_id": "A02", "word_type": "name"},
         ]
     }
 
-    # Code-valid indices in order: 0=MBAPPE, 1=STRIKER, 2=ARENA, 3=BUDGET, 4=MERGER
-    fake_factcheck = {
-        "results": [
-            {"index": 0, "supported": True, "unambiguous": True, "valid_single_word_or_surname": True, "reason": "Supported"},
-            {"index": 1, "supported": True, "unambiguous": True, "valid_single_word_or_surname": True, "reason": "Supported"},
-            {"index": 2, "supported": True, "unambiguous": True, "valid_single_word_or_surname": True, "reason": "Supported"},
-            {"index": 3, "supported": False, "unambiguous": True, "valid_single_word_or_surname": True, "reason": "Not military"},
-            {"index": 4, "supported": True, "unambiguous": True, "valid_single_word_or_surname": True, "reason": "Supported"},
+    # Surviving code-valid indices: 0=DERBY, 1=STRIKER, 2=MBAPPE, 3=ARENA, 4=MERGER, 5=BUDGET
+    editor_batch = {
+        "reviews": [
+            {"index": 0, "true_to_article": True, "single_clear_answer": True, "reads_naturally": True, "word_type": "common", "widely_known_name": True, "fairness": 5, "enjoyment": 4, "reason": "Crisp clue"},
+            {"index": 1, "true_to_article": True, "single_clear_answer": True, "reads_naturally": True, "word_type": "common", "widely_known_name": True, "fairness": 4, "enjoyment": 4, "reason": "Clear definition"},
+            {"index": 2, "true_to_article": True, "single_clear_answer": True, "reads_naturally": True, "word_type": "name", "widely_known_name": True, "fairness": 5, "enjoyment": 5, "reason": "Famous player"},
+            {"index": 3, "true_to_article": True, "single_clear_answer": True, "reads_naturally": True, "word_type": "common", "widely_known_name": True, "fairness": 4, "enjoyment": 4, "reason": "Good common word"},
+            {"index": 4, "true_to_article": True, "single_clear_answer": True, "reads_naturally": True, "word_type": "common", "widely_known_name": True, "fairness": 5, "enjoyment": 5, "reason": "Strong clue"},
+            {"index": 5, "true_to_article": False, "single_clear_answer": True, "reads_naturally": True, "word_type": "common", "widely_known_name": True, "fairness": 2, "enjoyment": 3, "reason": "Not a military plan"},
         ]
     }
 
     calls = []
 
     def fake_llm_call(**kwargs):
-        calls.append((kwargs["model"], kwargs["sample_id"]))
-        if str(kwargs["sample_id"]).startswith("candidates-"):
-            return fake_gen
-        assert str(kwargs["sample_id"]).startswith("factcheck-")
-        return fake_factcheck
+        sid = str(kwargs["sample_id"])
+        calls.append((kwargs["model"], sid))
+        if sid.endswith("-sports"):
+            return sports_batch
+        if sid.endswith("-entertainment"):
+            return ent_batch
+        if sid.endswith("-current_affairs"):
+            return ca_batch
+        assert sid.startswith("editor-")
+        return editor_batch
 
     with patch("engine.creator.llm.generate_json", side_effect=fake_llm_call):
         res = creator.generate_candidates("2026-12-20", articles=articles)
 
     assert calls == [
-        (config.CREATOR_MODEL, "candidates-2026-12-20"),
-        (config.PLAYER_MODEL, "factcheck-2026-12-20"),
+        (config.CREATOR_MODEL, "candidates-2026-12-20-sports"),
+        (config.CREATOR_MODEL, "candidates-2026-12-20-entertainment"),
+        (config.CREATOR_MODEL, "candidates-2026-12-20-current_affairs"),
+        (config.PLAYER_MODEL, "editor-2026-12-20"),
     ]
 
     answers = [c["answer"] for c in res["candidates"]]
-    assert answers == ["MBAPPE", "STRIKER", "ARENA", "MERGER"]
+    assert answers == ["DERBY", "STRIKER", "MBAPPE", "ARENA", "MERGER"]
 
     by_ans = {c["answer"]: c for c in res["candidates"]}
-    assert by_ans["MBAPPE"]["answer_in_headline"] is True
-    assert by_ans["MBAPPE"]["topic"] == "sports"
-    assert by_ans["MBAPPE"]["title"] == articles[0]["headline"]
+    assert by_ans["DERBY"]["word_type"] == "common"
+    assert by_ans["DERBY"]["answer_in_headline"] is True
     assert by_ans["STRIKER"]["answer_in_headline"] is False
-    assert by_ans["ARENA"]["answer_in_headline"] is False
-    assert by_ans["MERGER"]["answer_in_headline"] is True
+    assert by_ans["MBAPPE"]["word_type"] == "name"
 
     stats = res["stats"]
     assert stats["code_rejected"] == 8
-    assert stats["factcheck_rejected"] == 1
-    assert stats["factcheck_rejection_reasons"] == {"unsupported": 1}
+    assert stats["editor_rejected"] == 1
+    assert len(stats["rejection_examples"]) == 9
 
 
 def test_quota_limits_and_503_retry_cap():
@@ -166,12 +182,10 @@ def test_quota_limits_and_503_retry_cap():
                         use_cache=False,
                     )
 
-            # 1 initial call + 2 retries = 3 total attempts, all counted in persistent daily usage!
             assert fake_client.models.generate_content.call_count == 3
             assert mock_sleep.call_count == 2
             assert llm.get_daily_usage(config.CREATOR_MODEL) == 3
 
-            # Subsequent call reloads persistent usage.json cleanly
             saved_usage = json.loads((tmp_path / "usage.json").read_text(encoding="utf-8"))
             assert saved_usage[llm._quota_day_str()][config.CREATOR_MODEL] == 3
 
