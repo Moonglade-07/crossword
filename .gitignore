@@ -1,0 +1,17 @@
+# Environment secrets
+.env
+
+# Fetched news articles and generated data
+data/
+
+# Disk cache and quota tracking
+cache/
+.cache/
+
+# Python artifacts and virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
