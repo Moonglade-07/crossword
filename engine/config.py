@@ -42,6 +42,7 @@ LLM_CACHE_DIR: Path = CACHE_DIR / "llm"
 LLM_USAGE_FILE: Path = CACHE_DIR / "usage.json"
 RUNS_DIR: Path = PROJECT_ROOT / "runs"
 RUNS_BUILD_DIR: Path = RUNS_DIR / "build"
+RUNS_PLAY_DIR: Path = RUNS_DIR / "play"
 QUOTA_TIMEZONE: str = "America/Los_Angeles"
 
 

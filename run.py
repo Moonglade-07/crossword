@@ -10,7 +10,8 @@ from datetime import date
 
 from pydantic import BaseModel
 
-from engine import config, creator, grid, llm, news
+import check_puzzle
+from engine import config, creator, grid, llm, news, play
 
 
 class CheckResponse(BaseModel):
@@ -192,6 +193,51 @@ def _cmd_build(date_str: str) -> int:
     return 0
 
 
+def _cmd_play(date_str: str) -> int:
+    try:
+        normalized_date = date.fromisoformat(date_str).isoformat()
+    except ValueError:
+        print(f"ERROR: Invalid date '{date_str}'. Expected YYYY-MM-DD.", file=sys.stderr)
+        return 1
+
+    build_path = config.RUNS_BUILD_DIR / f"{normalized_date}.json"
+    if not build_path.exists():
+        print(
+            f"ERROR: Built puzzle not found at {build_path}. Run 'python run.py build {normalized_date}' first.",
+            file=sys.stderr,
+        )
+        return 1
+
+    puzzle = json.loads(build_path.read_text(encoding="utf-8"))
+    news_path = news.get_news_path(normalized_date)
+    if news_path.exists():
+        articles = news.load_news(normalized_date)
+    else:
+        print(f"News file missing for {normalized_date}; fetching from Guardian...", flush=True)
+        articles = news.fetch_news(normalized_date)
+
+    played = play.play_puzzle(puzzle, articles=articles, verbose=True)
+
+    output_path = config.RUNS_PLAY_DIR / f"{normalized_date}.json"
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = output_path.with_name(f".{output_path.name}.tmp")
+    tmp_path.write_text(json.dumps(played, indent=2, ensure_ascii=False), encoding="utf-8")
+    tmp_path.replace(output_path)
+
+    print(
+        f"\nSaved play results to {output_path}\n"
+        f"  player_model : {played['player_model']}\n"
+        f"  player_sha256: {played['player_sha256']}"
+    )
+    print(f"Call counter summary: {llm.get_call_counts()}")
+
+    errs = check_puzzle.check(played)
+    print(f"\ncheck_puzzle: {'FAIL' if errs else 'PASS'} {output_path}")
+    for err in errs:
+        print(f"  - {err}")
+    return 1 if errs else 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="News Crossword Engine CLI")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -203,6 +249,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     build_parser_cmd = subparsers.add_parser("build", help="Build a 9x9 crossword for YYYY-MM-DD")
     build_parser_cmd.add_argument("date", help="Date to build in YYYY-MM-DD format")
+
+    play_parser_cmd = subparsers.add_parser("play", help="Play built puzzle for YYYY-MM-DD with all personas")
+    play_parser_cmd.add_argument("date", help="Date to play in YYYY-MM-DD format")
     return parser
 
 
@@ -217,6 +266,8 @@ def main(argv: list[str] | None = None) -> int:
             return _cmd_fetch(args.date)
         if args.command == "build":
             return _cmd_build(args.date)
+        if args.command == "play":
+            return _cmd_play(args.date)
     except (llm.LLMError, news.NewsFetchError, grid.GridBuildError, ValueError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
