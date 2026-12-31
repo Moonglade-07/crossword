@@ -1,0 +1,134 @@
+{
+  "puzzle_id": "build-2026-12-28",
+  "news_date": "2026-12-28",
+  "grid": [
+    "#MONTERO#",
+    "##S######",
+    "CROSBY##I",
+    "##N#I###P",
+    "#FORTRESS",
+    "####C###W",
+    "POLLOCK#I",
+    "####I###C",
+    "HAVANA##H"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "MONTERO",
+      "clue": "Marlins pitching prospect who died in motorcycle crash",
+      "topic": "sports",
+      "source": {
+        "title": "Marlins mourn ‘heartbreaking loss’ after death of 19-year-old pitcher Pedro Montero",
+        "url": "https://www.theguardian.com/sport/2026/dec/28/pedro-montero-marlins-pitcher-dies-mlb",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 3,
+      "answer": "OSONO",
+      "clue": "Bakery owner helped by young witch character",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Whenever I feel like I’ve lost my direction’: why Kiki’s Delivery Service is my feelgood movie",
+        "url": "https://www.theguardian.com/film/2026/dec/28/kikis-delivery-service-hayao-miyazaki-feelgood-movie",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "CROSBY",
+      "clue": "Legendary singer topping US album chart again",
+      "topic": "entertainment",
+      "source": {
+        "title": "Bing Crosby has US No 1 album for first time in 69 years, breaking chart record",
+        "url": "https://www.theguardian.com/music/2026/dec/28/bing-crosby-us-no-1-album-ultimate-christmas-chart-record",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 5,
+      "answer": "BITCOIN",
+      "clue": "Cryptocurrency that lost almost half its value",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Was 2026 the year that bitcoin ran out of hype?",
+        "url": "https://www.theguardian.com/technology/nils-pratley-on-finance/2026/dec/28/was-2026-the-year-that-bitcoin-ran-out-of-hype",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "IPSWICH",
+      "clue": "Club in advanced talks with Carlos Corberan",
+      "topic": "sports",
+      "source": {
+        "title": "Ipswich in advanced talks with Carlos Corberán over becoming head coach",
+        "url": "https://www.theguardian.com/football/2026/dec/28/ipswich-carlos-corberan-advanced-talks-head-coach",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 2,
+      "answer": "FORTRESS",
+      "clue": "US private equity firm owning retail chain",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Poundstretcher nears administration, putting thousands of jobs at risk",
+        "url": "https://www.theguardian.com/business/2026/dec/28/poundstretcher-nears-administration-thousands-of-jobs-at-risk",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "POLLOCK",
+      "clue": "Defensively imperious player praised by director",
+      "topic": "sports",
+      "source": {
+        "title": "Teenager Pater steers Northampton past Harlequins in Twickenham thriller",
+        "url": "https://www.theguardian.com/sport/2026/dec/28/harlequins-northampton-prem-rugby-union-match-report",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "HAVANA",
+      "clue": "Port where military base and shipyard were targeted",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Flashbacks to 1962: Havana raid stirs memories of Cuban missile crisis",
+        "url": "https://www.theguardian.com/world/2026/dec/28/from-blockade-to-bombing-how-the-us-returned-to-combat-in-cuba",
+        "published_date": "2026-12-28"
+      }
+    }
+  ],
+  "plays": [],
+  "build_info": {
+    "crossings": 8,
+    "relaxations": []
+  }
+}

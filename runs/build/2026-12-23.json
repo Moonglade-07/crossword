@@ -1,0 +1,134 @@
+{
+  "puzzle_id": "build-2026-12-23",
+  "news_date": "2026-12-23",
+  "grid": [
+    "######B#B",
+    "#HOPP#R#U",
+    "#O##A#A#R",
+    "QUENTIN#N",
+    "#L##E#D#H",
+    "#T#IRAOLA",
+    "####S###M",
+    "####O####",
+    "NOLAN####"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "BRANDO",
+      "clue": "Actor who famously refused an Academy Award at the 1973 Hollywood ceremony.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Most people thought Clint Eastwood was a Republican. The truth was complicated",
+        "url": "https://www.theguardian.com/global/2026/dec/23/clint-eastwood-politics",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "BURNHAM",
+      "clue": "Senior political figure whom the young job seeker was invited to shadow in 2014.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Former Labour aide sentenced for £6,000 fraud on train tickets and hotels",
+        "url": "https://www.theguardian.com/politics/2026/dec/23/former-labour-aide-sentenced-for-expenses",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 2,
+      "col": 2,
+      "answer": "HOPP",
+      "clue": "Max delivered a hundred-plus average to convincingly defeat Wessel Nijman.",
+      "topic": "sports",
+      "source": {
+        "title": "Michael van Gerwen marches on but more seeds are sent home before Christmas",
+        "url": "https://www.theguardian.com/sport/2026/dec/23/pdc-world-championships-van-gerwen-barry-nijman-searle-woodhouse-heta",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 2,
+      "answer": "HOULT",
+      "clue": "Promoted goalkeeper remembered fondly by West Bromwich Albion fans after passing.",
+      "topic": "sports",
+      "source": {
+        "title": "Russell Hoult, goalkeeper and hero of West Brom’s ‘great escape’, dies aged 54",
+        "url": "https://www.theguardian.com/football/2026/dec/23/russell-hoult-west-brom-goalkeeper-dies-aged-54",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 2,
+      "col": 5,
+      "answer": "PATERSON",
+      "clue": "New Jersey city that hosted home fixtures for the troubled soccer franchise.",
+      "topic": "sports",
+      "source": {
+        "title": "New York Cosmos to cease operations amid unpaid wages and ownership breakdown",
+        "url": "https://www.theguardian.com/football/2026/dec/23/new-york-cosmos-usl-cease-operations",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "QUENTIN",
+      "clue": "Caroline kicks off a traditional festive reading of a famous Dickens tale.",
+      "topic": "entertainment",
+      "source": {
+        "title": "TV tonight: Caroline Quentin kicks off a Dickensian Christmas",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/23/tv-tonight-caroline-quentin-kicks-off-a-dickensian-christmas",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 6,
+      "col": 4,
+      "answer": "IRAOLA",
+      "clue": "Basque coach dismissed any notion that Rio Ngumoha was unsettled at Liverpool.",
+      "topic": "sports",
+      "source": {
+        "title": "Premier League news: Iraola dismisses Ngumoha Bayern links; Arteta wary of rushing Saka",
+        "url": "https://www.theguardian.com/football/2026/dec/23/premier-league-news-mikel-arteta-arsenal-bukayo-saka-injury-return-date-sunderland-liverpool",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "NOLAN",
+      "clue": "Lord whose seven ethical principles govern parliamentary standards of conduct.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Former Labour aide sentenced for £6,000 fraud on train tickets and hotels",
+        "url": "https://www.theguardian.com/politics/2026/dec/23/former-labour-aide-sentenced-for-expenses",
+        "published_date": "2026-12-23"
+      }
+    }
+  ],
+  "plays": [],
+  "build_info": {
+    "crossings": 9,
+    "relaxations": []
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "puzzle_id": "build-2026-12-21",
+  "news_date": "2026-12-21",
+  "grid": [
+    "COLES####",
+    "H########",
+    "EPSOM####",
+    "L#I####M#",
+    "SANTIAGO#",
+    "E#A####R#",
+    "ALTMAN#P#",
+    "##R####H#",
+    "#MARPLE##"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "COLES",
+      "clue": "Major Australian supermarket chain maintaining active online shopping",
+      "topic": "current_affairs",
+      "source": {
+        "title": "What’s the latest on the Woolworths cyber-attack and how is Coles coping with pre-Christmas demand?",
+        "url": "https://www.theguardian.com/technology/2026/dec/18/woolworths-cyber-attack-hack-coles-supermarkets-online-shopping-update-latest",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "CHELSEA",
+      "clue": "Club that suffered a 2-0 defeat at home to Aston Villa",
+      "topic": "sports",
+      "source": {
+        "title": "‘A soft situation’: Alonso unhappy with Chelsea defending after loss to 10-man Aston Villa",
+        "url": "https://www.theguardian.com/football/2026/dec/21/chelsea-aston-villa-xabi-alonso-unai-emery-reaction",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "2A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "EPSOM",
+      "clue": "Downs location associated with generations of historic racegoers",
+      "topic": "sports",
+      "source": {
+        "title": "Clamour for switching Derby back to midweek slot is seriously misplaced",
+        "url": "https://www.theguardian.com/sport/2026/dec/21/clamour-switching-derby-wednesday-slot-seriously-misplaced-horse-racing",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 3,
+      "answer": "SINATRA",
+      "clue": "New Jersey legend and friend whom Frankie Valli deeply revered",
+      "topic": "entertainment",
+      "source": {
+        "title": "Under our skin: Frankie Valli’s 10 greatest recordings",
+        "url": "https://www.theguardian.com/music/2026/dec/21/under-our-skin-frankie-vallis-10-greatest-recordings",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 4,
+      "col": 8,
+      "answer": "MORPH",
+      "clue": "Little terracotta-coloured clay figure living on Tony Hart's desk",
+      "topic": "entertainment",
+      "source": {
+        "title": "Cracking Job Gromit: Aardman at 50 review – this magical journey into stop-motion will make you weep",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/21/cracking-job-gromit-aardman-at-50-review-bbc-documentary",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "SANTIAGO",
+      "clue": "Capital city whose river was contaminated by a toxic mine spill",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Anglo American mine’s toxic spill into Chilean river creates environmental crisis",
+        "url": "https://www.theguardian.com/world/2026/dec/21/anglo-american-copper-mine-mapocho-river-chile",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "ALTMAN",
+      "clue": "Soon-to-be CEO of OpenAI played by Andrew Garfield",
+      "topic": "entertainment",
+      "source": {
+        "title": "Why would I deceive you? How the techlash took over screens in 2026",
+        "url": "https://www.theguardian.com/film/2026/dec/21/how-techlash-took-over-screens-2026",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 2,
+      "answer": "MARPLE",
+      "clue": "Brilliant fictional detective created by Agatha Christie",
+      "topic": "entertainment",
+      "source": {
+        "title": "Impossible puzzles, love triangles and corpses in the library: Agatha Christie’s greatest mysteries … ranked!",
+        "url": "https://www.theguardian.com/culture/2026/dec/21/impossible-puzzles-love-triangles-and-corpses-in-the-library-agatha-christies-greatest-mysteries-ranked",
+        "published_date": "2026-12-21"
+      }
+    }
+  ],
+  "plays": [],
+  "build_info": {
+    "crossings": 9,
+    "relaxations": []
+  }
+}
