@@ -2,15 +2,15 @@
   "puzzle_id": "build-2026-12-22",
   "news_date": "2026-12-22",
   "grid": [
-    "TREASURY#",
-    "O#M######",
-    "T#A#####R",
-    "T#I#A#G#E",
-    "E#L#C#U#F",
-    "N##STRIKE",
-    "H###I#T#R",
-    "A###N#A#E",
-    "MANAGER#E"
+    "MEDALS##A",
+    "#I####S#C",
+    "ASHES#T#T",
+    "#E##T#A#I",
+    "#N##R#M#N",
+    "#K#MINING",
+    "#O##K#N##",
+    "#T##EMAIL",
+    "#########"
   ],
   "words": [
     {
@@ -18,26 +18,12 @@
       "direction": "across",
       "row": 1,
       "col": 1,
-      "answer": "TREASURY",
-      "clue": "Government department warned about billions added to public liabilities",
-      "topic": "current_affairs",
-      "source": {
-        "title": "Tough new rules for water firms could blow £4bn hole in public finances, No 10 told",
-        "url": "https://www.theguardian.com/business/2026/dec/22/tough-new-rules-for-water-firms-could-blow-4bn-hole-in-public-finances-no-10-told",
-        "published_date": "2026-12-22"
-      }
-    },
-    {
-      "id": "1D",
-      "direction": "down",
-      "row": 1,
-      "col": 1,
-      "answer": "TOTTENHAM",
-      "clue": "Premier League club managed by Roberto De Zerbi",
+      "answer": "MEDALS",
+      "clue": "Stolen prizes mourned by an Irish Olympian",
       "topic": "sports",
       "source": {
-        "title": "‘I prefer to lose than be dishonest’: De Zerbi claims Spurs will not play-act for penalties",
-        "url": "https://www.theguardian.com/football/2026/dec/22/roberto-de-zerbi-spurs-not-play-act-penalties",
+        "title": "Irish Olympian ‘heartbroken’ after medals stolen from her car in Cambridge",
+        "url": "https://www.theguardian.com/sport/2026/dec/22/alice-sharpe-irish-olympian-medals-stolen-cambridge",
         "published_date": "2026-12-22"
       }
     },
@@ -45,35 +31,21 @@
       "id": "2D",
       "direction": "down",
       "row": 1,
-      "col": 3,
-      "answer": "EMAIL",
-      "clue": "Medium used by director James Cameron to share a tribute",
-      "topic": "entertainment",
+      "col": 2,
+      "answer": "EISENKOT",
+      "clue": "New Israeli prime minister heading up a government facing aid criticism",
+      "topic": "current_affairs",
       "source": {
-        "title": "James Cameron, Ben Stiller and more pay tribute to Lance Henriksen: ‘He always inspired me’",
-        "url": "https://www.theguardian.com/film/2026/dec/22/lance-henriksen-tributes-james-cameron-ben-stiller",
+        "title": "12-day-old boy dies in Gaza as UN says Eisenkot government still blocking aid",
+        "url": "https://www.theguardian.com/world/2026/dec/22/israel-gaza-aid-blockade-un-hypothermia-cold-children",
         "published_date": "2026-12-22"
       }
     },
     {
       "id": "3D",
       "direction": "down",
-      "row": 3,
+      "row": 1,
       "col": 9,
-      "answer": "REFEREE",
-      "clue": "Match official whose decisions frustrated De Zerbi",
-      "topic": "sports",
-      "source": {
-        "title": "‘I prefer to lose than be dishonest’: De Zerbi claims Spurs will not play-act for penalties",
-        "url": "https://www.theguardian.com/football/2026/dec/22/roberto-de-zerbi-spurs-not-play-act-penalties",
-        "published_date": "2026-12-22"
-      }
-    },
-    {
-      "id": "4D",
-      "direction": "down",
-      "row": 4,
-      "col": 5,
       "answer": "ACTING",
       "clue": "Craft approached with absolute love by late star Lance",
       "topic": "entertainment",
@@ -84,24 +56,38 @@
       }
     },
     {
-      "id": "5D",
+      "id": "4D",
       "direction": "down",
-      "row": 4,
+      "row": 2,
       "col": 7,
-      "answer": "GUITAR",
-      "clue": "Fuzz-scorcher instrument played by Mary Halvorson on quartet album",
-      "topic": "entertainment",
+      "answer": "STAMINA",
+      "clue": "Endurance capacity lacking in some European sides",
+      "topic": "sports",
       "source": {
-        "title": "The 10 best jazz albums of 2026",
-        "url": "https://www.theguardian.com/music/2026/dec/22/the-10-best-jazz-albums-of-2026",
+        "title": "Miles better? The running data that could help Premier League teams go the distance",
+        "url": "https://www.theguardian.com/football/2026/dec/22/miles-better-the-running-data-that-could-help-premier-league-teams-go-the-distance",
         "published_date": "2026-12-22"
       }
     },
     {
-      "id": "6A",
+      "id": "5A",
       "direction": "across",
-      "row": 6,
-      "col": 4,
+      "row": 3,
+      "col": 1,
+      "answer": "ASHES",
+      "clue": "Historic cricket series won quickly by Australia",
+      "topic": "sports",
+      "source": {
+        "title": "England feel different with Stokes in Australian crowds rather than on South African pitches",
+        "url": "https://www.theguardian.com/sport/2026/dec/22/england-feel-different-ben-stokes-joe-root-cricket-south-africa",
+        "published_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 3,
+      "col": 5,
       "answer": "STRIKE",
       "clue": "Military attack by America that eliminated three foreign citizens in Iraq",
       "topic": "current_affairs",
@@ -114,14 +100,28 @@
     {
       "id": "7A",
       "direction": "across",
-      "row": 9,
-      "col": 1,
-      "answer": "MANAGER",
-      "clue": "Boss role sought by Anthony Barry",
+      "row": 6,
+      "col": 4,
+      "answer": "MINING",
+      "clue": "Industry characteristic of Klerksdorp upbringing",
       "topic": "sports",
       "source": {
-        "title": "England assistant Anthony Barry in talks to become Ipswich manager",
-        "url": "https://www.theguardian.com/football/2026/dec/22/ipswich-england-assistant-anthony-barry-new-manager",
+        "title": "‘People ask me, do I play basketball?’ South Africa’s Marco Jansen on his towering presence and tough upbringing",
+        "url": "https://www.theguardian.com/sport/2026/dec/22/south-africa-marco-jansen-cricket-england-test-series",
+        "published_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 8,
+      "col": 5,
+      "answer": "EMAIL",
+      "clue": "Medium used by director James Cameron to share a tribute",
+      "topic": "entertainment",
+      "source": {
+        "title": "James Cameron, Ben Stiller and more pay tribute to Lance Henriksen: ‘He always inspired me’",
+        "url": "https://www.theguardian.com/film/2026/dec/22/lance-henriksen-tributes-james-cameron-ben-stiller",
         "published_date": "2026-12-22"
       }
     }
@@ -131,118 +131,106 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "1D",
-          "guess": "TOTTENHAM"
-        },
-        {
-          "word": "7A",
-          "guess": "MANAGER"
-        },
-        {
-          "word": "6A",
-          "guess": "MISSILE"
-        },
-        {
-          "word": "3D",
-          "guess": "KAVANAGH"
-        },
-        {
           "word": "1A",
-          "guess": "TREASURY"
+          "guess": "MEDALS"
         },
         {
-          "word": "2D",
+          "word": "5A",
+          "guess": "ASHES"
+        },
+        {
+          "word": "8A",
           "guess": "FILMS"
         },
         {
-          "word": "4D",
-          "guess": "HENRIK"
+          "word": "2D",
+          "guess": "EISENKOT"
         },
         {
-          "word": "5D",
-          "guess": "GUITAR"
+          "word": "7A",
+          "guess": "MINING"
+        },
+        {
+          "word": "3D",
+          "guess": "LANCEG"
+        },
+        {
+          "word": "4D",
+          "guess": "STAMINA"
+        },
+        {
+          "word": "6D",
+          "guess": "STRIKE"
         }
       ],
       "gave_up": false,
-      "words_solved": 4
+      "words_solved": 6
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "7A",
-          "guess": "IPSWICH"
+          "word": "3D",
+          "guess": "ACTING"
         },
         {
           "word": "1A",
-          "guess": "TREASURY"
+          "guess": "BEREFT"
         },
         {
-          "word": "1D",
-          "guess": "TOTTENHAM"
+          "word": "8A",
+          "guess": "CAMER"
         },
         {
-          "word": "2D",
-          "guess": "EMAIL"
+          "word": "5A",
+          "guess": ""
         },
         {
-          "word": "6A",
-          "guess": "STRIKE"
-        },
-        {
-          "word": "5D",
-          "guess": "GUITAR"
-        },
-        {
-          "word": "4D",
-          "guess": "CRAFT"
-        },
-        {
-          "word": "3D",
-          "guess": "POSTECO"
+          "word": "6D",
+          "guess": "USSTRI"
         }
       ],
-      "gave_up": false,
-      "words_solved": 5
+      "gave_up": true,
+      "words_solved": 1
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "7A",
-          "guess": "IPSWICH"
-        },
-        {
-          "word": "6A",
+          "word": "6D",
           "guess": "STRIKE"
         },
         {
-          "word": "2D",
-          "guess": "TWEET"
+          "word": "8A",
+          "guess": "EDGES"
         },
         {
           "word": "1A",
-          "guess": "TREASURY"
+          "guess": "HEALTY"
         },
         {
-          "word": "4D",
-          "guess": "ACTING"
+          "word": "2D",
+          "guess": "EISENKOT"
         },
         {
           "word": "3D",
-          "guess": "REFEREE"
+          "guess": "ALIENS"
         },
         {
-          "word": "1D",
-          "guess": "TOTTENHAM"
+          "word": "5A",
+          "guess": "ASHES"
         },
         {
-          "word": "5D",
-          "guess": "GUITAR"
+          "word": "4D",
+          "guess": "STAMINA"
+        },
+        {
+          "word": "7A",
+          "guess": "MINING"
         }
       ],
       "gave_up": false,
-      "words_solved": 6
+      "words_solved": 5
     }
   ],
   "player_model": "gemini-3.5-flash-lite",
@@ -251,6 +239,61 @@
     "crossings": 8,
     "name_count": 2,
     "common_count": 6,
-    "relaxations": []
+    "difficulty_mix_target": {
+      "easy": 3,
+      "medium": 2,
+      "news_only": 3
+    },
+    "difficulty_mix_achieved": {
+      "easy": 4,
+      "medium": 1,
+      "news_only": 3
+    },
+    "relaxations": [
+      "Relaxed difficulty mix by 1 word(s) from {'easy': 3, 'medium': 2, 'news_only': 3} to {'easy': 4, 'medium': 1, 'news_only': 3}",
+      "Relaxed headline-answer quota from 2 to 0"
+    ],
+    "word_meta": {
+      "1A": {
+        "label": "easy",
+        "word_type": "common",
+        "answer_in_headline": true
+      },
+      "2D": {
+        "label": "news_only",
+        "word_type": "name",
+        "answer_in_headline": true
+      },
+      "3D": {
+        "label": "news_only",
+        "word_type": "common",
+        "answer_in_headline": false
+      },
+      "4D": {
+        "label": "easy",
+        "word_type": "common",
+        "answer_in_headline": false
+      },
+      "5A": {
+        "label": "easy",
+        "word_type": "name",
+        "answer_in_headline": false
+      },
+      "6D": {
+        "label": "medium",
+        "word_type": "common",
+        "answer_in_headline": true
+      },
+      "7A": {
+        "label": "easy",
+        "word_type": "common",
+        "answer_in_headline": false
+      },
+      "8A": {
+        "label": "news_only",
+        "word_type": "common",
+        "answer_in_headline": false
+      }
+    }
   }
 }

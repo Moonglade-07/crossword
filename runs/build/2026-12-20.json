@@ -2,28 +2,42 @@
   "puzzle_id": "build-2026-12-20",
   "news_date": "2026-12-20",
   "grid": [
-    "##TARIFFS",
-    "#B####U#T",
-    "#U####N#U",
-    "TRUMP#E#N",
-    "#T##R#R#T",
-    "HOSPITAL#",
-    "#N##S#L##",
-    "####O####",
-    "TRAINER##"
+    "PATEL##W#",
+    "E#I####I#",
+    "N#C#STUNT",
+    "A#K##R#G#",
+    "L#EMPIRE#",
+    "T#T##U#R#",
+    "Y#S##M###",
+    "#####P###",
+    "#TROPHY##"
   ],
   "words": [
     {
       "id": "1A",
       "direction": "across",
       "row": 1,
-      "col": 3,
-      "answer": "TARIFFS",
-      "clue": "Donald Trump measures creating headwinds for carmakers",
+      "col": 1,
+      "answer": "PATEL",
+      "clue": "Blackburn property investor behind the acquisition of Poundland",
       "topic": "current_affairs",
       "source": {
-        "title": "Thousands of Jaguar owners face EV charging limit over battery fire fears",
-        "url": "https://www.theguardian.com/business/2026/dec/20/jaguar-i-pace-ev-car-owners-charging-limit-battery-fire-risk",
+        "title": "Who is the Blackburn property tycoon behind Poundland’s rescue?",
+        "url": "https://www.theguardian.com/business/2026/dec/20/blackburn-property-tycoon-poundland-salim-patel-adhan-group",
+        "published_date": "2026-12-20"
+      }
+    },
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "PENALTY",
+      "clue": "Set-piece opening the scoring in Real Madrid win",
+      "topic": "sports",
+      "source": {
+        "title": "European football: Mbappé scores twice in Real Madrid win, Napoli draw piles pressure on Allegri",
+        "url": "https://www.theguardian.com/football/2026/dec/20/european-football-kylian-mbappe-scores-twice-loanee-scores-penalty-at-parent-club",
         "published_date": "2026-12-20"
       }
     },
@@ -31,13 +45,13 @@
       "id": "2D",
       "direction": "down",
       "row": 1,
-      "col": 7,
-      "answer": "FUNERAL",
-      "clue": "Solemn ceremony discussed in a musical interview",
-      "topic": "entertainment",
+      "col": 3,
+      "answer": "TICKETS",
+      "clue": "Paris Métro items being replaced by digital alternatives",
+      "topic": "current_affairs",
       "source": {
-        "title": "‘The song I want at my funeral? I’ll make my mind up on the day’: Shakin’ Stevens’ honest playlist",
-        "url": "https://www.theguardian.com/music/2026/dec/20/shakin-stevens-honest-playlist-interview-ray-charles-rolling-stones-dylan",
+        "title": "Paris Métro tickets and a homage to Sartre",
+        "url": "https://www.theguardian.com/world/2026/dec/20/paris-metro-tickets-and-a-homage-to-sartre",
         "published_date": "2026-12-20"
       }
     },
@@ -45,7 +59,21 @@
       "id": "3D",
       "direction": "down",
       "row": 1,
-      "col": 9,
+      "col": 8,
+      "answer": "WINGER",
+      "clue": "Position played by Garnacho at Aston Villa",
+      "topic": "sports",
+      "source": {
+        "title": "Xabi Alonso will not offer Alejandro Garnacho a way back from Aston Villa",
+        "url": "https://www.theguardian.com/football/2026/dec/20/xabi-alonso-will-not-offer-alejandro-garnacho-a-way-back-from-aston-villa",
+        "published_date": "2026-12-20"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 5,
       "answer": "STUNT",
       "clue": "Daring performance feat performed over the Thames",
       "topic": "entertainment",
@@ -56,72 +84,44 @@
       }
     },
     {
-      "id": "4D",
+      "id": "5D",
       "direction": "down",
-      "row": 2,
-      "col": 2,
-      "answer": "BURTON",
-      "clue": "Welsh actor who co-starred in Anne of the Thousand Days",
-      "topic": "entertainment",
+      "row": 3,
+      "col": 6,
+      "answer": "TRIUMPH",
+      "clue": "Dominant 218-run victory celebrated in Test cricket",
+      "topic": "sports",
       "source": {
-        "title": "Geneviève Bujold obituary",
-        "url": "https://www.theguardian.com/film/2026/dec/20/genevieve-bujold-obituary",
+        "title": "Joe Root urges England to kick on after Test triumph: ‘Our dream is lofty, it’s miles off’",
+        "url": "https://www.theguardian.com/sport/2026/dec/20/joe-root-england-south-africa-first-test-victory-wanderers-cricket",
         "published_date": "2026-12-20"
       }
     },
     {
-      "id": "5A",
+      "id": "6A",
       "direction": "across",
-      "row": 4,
-      "col": 1,
-      "answer": "TRUMP",
-      "clue": "US leader whose announced trade measures worry car manufacturers",
-      "topic": "current_affairs",
-      "source": {
-        "title": "Thousands of Jaguar owners face EV charging limit over battery fire fears",
-        "url": "https://www.theguardian.com/business/2026/dec/20/jaguar-i-pace-ev-car-owners-charging-limit-battery-fire-risk",
-        "published_date": "2026-12-20"
-      }
-    },
-    {
-      "id": "6D",
-      "direction": "down",
-      "row": 4,
-      "col": 5,
-      "answer": "PRISON",
-      "clue": "High-security facility featured in a breakout escape stunt",
+      "row": 5,
+      "col": 3,
+      "answer": "EMPIRE",
+      "clue": "Vast fictional domain ruled by Paul Atreides",
       "topic": "entertainment",
       "source": {
-        "title": "Dynamo vs Houdini review – these magic tricks are so implausible that they’re just annoying",
-        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/20/dynamo-vs-houdini-review-steven-frayne",
+        "title": "The best (and worst) new films to watch on Boxing Day in Australia",
+        "url": "https://www.theguardian.com/film/2026/dec/21/the-best-and-worst-new-films-to-watch-on-boxing-day-in-australia",
         "published_date": "2026-12-20"
       }
     },
     {
       "id": "7A",
       "direction": "across",
-      "row": 6,
-      "col": 1,
-      "answer": "HOSPITAL",
-      "clue": "Medical facility visited for neck injury tests",
-      "topic": "sports",
-      "source": {
-        "title": "Everton’s Hikaru Kitagawa out of hospital after neck injury scare in WSL",
-        "url": "https://www.theguardian.com/football/2026/dec/20/everton-manchester-city-tottenham-united-arsenal-wsl",
-        "published_date": "2026-12-20"
-      }
-    },
-    {
-      "id": "8A",
-      "direction": "across",
       "row": 9,
-      "col": 1,
-      "answer": "TRAINER",
-      "clue": "Equine professional who prepared over 2,000 winners",
+      "col": 2,
+      "answer": "TROPHY",
+      "clue": "Award pursued by darts players in the world championship",
       "topic": "sports",
       "source": {
-        "title": "Luca Cumani obituary",
-        "url": "https://www.theguardian.com/sport/2026/dec/20/luca-cumani-obituary",
+        "title": "Beau Greaves produces electric comeback to steal Luke Littler’s thunder",
+        "url": "https://www.theguardian.com/sport/2026/dec/20/beau-greaves-gabriel-clemens-luke-littler-pdc-world-championship-darts",
         "published_date": "2026-12-20"
       }
     }
@@ -131,6 +131,58 @@
     "crossings": 8,
     "name_count": 2,
     "common_count": 6,
-    "relaxations": []
+    "difficulty_mix_target": {
+      "easy": 3,
+      "medium": 2,
+      "news_only": 3
+    },
+    "difficulty_mix_achieved": {
+      "easy": 3,
+      "medium": 2,
+      "news_only": 3
+    },
+    "relaxations": [],
+    "word_meta": {
+      "1A": {
+        "label": "news_only",
+        "word_type": "name",
+        "answer_in_headline": false
+      },
+      "1D": {
+        "label": "medium",
+        "word_type": "common",
+        "answer_in_headline": false
+      },
+      "2D": {
+        "label": "easy",
+        "word_type": "common",
+        "answer_in_headline": true
+      },
+      "3D": {
+        "label": "easy",
+        "word_type": "common",
+        "answer_in_headline": false
+      },
+      "4A": {
+        "label": "easy",
+        "word_type": "common",
+        "answer_in_headline": false
+      },
+      "5D": {
+        "label": "news_only",
+        "word_type": "common",
+        "answer_in_headline": true
+      },
+      "6A": {
+        "label": "news_only",
+        "word_type": "common",
+        "answer_in_headline": false
+      },
+      "7A": {
+        "label": "medium",
+        "word_type": "name",
+        "answer_in_headline": false
+      }
+    }
   }
 }
