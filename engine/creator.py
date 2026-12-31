@@ -9,7 +9,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
-from engine import config, llm, news
+from engine import config, control, llm, news
 
 CANDIDATES_PER_TOPIC = 20
 TOPICS = ("sports", "entertainment", "current_affairs")
@@ -790,9 +790,16 @@ def generate_candidates(
             final_cand["enjoyment"] = enjoyment
             final_candidates.append(final_cand)
 
+    final_candidates = control.label_candidates(
+        final_candidates,
+        date_str=date_str,
+        batch_index=batch_index,
+    )
+
     final_by_topic = Counter(c["topic"] for c in final_candidates)
     names_by_topic = Counter(c["topic"] for c in final_candidates if c["word_type"] == "name")
     common_by_topic = Counter(c["topic"] for c in final_candidates if c["word_type"] == "common")
+    difficulty_counts = Counter(c.get("difficulty_label", "medium") for c in final_candidates)
     headline_count = sum(1 for c in final_candidates if c["answer_in_headline"])
 
     code_rej_total = sum(code_rejections.values())
@@ -835,6 +842,9 @@ def generate_candidates(
             "editor_rejection_reasons": dict(editor_rejections),
             "rejection_examples": all_rejection_examples,
             "final_count": len(final_candidates),
+            "difficulty_labels": {
+                lbl: difficulty_counts.get(lbl, 0) for lbl in control.DIFFICULTY_LABELS
+            },
             "headline_answers": headline_count,
         },
     }

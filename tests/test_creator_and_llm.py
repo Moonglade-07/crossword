@@ -120,18 +120,22 @@ def test_creator_per_topic_validation_and_strict_editor_pass():
             return ent_batch
         if sid.endswith("-current_affairs"):
             return ca_batch
+        if sid.startswith("control-"):
+            lines = [ln for ln in kwargs["prompt"].splitlines() if ln.strip() and ln[0].isdigit()]
+            return {"guesses": [{"index": i, "guess": ""} for i in range(len(lines))]}
         assert sid.startswith("editor-")
         return editor_batch
 
     with patch("engine.creator.llm.generate_json", side_effect=fake_llm_call):
         res = creator.generate_candidates("2026-12-20", articles=articles)
 
-    assert calls == [
+    assert calls[:4] == [
         (config.CREATOR_MODEL, "candidates-2026-12-20-sports"),
         (config.CREATOR_MODEL, "candidates-2026-12-20-entertainment"),
         (config.CREATOR_MODEL, "candidates-2026-12-20-current_affairs"),
         (config.PLAYER_MODEL, "editor-2026-12-20"),
     ]
+    assert all(m == config.PLAYER_MODEL and s.startswith("control-2026-12-20") for m, s in calls[4:])
 
     answers = [c["answer"] for c in res["candidates"]]
     assert answers == ["DERBY", "STRIKER", "MBAPPE", "ARENA", "MERGER"]
