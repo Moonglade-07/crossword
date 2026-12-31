@@ -34,7 +34,7 @@ _client: genai.Client | None = None
 _rpm_windows: dict[str, deque[float]] = defaultdict(deque)
 _tpm_windows: dict[str, deque[list[Any]]] = defaultdict(deque)
 _call_counts: dict[str, dict[str, int]] = defaultdict(
-    lambda: {"api_calls": 0, "cache_hits": 0, "retries": 0}
+    lambda: {"api_calls": 0, "cache_hits": 0, "retries": 0, "prompt_tokens": 0, "prompt_token_calls": 0}
 )
 
 _DAILY_QUOTA_MARKERS = (
@@ -183,12 +183,28 @@ def _reserve_rate_slot(model: str, est_tokens: int) -> list[Any]:
         time.sleep(sleep_seconds)
 
 
-def _update_tpm_entry(tpm_entry: list[Any], response: Any) -> None:
+def _extract_usage_dict(response: Any) -> dict[str, int] | None:
     usage_meta = getattr(response, "usage_metadata", None)
-    total_tokens = getattr(usage_meta, "total_token_count", None) if usage_meta else None
-    if isinstance(total_tokens, int) and total_tokens > 0:
+    if not usage_meta:
+        return None
+    prompt_tokens = getattr(usage_meta, "prompt_token_count", None)
+    output_tokens = getattr(usage_meta, "candidates_token_count", None)
+    total_tokens = getattr(usage_meta, "total_token_count", None)
+    out: dict[str, int] = {}
+    if isinstance(prompt_tokens, int) and prompt_tokens >= 0:
+        out["prompt_tokens"] = prompt_tokens
+    if isinstance(output_tokens, int) and output_tokens >= 0:
+        out["output_tokens"] = output_tokens
+    if isinstance(total_tokens, int) and total_tokens >= 0:
+        out["total_tokens"] = total_tokens
+    return out or None
+
+
+def _update_tpm_entry(tpm_entry: list[Any], response: Any) -> None:
+    usage = _extract_usage_dict(response)
+    if usage and "total_tokens" in usage and usage["total_tokens"] > 0:
         with _lock:
-            tpm_entry[1] = total_tokens
+            tpm_entry[1] = usage["total_tokens"]
 
 
 def _is_daily_quota_error(exc: errors.APIError) -> bool:
@@ -240,14 +256,18 @@ def list_models() -> list[str]:
 
 
 def get_call_counts() -> dict[str, Any]:
-    """Return per-model and total API call, cache hit, and retry counts."""
+    """Return per-model and total API call, cache hit, retry, and prompt token counts."""
     with _lock:
         by_model = {model: dict(counts) for model, counts in _call_counts.items()}
+    total_prompt_tokens = sum(c["prompt_tokens"] for c in by_model.values())
+    total_token_calls = sum(c["prompt_token_calls"] for c in by_model.values())
     return {
         "by_model": by_model,
         "total_api_calls": sum(c["api_calls"] for c in by_model.values()),
         "total_cache_hits": sum(c["cache_hits"] for c in by_model.values()),
         "total_retries": sum(c["retries"] for c in by_model.values()),
+        "total_prompt_tokens": total_prompt_tokens,
+        "avg_prompt_tokens": round(total_prompt_tokens / total_token_calls, 1) if total_token_calls else 0.0,
     }
 
 
@@ -296,6 +316,10 @@ def generate_json(
             if isinstance(cached, dict) and "result" in cached:
                 with _lock:
                     _call_counts[model]["cache_hits"] += 1
+                    usage_info = cached.get("usage")
+                    if isinstance(usage_info, dict) and isinstance(usage_info.get("prompt_tokens"), int):
+                        _call_counts[model]["prompt_tokens"] += usage_info["prompt_tokens"]
+                        _call_counts[model]["prompt_token_calls"] += 1
                 return cached["result"]
         except (OSError, json.JSONDecodeError):
             pass
@@ -319,6 +343,11 @@ def generate_json(
                 config=gen_config,
             )
             _update_tpm_entry(tpm_entry, response)
+            usage_info = _extract_usage_dict(response)
+            if usage_info and "prompt_tokens" in usage_info:
+                with _lock:
+                    _call_counts[model]["prompt_tokens"] += usage_info["prompt_tokens"]
+                    _call_counts[model]["prompt_token_calls"] += 1
 
             parsed_json: Any = None
             raw_text = getattr(response, "text", None)
@@ -334,14 +363,14 @@ def generate_json(
                 raise LLMError(f"Model '{model}' returned an empty response.")
 
             if use_cache:
-                _atomic_write_json(
-                    cache_path,
-                    {
-                        "key": key_payload,
-                        "created_at": datetime.now(timezone.utc).isoformat(),
-                        "result": parsed_json,
-                    },
-                )
+                cache_record: dict[str, Any] = {
+                    "key": key_payload,
+                    "created_at": datetime.now(timezone.utc).isoformat(),
+                    "result": parsed_json,
+                }
+                if usage_info:
+                    cache_record["usage"] = usage_info
+                _atomic_write_json(cache_path, cache_record)
             return parsed_json
 
         except errors.APIError as exc:

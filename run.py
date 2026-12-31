@@ -224,12 +224,14 @@ def _cmd_play(date_str: str) -> int:
     tmp_path.write_text(json.dumps(played, indent=2, ensure_ascii=False), encoding="utf-8")
     tmp_path.replace(output_path)
 
+    counts = llm.get_call_counts()
     print(
         f"\nSaved play results to {output_path}\n"
-        f"  player_model : {played['player_model']}\n"
-        f"  player_sha256: {played['player_sha256']}"
+        f"  player_model     : {played['player_model']}\n"
+        f"  player_sha256    : {played['player_sha256']}\n"
+        f"  avg_prompt_tokens: {counts['avg_prompt_tokens']}"
     )
-    print(f"Call counter summary: {llm.get_call_counts()}")
+    print(f"Call counter summary: {counts}")
 
     errs = check_puzzle.check(played)
     print(f"\ncheck_puzzle: {'FAIL' if errs else 'PASS'} {output_path}")
