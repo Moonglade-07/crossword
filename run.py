@@ -143,7 +143,10 @@ def _cmd_build(date_str: str) -> int:
 
     print("\nWords and Clues:")
     for word in puzzle["words"]:
-        print(f"  {word['id']:>3} | {word['answer']:<9} | {word['topic']:<15} | {word['clue']}")
+        print(
+            f"  {word['id']:>3} | {word['answer']:<9} | {word['topic']:<15} | "
+            f"{word['clue']} [source: {word['source']['title']}]"
+        )
 
     print(f"\nCall counter summary: {llm.get_call_counts()}")
     return 0

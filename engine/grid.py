@@ -260,14 +260,66 @@ def _solve_for_quota(
     min_headline_answers: int,
     rng: random.Random,
     deadline: float,
-    restarts: int = 36,
-    max_nodes_per_restart: int = 2500,
+    restarts: int = 120,
+    max_nodes_per_restart: int = 450,
 ) -> tuple[list[str], list[_Placement], int] | None:
     n_cands = len(candidates)
     best_solution: tuple[list[str], list[_Placement], int] | None = None
+    first_solution_restart: int | None = None
+    effective_deadline = deadline
 
-    for restart_idx in range(restarts):
-        if time.monotonic() >= deadline:
+    # Build diverse starting options across all candidate words near the center.
+    all_starts: list[tuple[float, _Placement]] = []
+    for idx, cand in enumerate(candidates):
+        word = cand["answer"]
+        w_len = len(word)
+        for direction in ("across", "down"):
+            max_r = GRID_SIZE - (w_len if direction == "down" else 1)
+            max_c = GRID_SIZE - (w_len if direction == "across" else 1)
+            for r0 in range(max_r + 1):
+                for c0 in range(max_c + 1):
+                    center_r = r0 + (w_len - 1) / 2.0 if direction == "down" else float(r0)
+                    center_c = c0 + (w_len - 1) / 2.0 if direction == "across" else float(c0)
+                    dist = abs(center_r - 4.0) + abs(center_c - 4.0)
+                    if dist > 4.5:
+                        continue
+                    score = (
+                        (2.0 if 4 <= w_len <= 7 else 0.5)
+                        - 0.35 * dist
+                        + rng.random() * 2.0
+                    )
+                    all_starts.append((score, _Placement(idx, direction, r0, c0, 0)))
+
+    if not all_starts:
+        return None
+    all_starts.sort(key=lambda item: item[0], reverse=True)
+
+    # Interleave distinct candidate indices so restarts cycle across many different starter words.
+    starts_by_cand: dict[int, list[_Placement]] = {}
+    for _, placement in all_starts:
+        starts_by_cand.setdefault(placement.cand_idx, []).append(placement)
+    cand_order = list(starts_by_cand.keys())
+    rng.shuffle(cand_order)
+
+    ordered_starts: list[_Placement] = []
+    depth_idx = 0
+    while len(ordered_starts) < restarts:
+        added = False
+        for cid in cand_order:
+            lst = starts_by_cand[cid]
+            if depth_idx < len(lst):
+                ordered_starts.append(lst[depth_idx])
+                added = True
+                if len(ordered_starts) >= restarts:
+                    break
+        if not added:
+            break
+        depth_idx += 1
+
+    for restart_idx, first_move in enumerate(ordered_starts):
+        if time.monotonic() >= effective_deadline:
+            break
+        if first_solution_restart is not None and (restart_idx - first_solution_restart) >= 16:
             break
 
         board = [["#" for _ in range(GRID_SIZE)] for _ in range(GRID_SIZE)]
@@ -275,39 +327,12 @@ def _solve_for_quota(
         used = [False] * n_cands
         placed: list[_Placement] = []
         topic_counts: dict[str, int] = {t: 0 for t in TOPICS}
-        headline_count = 0
         nodes = 0
         found_in_restart = False
 
-        # Seed initial word choices near grid center for strong crossing opportunities.
-        first_options: list[tuple[float, _Placement]] = []
-        for idx, cand in enumerate(candidates):
-            word = cand["answer"]
-            w_len = len(word)
-            for direction in ("across", "down"):
-                max_r = GRID_SIZE - (w_len if direction == "down" else 1)
-                max_c = GRID_SIZE - (w_len if direction == "across" else 1)
-                for r0 in range(max_r + 1):
-                    for c0 in range(max_c + 1):
-                        center_r = r0 + (w_len - 1) / 2.0 if direction == "down" else float(r0)
-                        center_c = c0 + (w_len - 1) / 2.0 if direction == "across" else float(c0)
-                        dist = abs(center_r - 4.0) + abs(center_c - 4.0)
-                        if dist > 4.5:
-                            continue
-                        score = (
-                            (2.0 if 4 <= w_len <= 7 else 0.5)
-                            - 0.35 * dist
-                            + rng.random() * 1.5
-                        )
-                        first_options.append((score, _Placement(idx, direction, r0, c0, 0)))
-
-        first_options.sort(key=lambda item: item[0], reverse=True)
-        # Try a small set of randomized starting placements per restart.
-        start_slice = first_options[:12]
-
         def dfs(hl_count: int) -> None:
-            nonlocal nodes, best_solution, found_in_restart
-            if found_in_restart or time.monotonic() >= deadline or nodes >= max_nodes_per_restart:
+            nonlocal nodes, best_solution, found_in_restart, first_solution_restart, effective_deadline
+            if found_in_restart or time.monotonic() >= effective_deadline or nodes >= max_nodes_per_restart:
                 return
             nodes += 1
 
@@ -329,6 +354,9 @@ def _solve_for_quota(
                 found_in_restart = True
                 if best_solution is None or total_crossings > best_solution[2]:
                     best_solution = (grid_rows, list(placed), total_crossings)
+                if first_solution_restart is None:
+                    first_solution_restart = restart_idx
+                    effective_deadline = min(effective_deadline, time.monotonic() + 1.5)
                 return
 
             if not _quota_feasible(
@@ -383,19 +411,32 @@ def _solve_for_quota(
                                 if (candidates[idx].get("answer_in_headline", False) and hl_count < min_headline_answers)
                                 else 0
                             )
+                            len_bonus = max(0, 7 - len(word)) * 0.4
                             score = (
                                 crossings * 6.0
                                 + topic_deficit * 3.5
                                 + hl_deficit * 2.5
-                                + (0.6 if 4 <= len(word) <= 7 else 0.0)
-                                + rng.random() * 0.6
+                                + len_bonus
+                                + rng.random() * 0.7
                             )
                             scored_moves.append(
                                 (score, _Placement(idx, direction, r0, c0, crossings))
                             )
 
             scored_moves.sort(key=lambda item: item[0], reverse=True)
-            for _, move in scored_moves[:20]:
+            # Keep at most 2 shifts per candidate word to preserve branching diversity.
+            diversified: list[_Placement] = []
+            per_cand_count: dict[int, int] = {}
+            for _, move in scored_moves:
+                cnt = per_cand_count.get(move.cand_idx, 0)
+                if cnt >= 2:
+                    continue
+                per_cand_count[move.cand_idx] = cnt + 1
+                diversified.append(move)
+                if len(diversified) >= 14:
+                    break
+
+            for move in diversified:
                 cand = candidates[move.cand_idx]
                 used[move.cand_idx] = True
                 topic_counts[cand["topic"]] = topic_counts.get(cand["topic"], 0) + 1
@@ -413,34 +454,25 @@ def _solve_for_quota(
                 placed.pop()
                 topic_counts[cand["topic"]] -= 1
                 used[move.cand_idx] = False
-                if found_in_restart or time.monotonic() >= deadline or nodes >= max_nodes_per_restart:
+                if found_in_restart or time.monotonic() >= effective_deadline or nodes >= max_nodes_per_restart:
                     break
 
-        for _, first_move in start_slice:
-            if time.monotonic() >= deadline or nodes >= max_nodes_per_restart:
-                break
-            cand = candidates[first_move.cand_idx]
-            used[first_move.cand_idx] = True
-            topic_counts[cand["topic"]] = topic_counts.get(cand["topic"], 0) + 1
-            placed.append(first_move)
-            undo = _apply_placement(
-                board,
-                dir_mask,
-                cand["answer"],
-                first_move.direction,
-                first_move.row,
-                first_move.col,
-            )
-            dfs(1 if cand.get("answer_in_headline", False) else 0)
-            _revert_placement(board, dir_mask, undo)
-            placed.pop()
-            topic_counts[cand["topic"]] -= 1
-            used[first_move.cand_idx] = False
-            if found_in_restart:
-                break
+        cand = candidates[first_move.cand_idx]
+        used[first_move.cand_idx] = True
+        topic_counts[cand["topic"]] = topic_counts.get(cand["topic"], 0) + 1
+        placed.append(first_move)
+        undo = _apply_placement(
+            board,
+            dir_mask,
+            cand["answer"],
+            first_move.direction,
+            first_move.row,
+            first_move.col,
+        )
+        dfs(1 if cand.get("answer_in_headline", False) else 0)
+        _revert_placement(board, dir_mask, undo)
 
-        # Stop early once we have a well-connected high-crossing grid after sampling multiple restarts.
-        if best_solution is not None and restart_idx >= 12 and best_solution[2] >= 10:
+        if best_solution is not None and best_solution[2] >= 10 and (restart_idx - (first_solution_restart or 0)) >= 4:
             break
 
     return best_solution
@@ -491,7 +523,7 @@ def build_grid(
     min_per_topic: int = 2,
     min_headline_answers: int = 2,
     seed: int = 42,
-    time_limit: float = 12.0,
+    time_limit: float = 15.0,
 ) -> dict[str, Any]:
     """Build a valid connected 8-word 9x9 crossword grid from `candidates`."""
     if len(candidates) < TARGET_WORDS:
@@ -515,6 +547,14 @@ def build_grid(
     relaxations: list[str] = []
     overall_start = time.monotonic()
 
+    feasible_levels = [
+        (idx, lvl)
+        for idx, lvl in enumerate(levels)
+        if not (any(pool_topics.get(t, 0) < lvl[0] for t in TOPICS) or pool_headlines < lvl[1])
+    ]
+    feasible_total = max(1, len(feasible_levels))
+    feasible_seen = 0
+
     for idx, (t_min, h_min, note) in enumerate(levels):
         if note is not None:
             relaxations.append(note)
@@ -524,8 +564,13 @@ def build_grid(
             continue
 
         remaining_time = max(0.5, time_limit - (time.monotonic() - overall_start))
-        remaining_levels = max(1, len(levels) - idx)
-        level_budget = remaining_time / remaining_levels if idx < len(levels) - 1 else remaining_time
+        remaining_feasible = max(1, feasible_total - feasible_seen)
+        # Give the primary strict quota level up to half the total time budget.
+        if feasible_seen == 0 and remaining_feasible > 1:
+            level_budget = max(2.5, remaining_time * 0.45)
+        else:
+            level_budget = remaining_time / remaining_feasible
+        feasible_seen += 1
         level_deadline = time.monotonic() + max(1.0, level_budget)
 
         rng = random.Random(seed + idx * 1009)
