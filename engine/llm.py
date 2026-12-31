@@ -9,9 +9,10 @@ import re
 import threading
 import time
 from collections import defaultdict, deque
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from google import genai
 from google.genai import errors, types
@@ -31,6 +32,7 @@ class DailyQuotaExhaustedError(LLMError):
 _lock = threading.Lock()
 _client: genai.Client | None = None
 _rpm_windows: dict[str, deque[float]] = defaultdict(deque)
+_tpm_windows: dict[str, deque[list[Any]]] = defaultdict(deque)
 _call_counts: dict[str, dict[str, int]] = defaultdict(
     lambda: {"api_calls": 0, "cache_hits": 0, "retries": 0}
 )
@@ -42,9 +44,14 @@ _DAILY_QUOTA_MARKERS = (
     "generaterequestsperday",
     "daily",
     "limit: 0",
-    "quotavalue\": \"0\"",
+    '"quotavalue": "0"',
 )
 _RETRY_SECONDS_RE = re.compile(r"retry\s+in\s+([0-9]+(?:\.[0-9]+)?)\s*s", re.IGNORECASE)
+
+
+def _quota_day_str() -> str:
+    """Return current quota date in America/Los_Angeles (midnight PT reset)."""
+    return datetime.now(ZoneInfo(config.QUOTA_TIMEZONE)).date().isoformat()
 
 
 def _get_client() -> genai.Client:
@@ -84,10 +91,11 @@ def _build_cache_key(
     temperature: float,
     sample_id: str | int | None,
 ) -> tuple[str, dict[str, Any]]:
+    canonical_schema = _canonicalize_schema(schema)
     payload = {
         "model": model,
         "prompt": prompt,
-        "schema": _canonicalize_schema(schema),
+        "schema": canonical_schema,
         "temperature": float(temperature),
         "sample_id": sample_id,
     }
@@ -99,6 +107,11 @@ def _build_cache_key(
     )
     digest = hashlib.sha256(serialized.encode("utf-8")).hexdigest()
     return digest, payload
+
+
+def _estimate_tokens(prompt: str, canonical_schema: Any) -> int:
+    schema_len = len(json.dumps(canonical_schema, separators=(",", ":"), ensure_ascii=False))
+    return max(1, (len(prompt) + schema_len) // 3 + 256)
 
 
 def _atomic_write_json(path: Path, data: Any) -> None:
@@ -123,10 +136,10 @@ def _load_usage_unlocked() -> dict[str, dict[str, int]]:
     return raw
 
 
-def _reserve_rate_slot(model: str) -> None:
-    """Block until an RPM slot is free, enforce RPD quota, and record one request attempt."""
+def _reserve_rate_slot(model: str, est_tokens: int) -> list[Any]:
+    """Enforce RPD, RPM, and TPM limits and record one request attempt."""
     limits = config.get_model_limits(model)
-    today = date.today().isoformat()
+    today = _quota_day_str()
 
     while True:
         sleep_seconds = 0.0
@@ -137,31 +150,50 @@ def _reserve_rate_slot(model: str) -> None:
             if used_today >= limits.rpd:
                 raise DailyQuotaExhaustedError(
                     f"Daily quota reached for model '{model}': {used_today}/{limits.rpd} "
-                    f"requests used today ({today}). Stopping to avoid exceeding quota."
+                    f"requests used today ({today} {config.QUOTA_TIMEZONE}). "
+                    "Stopping to avoid exceeding quota."
                 )
 
             now = time.monotonic()
-            window = _rpm_windows[model]
-            while window and (now - window[0]) >= 60.0:
-                window.popleft()
+            rpm_window = _rpm_windows[model]
+            while rpm_window and (now - rpm_window[0]) >= 60.0:
+                rpm_window.popleft()
 
-            if len(window) < limits.rpm:
-                window.append(now)
+            tpm_window = _tpm_windows[model]
+            while tpm_window and (now - tpm_window[0][0]) >= 60.0:
+                tpm_window.popleft()
+
+            used_tokens = sum(int(entry[1]) for entry in tpm_window)
+            rpm_blocked = len(rpm_window) >= limits.rpm
+            tpm_blocked = bool(tpm_window) and (used_tokens + est_tokens > limits.tpm)
+
+            if not rpm_blocked and not tpm_blocked:
+                rpm_window.append(now)
+                tpm_entry: list[Any] = [now, est_tokens]
+                tpm_window.append(tpm_entry)
                 day_usage[model] = used_today + 1
                 _atomic_write_json(config.LLM_USAGE_FILE, usage)
                 _call_counts[model]["api_calls"] += 1
-                return
+                return tpm_entry
 
-            sleep_seconds = max(0.05, (window[0] + 60.05) - now)
+            wait_rpm = ((rpm_window[0] + 60.05) - now) if rpm_blocked else 0.0
+            wait_tpm = ((tpm_window[0][0] + 60.05) - now) if tpm_blocked else 0.0
+            sleep_seconds = max(0.05, wait_rpm, wait_tpm)
 
         time.sleep(sleep_seconds)
 
 
+def _update_tpm_entry(tpm_entry: list[Any], response: Any) -> None:
+    usage_meta = getattr(response, "usage_metadata", None)
+    total_tokens = getattr(usage_meta, "total_token_count", None) if usage_meta else None
+    if isinstance(total_tokens, int) and total_tokens > 0:
+        with _lock:
+            tpm_entry[1] = total_tokens
+
+
 def _is_daily_quota_error(exc: errors.APIError) -> bool:
     text = f"{getattr(exc, 'status', '')} {getattr(exc, 'message', '')} {exc}".lower()
-    if any(marker in text for marker in _DAILY_QUOTA_MARKERS):
-        return True
-    return False
+    return any(marker in text for marker in _DAILY_QUOTA_MARKERS)
 
 
 def _extract_retry_delay(exc: errors.APIError) -> float | None:
@@ -219,6 +251,16 @@ def get_call_counts() -> dict[str, Any]:
     }
 
 
+def get_daily_usage(model: str | None = None) -> dict[str, int] | int:
+    """Return persistent request count(s) for the current America/Los_Angeles quota day."""
+    today = _quota_day_str()
+    with _lock:
+        day_usage = dict(_load_usage_unlocked().get(today, {}))
+    if model is not None:
+        return int(day_usage.get(model, 0))
+    return {k: int(v) for k, v in day_usage.items()}
+
+
 def generate_json(
     prompt: str,
     schema: dict[str, Any] | type[BaseModel] | types.Schema,
@@ -228,14 +270,16 @@ def generate_json(
     *,
     use_cache: bool = True,
     max_retries: int = 5,
-    base_backoff: float = 2.0,
+    max_503_retries: int = 2,
+    base_backoff: float = 6.0,
     max_backoff: float = 60.0,
 ) -> dict[str, Any] | list[Any]:
     """Generate JSON matching `schema` using the official google-genai SDK.
 
-    Enforces per-model RPM/RPD limits, retries 429 and 5xx errors with exponential
-    backoff, halts immediately on daily quota exhaustion, and caches responses on disk
-    keyed by (model, prompt, schema, temperature, sample_id).
+    Enforces per-model RPM, TPM, and America/Los_Angeles RPD limits, retries 429
+    and 5xx errors with exponential backoff (capping 503 retries at 2 without
+    switching models), halts immediately on daily quota exhaustion, and caches
+    responses on disk keyed by (model, prompt, schema, temperature, sample_id).
     """
     cache_key, key_payload = _build_cache_key(
         model=model,
@@ -262,16 +306,20 @@ def generate_json(
         response_schema=schema,
         temperature=float(temperature),
     )
+    est_tokens = _estimate_tokens(prompt, key_payload["schema"])
 
     last_error: Exception | None = None
+    retries_503 = 0
     for attempt in range(max_retries + 1):
-        _reserve_rate_slot(model)
+        tpm_entry = _reserve_rate_slot(model, est_tokens)
         try:
             response = client.models.generate_content(
                 model=model,
                 contents=prompt,
                 config=gen_config,
             )
+            _update_tpm_entry(tpm_entry, response)
+
             parsed_json: Any = None
             raw_text = getattr(response, "text", None)
             if raw_text:
@@ -300,18 +348,26 @@ def generate_json(
             last_error = exc
             code = getattr(exc, "code", None)
             status = (getattr(exc, "status", None) or "").upper()
+            msg = getattr(exc, "message", None) or str(exc)
             is_429 = code == 429 or status == "RESOURCE_EXHAUSTED"
+            is_503 = code == 503 or status == "UNAVAILABLE"
             is_5xx = isinstance(code, int) and 500 <= code < 600
 
             if is_429 and _is_daily_quota_error(exc):
                 raise DailyQuotaExhaustedError(
-                    f"Daily quota exhausted for model '{model}': {getattr(exc, 'message', None) or exc}"
+                    f"Daily quota exhausted for model '{model}': {msg}"
                 ) from exc
 
-            if not (is_429 or is_5xx) or attempt >= max_retries:
+            if is_503:
+                if retries_503 >= max_503_retries or attempt >= max_retries:
+                    raise LLMError(
+                        f"Model '{model}' returned HTTP 503 UNAVAILABLE after {retries_503} "
+                        f"retries ({retries_503 + 1} attempts). Stopping without switching models: {msg}"
+                    ) from exc
+                retries_503 += 1
+            elif not (is_429 or is_5xx) or attempt >= max_retries:
                 raise LLMError(
-                    f"Gemini API error for model '{model}' (code={code}, status={status}): "
-                    f"{getattr(exc, 'message', None) or exc}"
+                    f"Gemini API error for model '{model}' (code={code}, status={status}): {msg}"
                 ) from exc
 
             with _lock:
@@ -327,5 +383,16 @@ def generate_json(
             raise LLMError(
                 f"Model '{model}' returned invalid JSON despite schema constraint: {exc}"
             ) from exc
+
+        except (TimeoutError, OSError) as exc:
+            last_error = exc
+            if attempt >= max_retries:
+                raise LLMError(
+                    f"Network/timeout error calling model '{model}' after {attempt + 1} attempts: {exc}"
+                ) from exc
+            with _lock:
+                _call_counts[model]["retries"] += 1
+            delay = min(max_backoff, base_backoff * (2**attempt)) + random.uniform(0.0, 0.5)
+            time.sleep(delay)
 
     raise LLMError(f"Gemini request failed for model '{model}': {last_error}")

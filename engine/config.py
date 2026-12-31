@@ -33,23 +33,28 @@ FINAL_DATES: list[str] = [
     "2027-01-01",
 ]
 
-# Directories
+# Directories and quota timezone
 DATA_DIR: Path = PROJECT_ROOT / "data"
 CACHE_DIR: Path = PROJECT_ROOT / "cache"
 LLM_CACHE_DIR: Path = CACHE_DIR / "llm"
 LLM_USAGE_FILE: Path = CACHE_DIR / "usage.json"
+RUNS_DIR: Path = PROJECT_ROOT / "runs"
+RUNS_BUILD_DIR: Path = RUNS_DIR / "build"
+QUOTA_TIMEZONE: str = "America/Los_Angeles"
 
 
 @dataclass(frozen=True)
 class ModelLimits:
-    """Per-model request rate limits."""
+    """Per-model request and token rate limits."""
 
     rpm: int
     rpd: int
+    tpm: int
 
 
 DEFAULT_RPM: int = 5
-DEFAULT_RPD: int = 250
+DEFAULT_RPD: int = 20
+DEFAULT_TPM: int = 250_000
 
 
 def _read_positive_int(env_name: str, default: int) -> int:
@@ -67,19 +72,21 @@ def _read_positive_int(env_name: str, default: int) -> int:
 
 MODEL_RATE_LIMITS: dict[str, ModelLimits] = {
     CREATOR_MODEL: ModelLimits(
-        rpm=_read_positive_int("CREATOR_RPM", DEFAULT_RPM),
-        rpd=_read_positive_int("CREATOR_RPD", DEFAULT_RPD),
+        rpm=_read_positive_int("CREATOR_RPM", 5),
+        rpd=_read_positive_int("CREATOR_RPD", 20),
+        tpm=_read_positive_int("CREATOR_TPM", 250_000),
     ),
     PLAYER_MODEL: ModelLimits(
-        rpm=_read_positive_int("PLAYER_RPM", DEFAULT_RPM),
-        rpd=_read_positive_int("PLAYER_RPD", DEFAULT_RPD),
+        rpm=_read_positive_int("PLAYER_RPM", 15),
+        rpd=_read_positive_int("PLAYER_RPD", 500),
+        tpm=_read_positive_int("PLAYER_TPM", 250_000),
     ),
 }
 
 
 def get_model_limits(model: str) -> ModelLimits:
-    """Return configured RPM and RPD limits for a model."""
+    """Return configured RPM, RPD, and TPM limits for a model."""
     return MODEL_RATE_LIMITS.get(
         model,
-        ModelLimits(rpm=DEFAULT_RPM, rpd=DEFAULT_RPD),
+        ModelLimits(rpm=DEFAULT_RPM, rpd=DEFAULT_RPD, tpm=DEFAULT_TPM),
     )
