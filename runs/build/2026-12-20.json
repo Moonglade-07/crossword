@@ -2,38 +2,38 @@
   "puzzle_id": "build-2026-12-20",
   "news_date": "2026-12-20",
   "grid": [
-    "##D######",
-    "BURDON#A#",
-    "##A####D#",
-    "##Y##W#H#",
-    "KITAGAWA#",
-    "E#O##L#N#",
-    "RANDALL##",
-    "C####I###",
-    "H###ISGRO"
+    "##TARIFFS",
+    "#B####U#T",
+    "#U####N#U",
+    "TRUMP#E#N",
+    "#T##R#R#T",
+    "HOSPITAL#",
+    "#N##S#L##",
+    "####O####",
+    "TRAINER##"
   ],
   "words": [
     {
-      "id": "1D",
-      "direction": "down",
+      "id": "1A",
+      "direction": "across",
       "row": 1,
       "col": 3,
-      "answer": "DRAYTON",
-      "clue": "Young player joining the professional circuit next season after defeating Jeffrey de Graaf",
-      "topic": "sports",
+      "answer": "TARIFFS",
+      "clue": "Donald Trump measures creating headwinds for carmakers",
+      "topic": "current_affairs",
       "source": {
-        "title": "Beau Greaves produces electric comeback to steal Luke Littler’s thunder",
-        "url": "https://www.theguardian.com/sport/2026/dec/20/beau-greaves-gabriel-clemens-luke-littler-pdc-world-championship-darts",
+        "title": "Thousands of Jaguar owners face EV charging limit over battery fire fears",
+        "url": "https://www.theguardian.com/business/2026/dec/20/jaguar-i-pace-ev-car-owners-charging-limit-battery-fire-risk",
         "published_date": "2026-12-20"
       }
     },
     {
-      "id": "2A",
-      "direction": "across",
-      "row": 2,
-      "col": 1,
-      "answer": "BURDON",
-      "clue": "Singer whose powerful vocals captivated a young listener",
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "FUNERAL",
+      "clue": "Solemn ceremony discussed in a musical interview",
       "topic": "entertainment",
       "source": {
         "title": "‘The song I want at my funeral? I’ll make my mind up on the day’: Shakin’ Stevens’ honest playlist",
@@ -44,24 +44,24 @@
     {
       "id": "3D",
       "direction": "down",
-      "row": 2,
-      "col": 8,
-      "answer": "ADHAN",
-      "clue": "Group co-founded by brothers in 2003 with industrial and commercial space",
-      "topic": "current_affairs",
+      "row": 1,
+      "col": 9,
+      "answer": "STUNT",
+      "clue": "Daring performance feat performed over the Thames",
+      "topic": "entertainment",
       "source": {
-        "title": "Who is the Blackburn property tycoon behind Poundland’s rescue?",
-        "url": "https://www.theguardian.com/business/2026/dec/20/blackburn-property-tycoon-poundland-salim-patel-adhan-group",
+        "title": "Dynamo vs Houdini review – these magic tricks are so implausible that they’re just annoying",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/20/dynamo-vs-houdini-review-steven-frayne",
         "published_date": "2026-12-20"
       }
     },
     {
       "id": "4D",
       "direction": "down",
-      "row": 4,
-      "col": 6,
-      "answer": "WALLIS",
-      "clue": "Producer who snapped up a talented actress after seeing her in Isabel",
+      "row": 2,
+      "col": 2,
+      "answer": "BURTON",
+      "clue": "Welsh actor who co-starred in Anne of the Thousand Days",
       "topic": "entertainment",
       "source": {
         "title": "Geneviève Bujold obituary",
@@ -72,10 +72,38 @@
     {
       "id": "5A",
       "direction": "across",
-      "row": 5,
+      "row": 4,
       "col": 1,
-      "answer": "KITAGAWA",
-      "clue": "Everton player taken to hospital for tests on a neck injury",
+      "answer": "TRUMP",
+      "clue": "US leader whose announced trade measures worry car manufacturers",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Thousands of Jaguar owners face EV charging limit over battery fire fears",
+        "url": "https://www.theguardian.com/business/2026/dec/20/jaguar-i-pace-ev-car-owners-charging-limit-battery-fire-risk",
+        "published_date": "2026-12-20"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 4,
+      "col": 5,
+      "answer": "PRISON",
+      "clue": "High-security facility featured in a breakout escape stunt",
+      "topic": "entertainment",
+      "source": {
+        "title": "Dynamo vs Houdini review – these magic tricks are so implausible that they’re just annoying",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/20/dynamo-vs-houdini-review-steven-frayne",
+        "published_date": "2026-12-20"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "HOSPITAL",
+      "clue": "Medical facility visited for neck injury tests",
       "topic": "sports",
       "source": {
         "title": "Everton’s Hikaru Kitagawa out of hospital after neck injury scare in WSL",
@@ -84,51 +112,25 @@
       }
     },
     {
-      "id": "5D",
-      "direction": "down",
-      "row": 5,
-      "col": 1,
-      "answer": "KERCH",
-      "clue": "Bridge connecting annexed Crimea to Russia attacked by Ukraine",
-      "topic": "current_affairs",
-      "source": {
-        "title": "Ukraine launches fresh attack on Kerch bridge as Russia-Europe tensions rise",
-        "url": "https://www.theguardian.com/world/2026/dec/20/ukraine-fresh-attack-kerch-bridge-russia-europe-tensions",
-        "published_date": "2026-12-20"
-      }
-    },
-    {
-      "id": "6A",
-      "direction": "across",
-      "row": 7,
-      "col": 1,
-      "answer": "RANDALL",
-      "clue": "Buzzing scrum-half who limped off with an ominous-looking knee injury",
-      "topic": "sports",
-      "source": {
-        "title": "Bristol hold off Harlequins to move into title contention before Barrett era starts",
-        "url": "https://www.theguardian.com/sport/2026/dec/20/bristol-harlequins-prem-rugby-union-match-report",
-        "published_date": "2026-12-20"
-      }
-    },
-    {
-      "id": "7A",
+      "id": "8A",
       "direction": "across",
       "row": 9,
-      "col": 5,
-      "answer": "ISGRO",
-      "clue": "Player who burst into the line down the short side for an opening score",
+      "col": 1,
+      "answer": "TRAINER",
+      "clue": "Equine professional who prepared over 2,000 winners",
       "topic": "sports",
       "source": {
-        "title": "Bristol hold off Harlequins to move into title contention before Barrett era starts",
-        "url": "https://www.theguardian.com/sport/2026/dec/20/bristol-harlequins-prem-rugby-union-match-report",
+        "title": "Luca Cumani obituary",
+        "url": "https://www.theguardian.com/sport/2026/dec/20/luca-cumani-obituary",
         "published_date": "2026-12-20"
       }
     }
   ],
   "plays": [],
   "build_info": {
-    "crossings": 9,
+    "crossings": 8,
+    "name_count": 2,
+    "common_count": 6,
     "relaxations": []
   }
 }
