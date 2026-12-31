@@ -110,8 +110,41 @@ def _cmd_build(date_str: str) -> int:
         articles = news.fetch_news(normalized_date)
         print(f"Fetched {len(articles)} articles to {news_path}", flush=True)
 
-    gen_result = creator.generate_candidates(normalized_date, articles=articles)
-    grid_result = grid.build_grid(gen_result["candidates"])
+    combined_candidates: list[dict] = []
+    seen_answers: set[str] = set()
+    grid_result: dict | None = None
+
+    for batch_idx in range(3):
+        gen_result = creator.generate_candidates(
+            normalized_date,
+            articles=articles,
+            batch_index=batch_idx,
+            exclude_answers=seen_answers,
+        )
+        for cand in gen_result["candidates"]:
+            if cand["answer"] not in seen_answers:
+                seen_answers.add(cand["answer"])
+                combined_candidates.append(cand)
+
+        try:
+            grid_result = grid.build_grid(
+                combined_candidates,
+                min_per_topic=2,
+                min_headline_answers=2,
+                max_names=3,
+                relax_topic_quota=False,
+            )
+            break
+        except grid.GridBuildError as exc:
+            if batch_idx == 2:
+                raise
+            print(
+                f"Grid build attempt {batch_idx + 1} failed ({exc}); generating additional candidates...",
+                flush=True,
+            )
+
+    assert grid_result is not None
+    type_by_answer = {c["answer"]: c.get("word_type", "common") for c in combined_candidates}
 
     puzzle = {
         "puzzle_id": f"build-{normalized_date}",
@@ -121,6 +154,8 @@ def _cmd_build(date_str: str) -> int:
         "plays": [],
         "build_info": {
             "crossings": grid_result["crossings"],
+            "name_count": grid_result["name_count"],
+            "common_count": grid_result["common_count"],
             "relaxations": grid_result["relaxations"],
         },
     }
@@ -131,7 +166,11 @@ def _cmd_build(date_str: str) -> int:
     tmp_path.write_text(json.dumps(puzzle, indent=2, ensure_ascii=False), encoding="utf-8")
     tmp_path.replace(output_path)
 
-    print(f"\nSaved puzzle to {output_path} (crossings={grid_result['crossings']})")
+    print(
+        f"\nSaved puzzle to {output_path} "
+        f"(crossings={grid_result['crossings']}, common={grid_result['common_count']}, "
+        f"names={grid_result['name_count']}/3)"
+    )
     if grid_result["relaxations"]:
         print("Quota relaxations applied:")
         for note in grid_result["relaxations"]:
@@ -143,8 +182,9 @@ def _cmd_build(date_str: str) -> int:
 
     print("\nWords and Clues:")
     for word in puzzle["words"]:
+        wtype = type_by_answer.get(word["answer"], "common")
         print(
-            f"  {word['id']:>3} | {word['answer']:<9} | {word['topic']:<15} | "
+            f"  {word['id']:>3} | {word['answer']:<9} | {wtype:<6} | {word['topic']:<15} | "
             f"{word['clue']} [source: {word['source']['title']}]"
         )
 
