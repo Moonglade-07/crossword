@@ -102,17 +102,17 @@ def test_creator_validation_and_factcheck_models():
 
     def fake_llm_call(**kwargs):
         calls.append((kwargs["model"], kwargs["sample_id"]))
-        if kwargs["model"] == config.CREATOR_MODEL:
+        if str(kwargs["sample_id"]).startswith("candidates-"):
             return fake_gen
-        assert kwargs["model"] == config.PLAYER_MODEL
+        assert str(kwargs["sample_id"]).startswith("factcheck-")
         return fake_factcheck
 
     with patch("engine.creator.llm.generate_json", side_effect=fake_llm_call):
         res = creator.generate_candidates("2026-12-20", articles=articles)
 
     assert calls == [
-        ("gemini-3.8-flash", "candidates-2026-12-20"),
-        ("gemini-3.5-flash-lite", "factcheck-2026-12-20"),
+        (config.CREATOR_MODEL, "candidates-2026-12-20"),
+        (config.PLAYER_MODEL, "factcheck-2026-12-20"),
     ]
 
     answers = [c["answer"] for c in res["candidates"]]
@@ -174,3 +174,40 @@ def test_quota_limits_and_503_retry_cap():
             # Subsequent call reloads persistent usage.json cleanly
             saved_usage = json.loads((tmp_path / "usage.json").read_text(encoding="utf-8"))
             assert saved_usage[llm._quota_day_str()][config.CREATOR_MODEL] == 3
+
+
+def test_shared_model_quota_across_creator_and_player_calls():
+    shared_model = "gemini-3.5-flash-lite"
+    assert config.get_model_limits(shared_model) == config.ModelLimits(
+        rpm=15, rpd=500, tpm=250_000
+    )
+
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_path = Path(tmp)
+        with (
+            patch.object(config, "LLM_CACHE_DIR", tmp_path / "llm"),
+            patch.object(config, "LLM_USAGE_FILE", tmp_path / "usage.json"),
+            patch.object(config, "GEMINI_API_KEY", "test-key"),
+            patch.object(config, "CREATOR_MODEL", shared_model),
+            patch.object(config, "PLAYER_MODEL", shared_model),
+            patch.dict(
+                config.MODEL_RATE_LIMITS,
+                {shared_model: config.ModelLimits(rpm=15, rpd=2, tpm=250_000)},
+            ),
+        ):
+            llm._client = None
+            llm._rpm_windows.clear()
+            llm._tpm_windows.clear()
+            llm._call_counts.clear()
+
+            fake_client = MagicMock()
+            fake_client.models.generate_content.return_value = SimpleNamespace(text='{"ok": true}')
+            llm._client = fake_client
+
+            schema = {"type": "object", "properties": {"ok": {"type": "boolean"}}}
+            llm.generate_json("creator prompt", schema, model=config.CREATOR_MODEL, sample_id="c1", use_cache=False)
+            llm.generate_json("player prompt", schema, model=config.PLAYER_MODEL, sample_id="p1", use_cache=False)
+
+            assert llm.get_daily_usage(shared_model) == 2
+            with pytest.raises(llm.DailyQuotaExhaustedError):
+                llm.generate_json("third prompt", schema, model=config.PLAYER_MODEL, sample_id="p2", use_cache=False)

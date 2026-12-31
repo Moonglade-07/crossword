@@ -15,9 +15,11 @@ load_dotenv(PROJECT_ROOT / ".env")
 GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "").strip()
 GUARDIAN_API_KEY: str = os.getenv("GUARDIAN_API_KEY", "").strip()
 
-# Model IDs
-CREATOR_MODEL: str = "gemini-3.8-flash"
-PLAYER_MODEL: str = "gemini-3.5-flash-lite"
+# Model IDs (overridable via .env / environment)
+DEFAULT_CREATOR_MODEL: str = "gemini-3.8-flash"
+DEFAULT_PLAYER_MODEL: str = "gemini-3.5-flash-lite"
+CREATOR_MODEL: str = os.getenv("CREATOR_MODEL", DEFAULT_CREATOR_MODEL).strip() or DEFAULT_CREATOR_MODEL
+PLAYER_MODEL: str = os.getenv("PLAYER_MODEL", DEFAULT_PLAYER_MODEL).strip() or DEFAULT_PLAYER_MODEL
 
 # Dataset date splits
 TRAIN_DATES: list[str] = [
@@ -70,23 +72,32 @@ def _read_positive_int(env_name: str, default: int) -> int:
     return value
 
 
+def _model_env_prefix(model: str) -> str:
+    return "".join(ch if ch.isalnum() else "_" for ch in model.upper()).strip("_")
+
+
+# Limits keyed by model ID so creator and player calls on the same model share one quota.
 MODEL_RATE_LIMITS: dict[str, ModelLimits] = {
-    CREATOR_MODEL: ModelLimits(
-        rpm=_read_positive_int("CREATOR_RPM", 5),
-        rpd=_read_positive_int("CREATOR_RPD", 20),
-        tpm=_read_positive_int("CREATOR_TPM", 250_000),
+    "gemini-3.8-flash": ModelLimits(
+        rpm=_read_positive_int("GEMINI_3_8_FLASH_RPM", 5),
+        rpd=_read_positive_int("GEMINI_3_8_FLASH_RPD", 20),
+        tpm=_read_positive_int("GEMINI_3_8_FLASH_TPM", 250_000),
     ),
-    PLAYER_MODEL: ModelLimits(
-        rpm=_read_positive_int("PLAYER_RPM", 15),
-        rpd=_read_positive_int("PLAYER_RPD", 500),
-        tpm=_read_positive_int("PLAYER_TPM", 250_000),
+    "gemini-3.5-flash-lite": ModelLimits(
+        rpm=_read_positive_int("GEMINI_3_5_FLASH_LITE_RPM", 15),
+        rpd=_read_positive_int("GEMINI_3_5_FLASH_LITE_RPD", 500),
+        tpm=_read_positive_int("GEMINI_3_5_FLASH_LITE_TPM", 250_000),
     ),
 }
 
 
 def get_model_limits(model: str) -> ModelLimits:
-    """Return configured RPM, RPD, and TPM limits for a model."""
-    return MODEL_RATE_LIMITS.get(
-        model,
-        ModelLimits(rpm=DEFAULT_RPM, rpd=DEFAULT_RPD, tpm=DEFAULT_TPM),
+    """Return configured RPM, RPD, and TPM limits for `model`."""
+    if model in MODEL_RATE_LIMITS:
+        return MODEL_RATE_LIMITS[model]
+    prefix = _model_env_prefix(model)
+    return ModelLimits(
+        rpm=_read_positive_int(f"{prefix}_RPM", DEFAULT_RPM),
+        rpd=_read_positive_int(f"{prefix}_RPD", DEFAULT_RPD),
+        tpm=_read_positive_int(f"{prefix}_TPM", DEFAULT_TPM),
     )
