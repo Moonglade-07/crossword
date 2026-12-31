@@ -20,11 +20,13 @@ def _make_candidate(
     topic: str = "sports",
     in_headline: bool = False,
     word_type: str = "common",
+    difficulty_label: str = "medium",
 ) -> dict:
     return {
         "answer": answer,
         "clue": f"Clue describing an event from the daily {topic} report",
         "word_type": word_type,
+        "difficulty_label": difficulty_label,
         "topic": topic,
         "title": f"Headline for {answer.lower() if not in_headline else answer}",
         "url": f"https://example.com/{topic}/{answer.lower()}",
@@ -37,13 +39,14 @@ def _synthetic_candidate_pool() -> list[dict]:
     sports = ["WICKET", "STRIKER", "DERBY", "MEDAL", "SPRINT", "TROPHY", "RALLY", "GOALIE"]
     ent = ["TRAILER", "ALBUM", "ACTOR", "SINGER", "CINEMA", "STAGE", "DRAMA", "NOVEL"]
     ca = ["BUDGET", "MERGER", "TARIFF", "SENATE", "ENERGY", "MINER", "MARKET", "TRADE"]
+    labels = ["easy", "medium", "news_only", "easy", "medium", "news_only", "easy", "news_only"]
     pool = []
     for idx, w in enumerate(sports):
-        pool.append(_make_candidate(w, "sports", in_headline=(idx < 3), word_type=("name" if idx == 7 else "common")))
+        pool.append(_make_candidate(w, "sports", in_headline=(idx < 3), word_type=("name" if idx == 7 else "common"), difficulty_label=labels[idx]))
     for idx, w in enumerate(ent):
-        pool.append(_make_candidate(w, "entertainment", in_headline=(idx < 3), word_type=("name" if idx == 7 else "common")))
+        pool.append(_make_candidate(w, "entertainment", in_headline=(idx < 3), word_type=("name" if idx == 7 else "common"), difficulty_label=labels[idx]))
     for idx, w in enumerate(ca):
-        pool.append(_make_candidate(w, "current_affairs", in_headline=(idx < 3), word_type=("name" if idx == 7 else "common")))
+        pool.append(_make_candidate(w, "current_affairs", in_headline=(idx < 3), word_type=("name" if idx == 7 else "common"), difficulty_label=labels[idx]))
     return pool
 
 
@@ -131,6 +134,7 @@ def test_build_grid_deterministic_and_passes_checker():
     assert res1["relaxations"] == []
     assert res1["crossings"] >= 7
     assert res1["name_count"] <= 3
+    assert res1["difficulty_mix_achieved"] == {"easy": 3, "medium": 2, "news_only": 3}
 
     puzzle = {
         "puzzle_id": "build-test",
@@ -162,7 +166,47 @@ def test_build_grid_never_relaxes_max_names():
         _make_candidate("ALTMAN", "current_affairs", word_type="name"),
     ]
     with pytest.raises(grid.GridBuildError, match="max_names=3"):
-        grid.build_grid(pool, min_per_topic=2, min_headline_answers=0, max_names=3)
+        grid.build_grid(pool, min_per_topic=2, min_headline_answers=0, max_names=3, difficulty_mix=None)
+
+
+def test_difficulty_mix_relaxes_by_smallest_step_keeping_topic_and_name_limits():
+    # Pool has only 1 'medium' word, so default mix (3 easy, 2 medium, 3 news_only)
+    # is infeasible by 1 word and must relax by exactly 1 swap while keeping >=2 per topic & <=3 names.
+    pool = [
+        _make_candidate("WICKET", "sports", in_headline=True, difficulty_label="easy"),
+        _make_candidate("STRIKER", "sports", in_headline=False, difficulty_label="easy"),
+        _make_candidate("DERBY", "sports", in_headline=False, difficulty_label="news_only"),
+        _make_candidate("MEDAL", "sports", in_headline=False, difficulty_label="news_only"),
+        _make_candidate("TRAILER", "entertainment", in_headline=True, difficulty_label="easy"),
+        _make_candidate("ALBUM", "entertainment", in_headline=False, difficulty_label="medium"),
+        _make_candidate("ACTOR", "entertainment", in_headline=False, difficulty_label="news_only"),
+        _make_candidate("SINGER", "entertainment", in_headline=False, difficulty_label="news_only"),
+        _make_candidate("BUDGET", "current_affairs", in_headline=True, difficulty_label="easy"),
+        _make_candidate("MERGER", "current_affairs", in_headline=False, difficulty_label="easy"),
+        _make_candidate("TARIFF", "current_affairs", in_headline=False, difficulty_label="news_only"),
+        _make_candidate("SENATE", "current_affairs", in_headline=False, difficulty_label="news_only"),
+    ]
+
+    res = grid.build_grid(
+        pool,
+        min_per_topic=2,
+        min_headline_answers=2,
+        max_names=3,
+        difficulty_mix={"easy": 3, "medium": 2, "news_only": 3},
+        relax_topic_quota=False,
+        seed=42,
+    )
+
+    achieved = res["difficulty_mix_achieved"]
+    swaps = sum(
+        max(0, achieved[k] - {"easy": 3, "medium": 2, "news_only": 3}[k])
+        for k in ("easy", "medium", "news_only")
+    )
+    assert swaps == 1
+    assert any("Relaxed difficulty mix by 1 word(s)" in note for note in res["relaxations"])
+    assert res["name_count"] <= 3
+    for t in grid.TOPICS:
+        assert sum(1 for w in res["words"] if w["topic"] == t) >= 2
 
 
 def test_build_grid_relaxes_infeasible_quotas_when_enabled():

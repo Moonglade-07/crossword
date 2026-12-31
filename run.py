@@ -133,6 +133,7 @@ def _cmd_build(date_str: str) -> int:
                 min_per_topic=2,
                 min_headline_answers=2,
                 max_names=3,
+                difficulty_mix=grid.DEFAULT_DIFFICULTY_MIX,
                 relax_topic_quota=False,
             )
             break
@@ -145,7 +146,15 @@ def _cmd_build(date_str: str) -> int:
             )
 
     assert grid_result is not None
-    type_by_answer = {c["answer"]: c.get("word_type", "common") for c in combined_candidates}
+    cand_by_answer = {c["answer"]: c for c in combined_candidates}
+    word_meta = {
+        w["id"]: {
+            "label": cand_by_answer[w["answer"]].get("difficulty_label", "medium"),
+            "word_type": cand_by_answer[w["answer"]].get("word_type", "common"),
+            "answer_in_headline": bool(cand_by_answer[w["answer"]].get("answer_in_headline", False)),
+        }
+        for w in grid_result["words"]
+    }
 
     puzzle = {
         "puzzle_id": f"build-{normalized_date}",
@@ -157,7 +166,10 @@ def _cmd_build(date_str: str) -> int:
             "crossings": grid_result["crossings"],
             "name_count": grid_result["name_count"],
             "common_count": grid_result["common_count"],
+            "difficulty_mix_target": grid_result["difficulty_mix_target"],
+            "difficulty_mix_achieved": grid_result["difficulty_mix_achieved"],
             "relaxations": grid_result["relaxations"],
+            "word_meta": word_meta,
         },
     }
 
@@ -170,7 +182,7 @@ def _cmd_build(date_str: str) -> int:
     print(
         f"\nSaved puzzle to {output_path} "
         f"(crossings={grid_result['crossings']}, common={grid_result['common_count']}, "
-        f"names={grid_result['name_count']}/3)"
+        f"names={grid_result['name_count']}/3, mix={grid_result['difficulty_mix_achieved']})"
     )
     if grid_result["relaxations"]:
         print("Quota relaxations applied:")
@@ -183,9 +195,11 @@ def _cmd_build(date_str: str) -> int:
 
     print("\nWords and Clues:")
     for word in puzzle["words"]:
-        wtype = type_by_answer.get(word["answer"], "common")
+        meta = word_meta[word["id"]]
+        hl_tag = "headline" if meta["answer_in_headline"] else "body"
         print(
-            f"  {word['id']:>3} | {word['answer']:<9} | {wtype:<6} | {word['topic']:<15} | "
+            f"  {word['id']:>3} | {word['answer']:<9} | {meta['label']:<9} | "
+            f"{meta['word_type']:<6} | {hl_tag:<8} | {word['topic']:<15} | "
             f"{word['clue']} [source: {word['source']['title']}]"
         )
 
