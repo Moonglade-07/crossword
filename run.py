@@ -11,7 +11,7 @@ from datetime import date
 from pydantic import BaseModel
 
 import check_puzzle
-from engine import config, creator, grid, llm, news, play
+from engine import config, creator, grid, llm, news, play, policy, train
 
 
 class CheckResponse(BaseModel):
@@ -254,6 +254,11 @@ def _cmd_play(date_str: str) -> int:
     return 1 if errs else 0
 
 
+def _cmd_train() -> int:
+    train.run_training(verbose=True)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="News Crossword Engine CLI")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -268,6 +273,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     play_parser_cmd = subparsers.add_parser("play", help="Play built puzzle for YYYY-MM-DD with all personas")
     play_parser_cmd.add_argument("date", help="Date to play in YYYY-MM-DD format")
+
+    subparsers.add_parser("train", help="Run 5-round self-improvement loop across TRAIN_DATES")
     return parser
 
 
@@ -284,6 +291,8 @@ def main(argv: list[str] | None = None) -> int:
             return _cmd_build(args.date)
         if args.command == "play":
             return _cmd_play(args.date)
+        if args.command == "train":
+            return _cmd_train()
     except (llm.LLMError, news.NewsFetchError, grid.GridBuildError, ValueError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
