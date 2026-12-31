@@ -225,3 +225,31 @@ def test_shared_model_quota_across_creator_and_player_calls():
             assert llm.get_daily_usage(shared_model) == 2
             with pytest.raises(llm.DailyQuotaExhaustedError):
                 llm.generate_json("third prompt", schema, model=config.PLAYER_MODEL, sample_id="p2", use_cache=False)
+
+
+def test_creator_truncates_article_body_to_600_words():
+    long_body = " ".join(f"w{i}" for i in range(900)) + " TAIL_AFTER_600"
+    articles = [
+        {
+            "headline": "Long sports report",
+            "url": "https://example.com/sports/long",
+            "published_date": "2026-12-20",
+            "body": long_body,
+            "topic": "sports",
+        }
+    ]
+    seen_prompts = []
+
+    def fake_llm(**kwargs):
+        seen_prompts.append(kwargs["prompt"])
+        if str(kwargs["sample_id"]).startswith("candidates-"):
+            return {"candidates": []}
+        return {"reviews": []}
+
+    with patch("engine.creator.llm.generate_json", side_effect=fake_llm):
+        creator.generate_candidates("2026-12-20", articles=articles)
+
+    assert seen_prompts
+    assert "TAIL_AFTER_600" not in seen_prompts[0]
+    assert "w599" in seen_prompts[0]
+    assert "w600" not in seen_prompts[0]

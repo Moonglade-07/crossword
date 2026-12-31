@@ -23,7 +23,6 @@ TOPIC_SECTIONS: dict[str, tuple[str, ...]] = {
 
 MAX_ARTICLES_PER_TOPIC = 8
 MIN_BODY_WORDS = 200
-MAX_BODY_WORDS = 600
 
 _TAG_RE = re.compile(r"<[^>]+>")
 _WHITESPACE_RE = re.compile(r"\s+")
@@ -97,7 +96,7 @@ def _parse_article(item: dict[str, Any], requested_date: str, topic: str) -> dic
         "headline": headline,
         "url": url,
         "published_date": published_date,
-        "body": " ".join(words[:MAX_BODY_WORDS]),
+        "body": " ".join(words),
         "topic": topic,
     }
 

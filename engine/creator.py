@@ -15,6 +15,7 @@ CANDIDATES_PER_TOPIC = 20
 TOPICS = ("sports", "entertainment", "current_affairs")
 MAX_CLUE_WORDS = 12
 MIN_EDITOR_SCORE = 4
+CREATOR_BODY_WORD_LIMIT = 600
 
 _ALPHA_WORD_RE = re.compile(r"[A-Za-z]+")
 _RAW_TOKEN_RE = re.compile(r"[A-Za-z][A-Za-z'-]*")
@@ -661,7 +662,15 @@ def generate_candidates(
     if not articles:
         raise ValueError(f"No articles available for {date_str}.")
 
-    articles_by_id = {f"A{idx:02d}": art for idx, art in enumerate(articles)}
+    # Truncate bodies to first 600 words for creator/editor prompts to save tokens
+    # while data/YYYY-MM-DD.json keeps the full body for the player.
+    articles_by_id = {
+        f"A{idx:02d}": {
+            **art,
+            "body": " ".join(str(art.get("body", "")).split()[:CREATOR_BODY_WORD_LIMIT]),
+        }
+        for idx, art in enumerate(articles)
+    }
     seen_answers = {ans.upper() for ans in (exclude_answers or set())}
 
     raw_by_topic: dict[str, int] = {t: 0 for t in TOPICS}
