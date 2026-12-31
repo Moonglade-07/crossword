@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from collections import defaultdict
 from datetime import date
 
 from pydantic import BaseModel
 
-from engine import config, llm, news
+from engine import config, creator, grid, llm, news
 
 
 class CheckResponse(BaseModel):
@@ -37,7 +38,10 @@ def _cmd_check() -> int:
         exists = model_id in available_set
         status = "FOUND" if exists else "MISSING"
         limits = config.get_model_limits(model_id)
-        print(f"  - {label}: {model_id} [{status}] (rpm={limits.rpm}, rpd={limits.rpd})")
+        print(
+            f"  - {label}: {model_id} [{status}] "
+            f"(rpm={limits.rpm}, rpd={limits.rpd}, tpm={limits.tpm})"
+        )
         if not exists:
             missing = True
 
@@ -90,6 +94,61 @@ def _cmd_fetch(date_str: str) -> int:
     return 0
 
 
+def _cmd_build(date_str: str) -> int:
+    try:
+        normalized_date = date.fromisoformat(date_str).isoformat()
+    except ValueError:
+        print(f"ERROR: Invalid date '{date_str}'. Expected YYYY-MM-DD.", file=sys.stderr)
+        return 1
+
+    news_path = news.get_news_path(normalized_date)
+    if news_path.exists():
+        articles = news.load_news(normalized_date)
+        print(f"Loaded {len(articles)} cached articles from {news_path}", flush=True)
+    else:
+        print(f"News file missing for {normalized_date}; fetching from Guardian...", flush=True)
+        articles = news.fetch_news(normalized_date)
+        print(f"Fetched {len(articles)} articles to {news_path}", flush=True)
+
+    gen_result = creator.generate_candidates(normalized_date, articles=articles)
+    grid_result = grid.build_grid(gen_result["candidates"])
+
+    puzzle = {
+        "puzzle_id": f"build-{normalized_date}",
+        "news_date": normalized_date,
+        "grid": grid_result["grid"],
+        "words": grid_result["words"],
+        "plays": [],
+        "build_info": {
+            "crossings": grid_result["crossings"],
+            "relaxations": grid_result["relaxations"],
+        },
+    }
+
+    output_path = config.RUNS_BUILD_DIR / f"{normalized_date}.json"
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = output_path.with_name(f".{output_path.name}.tmp")
+    tmp_path.write_text(json.dumps(puzzle, indent=2, ensure_ascii=False), encoding="utf-8")
+    tmp_path.replace(output_path)
+
+    print(f"\nSaved puzzle to {output_path} (crossings={grid_result['crossings']})")
+    if grid_result["relaxations"]:
+        print("Quota relaxations applied:")
+        for note in grid_result["relaxations"]:
+            print(f"  - {note}")
+
+    print("\nGrid:")
+    for row in puzzle["grid"]:
+        print("  " + " ".join(row))
+
+    print("\nWords and Clues:")
+    for word in puzzle["words"]:
+        print(f"  {word['id']:>3} | {word['answer']:<9} | {word['topic']:<15} | {word['clue']}")
+
+    print(f"\nCall counter summary: {llm.get_call_counts()}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="News Crossword Engine CLI")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -98,6 +157,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     fetch_parser = subparsers.add_parser("fetch", help="Fetch Guardian articles for YYYY-MM-DD")
     fetch_parser.add_argument("date", help="Date to fetch in YYYY-MM-DD format")
+
+    build_parser_cmd = subparsers.add_parser("build", help="Build a 9x9 crossword for YYYY-MM-DD")
+    build_parser_cmd.add_argument("date", help="Date to build in YYYY-MM-DD format")
     return parser
 
 
@@ -110,7 +172,9 @@ def main(argv: list[str] | None = None) -> int:
             return _cmd_check()
         if args.command == "fetch":
             return _cmd_fetch(args.date)
-    except (llm.LLMError, news.NewsFetchError) as exc:
+        if args.command == "build":
+            return _cmd_build(args.date)
+    except (llm.LLMError, news.NewsFetchError, grid.GridBuildError, ValueError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
     return 1
