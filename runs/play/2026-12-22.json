@@ -136,11 +136,15 @@
         },
         {
           "word": "7A",
-          "guess": "BARRY"
+          "guess": "MANAGER"
+        },
+        {
+          "word": "6A",
+          "guess": "MISSILE"
         },
         {
           "word": "3D",
-          "guess": "REFKAVANAGH"
+          "guess": "KAVANAGH"
         },
         {
           "word": "1A",
@@ -148,19 +152,19 @@
         },
         {
           "word": "2D",
-          "guess": "VIDEO"
-        },
-        {
-          "word": "6A",
-          "guess": "USSTRIKE"
+          "guess": "FILMS"
         },
         {
           "word": "4D",
-          "guess": ""
+          "guess": "HENRIK"
+        },
+        {
+          "word": "5D",
+          "guess": "GUITAR"
         }
       ],
-      "gave_up": true,
-      "words_solved": 2
+      "gave_up": false,
+      "words_solved": 4
     },
     {
       "persona": "entertainment_fan",
@@ -170,63 +174,79 @@
           "guess": "IPSWICH"
         },
         {
-          "word": "6A",
-          "guess": "AIRSTRIKE"
+          "word": "1A",
+          "guess": "TREASURY"
         },
         {
-          "word": "3D",
-          "guess": "COOPER"
+          "word": "1D",
+          "guess": "TOTTENHAM"
         },
         {
           "word": "2D",
-          "guess": "X"
-        }
-      ],
-      "gave_up": true,
-      "words_solved": 0
-    },
-    {
-      "persona": "current_affairs_fan",
-      "attempts": [
+          "guess": "EMAIL"
+        },
         {
           "word": "6A",
           "guess": "STRIKE"
         },
         {
+          "word": "5D",
+          "guess": "GUITAR"
+        },
+        {
+          "word": "4D",
+          "guess": "CRAFT"
+        },
+        {
+          "word": "3D",
+          "guess": "POSTECO"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
           "word": "7A",
           "guess": "IPSWICH"
+        },
+        {
+          "word": "6A",
+          "guess": "STRIKE"
+        },
+        {
+          "word": "2D",
+          "guess": "TWEET"
         },
         {
           "word": "1A",
           "guess": "TREASURY"
         },
         {
-          "word": "2D",
-          "guess": "XBOX"
-        },
-        {
           "word": "4D",
-          "guess": "HENRIK"
-        },
-        {
-          "word": "1D",
-          "guess": "BRIGHTON"
+          "guess": "ACTING"
         },
         {
           "word": "3D",
           "guess": "REFEREE"
         },
         {
+          "word": "1D",
+          "guess": "TOTTENHAM"
+        },
+        {
           "word": "5D",
-          "guess": ""
+          "guess": "GUITAR"
         }
       ],
       "gave_up": false,
-      "words_solved": 3
+      "words_solved": 6
     }
   ],
   "player_model": "gemini-3.5-flash-lite",
-  "player_sha256": "c2cc62827ee9291dbb0664517dddeb436f25cecbe070dfb61bcd33f5d9c38ec9",
+  "player_sha256": "801a1aaae432f533bd554b074d86c338de7e5535ee0467f5b25a21674ece6620",
   "build_info": {
     "crossings": 8,
     "name_count": 2,

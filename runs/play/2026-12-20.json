@@ -135,6 +135,10 @@
           "guess": "HOSPITAL"
         },
         {
+          "word": "5A",
+          "guess": "TRUMP"
+        },
+        {
           "word": "8A",
           "guess": "CUMANIS"
         },
@@ -143,28 +147,12 @@
           "guess": "BUJOLD"
         },
         {
-          "word": "5A",
-          "guess": "TRUMP"
-        },
-        {
-          "word": "6D",
-          "guess": "PRISON"
-        },
-        {
           "word": "3D",
-          "guess": "BIGBEN"
-        },
-        {
-          "word": "1A",
-          "guess": "TARRIFS"
-        },
-        {
-          "word": "2D",
-          "guess": ""
+          "guess": "MAGIC"
         }
       ],
       "gave_up": true,
-      "words_solved": 3
+      "words_solved": 2
     },
     {
       "persona": "entertainment_fan",
@@ -174,36 +162,36 @@
           "guess": "BUJOLD"
         },
         {
+          "word": "7A",
+          "guess": "HOSPITAL"
+        },
+        {
           "word": "5A",
           "guess": "TRUMP"
+        },
+        {
+          "word": "1A",
+          "guess": "TARIFFS"
+        },
+        {
+          "word": "3D",
+          "guess": "STUNT"
         },
         {
           "word": "6D",
           "guess": "PRISON"
         },
         {
-          "word": "7A",
-          "guess": "HOSPITAL"
-        },
-        {
           "word": "8A",
-          "guess": ""
-        },
-        {
-          "word": "3D",
-          "guess": ""
+          "guess": "TRAINER"
         },
         {
           "word": "2D",
-          "guess": "REQUIEM"
-        },
-        {
-          "word": "1A",
-          "guess": "TARIFFS"
+          "guess": "FUNERAL"
         }
       ],
       "gave_up": false,
-      "words_solved": 4
+      "words_solved": 7
     },
     {
       "persona": "current_affairs_fan",
@@ -213,40 +201,40 @@
           "guess": "TRUMP"
         },
         {
-          "word": "7A",
-          "guess": "KITAGAWA"
-        },
-        {
           "word": "1A",
           "guess": "TARIFFS"
         },
         {
-          "word": "8A",
-          "guess": ""
-        },
-        {
-          "word": "3D",
-          "guess": ""
+          "word": "7A",
+          "guess": "HOSPITAL"
         },
         {
           "word": "4D",
-          "guess": "BUJOLD"
+          "guess": "BURTON"
         },
         {
-          "word": "2D",
-          "guess": "FUNERAL"
+          "word": "8A",
+          "guess": "CUMANIS"
+        },
+        {
+          "word": "3D",
+          "guess": "STUNT"
         },
         {
           "word": "6D",
           "guess": "PRISON"
+        },
+        {
+          "word": "2D",
+          "guess": "FUNERAL"
         }
       ],
       "gave_up": false,
-      "words_solved": 4
+      "words_solved": 7
     }
   ],
   "player_model": "gemini-3.5-flash-lite",
-  "player_sha256": "c2cc62827ee9291dbb0664517dddeb436f25cecbe070dfb61bcd33f5d9c38ec9",
+  "player_sha256": "801a1aaae432f533bd554b074d86c338de7e5535ee0467f5b25a21674ece6620",
   "build_info": {
     "crossings": 8,
     "name_count": 2,
