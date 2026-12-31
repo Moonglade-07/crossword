@@ -1,0 +1,541 @@
+{
+  "final_policy_version": "v4",
+  "final_policy_loss": 1,
+  "final_policy_round": 5,
+  "final_policy_date": "2026-12-28",
+  "final_policy": {
+    "version": "v4",
+    "topic_quota": {
+      "sports": 3,
+      "entertainment": 3,
+      "current_affairs": 2
+    },
+    "difficulty_mix": {
+      "easy": 3,
+      "medium": 2,
+      "news_only": 3
+    },
+    "headline_answer_count": 2,
+    "clue_directness": {
+      "sports": 5,
+      "entertainment": 3,
+      "current_affairs": 4
+    },
+    "preferred_length_range": [
+      4,
+      8
+    ],
+    "clue_rules": [],
+    "parent_version": "v1"
+  },
+  "final_policy_note": "Final policy is v4 (lowest loss=1 in Round 5 on 2026-12-28), selected strictly from policies that were actually played (v0..v4). v5 was produced by reflecting after Round 5 and was not played.",
+  "unplayed_post_final_version": "v5",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-20",
+      "policy_version": "v0",
+      "base_policy_version": "v0",
+      "next_policy_version": "v1",
+      "rolled_back_to_best": false,
+      "words_solved": {
+        "sports_fan": 0,
+        "entertainment_fan": 4,
+        "current_affairs_fan": 5
+      },
+      "gave_up": {
+        "sports_fan": true,
+        "entertainment_fan": false,
+        "current_affairs_fan": false
+      },
+      "distances": {
+        "sports_fan": 5,
+        "entertainment_fan": 1,
+        "current_affairs_fan": 0
+      },
+      "loss": 6,
+      "difficulty_labels": {
+        "easy": 22,
+        "medium": 9,
+        "news_only": 21
+      },
+      "achieved_mix": {
+        "easy": 3,
+        "medium": 2,
+        "news_only": 3
+      },
+      "relaxations": [],
+      "diagnosis": "Sports fan completely failed (0/8) due to excessive difficulty and zero solved words, while entertainment and current affairs performed decently (4 and 5 solved). Sports directness needs to increase to help the sports fan.",
+      "policy_diff": {
+        "clue_directness": {
+          "from": {
+            "sports": 3,
+            "entertainment": 3,
+            "current_affairs": 3
+          },
+          "to": {
+            "sports": 4,
+            "entertainment": 3,
+            "current_affairs": 3
+          }
+        }
+      },
+      "reasons": [
+        "Increase sports clue directness to make sports clues more accessible and help the struggling sports fan solve words."
+      ],
+      "applied_changes": [
+        {
+          "field": "clue_directness",
+          "before": {
+            "sports": 3,
+            "entertainment": 3,
+            "current_affairs": 3
+          },
+          "after": {
+            "sports": 4,
+            "entertainment": 3,
+            "current_affairs": 3
+          },
+          "reason": "Increase sports clue directness to make sports clues more accessible and help the struggling sports fan solve words.",
+          "predicted_effect": {
+            "sports_fan": "up",
+            "entertainment_fan": "same",
+            "current_affairs_fan": "same",
+            "summary": "Improves sports persona performance without disrupting others."
+          }
+        }
+      ],
+      "skipped_notes": [],
+      "predicted_effect": {
+        "sports_fan": "up",
+        "entertainment_fan": "same",
+        "current_affairs_fan": "same",
+        "summary": "Sports fan gets closer to the target range of 5-6 solved words."
+      },
+      "previous_prediction_came_true": null
+    },
+    {
+      "round": 2,
+      "date": "2026-12-21",
+      "policy_version": "v1",
+      "base_policy_version": "v1",
+      "next_policy_version": "v2",
+      "rolled_back_to_best": false,
+      "words_solved": {
+        "sports_fan": 2,
+        "entertainment_fan": 6,
+        "current_affairs_fan": 5
+      },
+      "gave_up": {
+        "sports_fan": true,
+        "entertainment_fan": false,
+        "current_affairs_fan": false
+      },
+      "distances": {
+        "sports_fan": 3,
+        "entertainment_fan": 0,
+        "current_affairs_fan": 0
+      },
+      "loss": 3,
+      "difficulty_labels": {
+        "easy": 22,
+        "medium": 2,
+        "news_only": 18
+      },
+      "achieved_mix": {
+        "easy": 4,
+        "medium": 0,
+        "news_only": 4
+      },
+      "relaxations": [
+        "Relaxed difficulty mix by 2 word(s) from {'easy': 3, 'medium': 2, 'news_only': 3} to {'easy': 4, 'medium': 0, 'news_only': 4}"
+      ],
+      "diagnosis": "Sports fan solved only 2 words due to high difficulty on news-only items. Entertainment and current affairs fans performed well (6 and 5). We need to make sports clues more direct to help the sports fan reach the target of 5.",
+      "policy_diff": {
+        "clue_directness": {
+          "from": {
+            "sports": 4,
+            "entertainment": 3,
+            "current_affairs": 3
+          },
+          "to": {
+            "sports": 5,
+            "entertainment": 3,
+            "current_affairs": 3
+          }
+        }
+      },
+      "reasons": [
+        "Increase sports clue directness to 5 so the sports fan can solve more news-only sports clues."
+      ],
+      "applied_changes": [
+        {
+          "field": "clue_directness",
+          "before": {
+            "sports": 4,
+            "entertainment": 3,
+            "current_affairs": 3
+          },
+          "after": {
+            "sports": 5,
+            "entertainment": 3,
+            "current_affairs": 3
+          },
+          "reason": "Increase sports clue directness to 5 so the sports fan can solve more news-only sports clues.",
+          "predicted_effect": {
+            "sports_fan": "up",
+            "entertainment_fan": "same",
+            "current_affairs_fan": "same",
+            "summary": "Sports fan solves more due to direct clues."
+          }
+        }
+      ],
+      "skipped_notes": [],
+      "predicted_effect": {
+        "sports_fan": "up",
+        "entertainment_fan": "same",
+        "current_affairs_fan": "same",
+        "summary": "Sports fan improves performance while others remain stable."
+      },
+      "previous_prediction_came_true": {
+        "status": "partial",
+        "matched_personas": 2,
+        "summary": "partial (2/3): sports_fan: pred=up actual_delta=+2 (hit), entertainment_fan: pred=same actual_delta=+2 (miss), current_affairs_fan: pred=same actual_delta=+0 (hit)",
+        "per_persona": {
+          "sports_fan": {
+            "predicted": "up",
+            "delta": 2,
+            "matched": true
+          },
+          "entertainment_fan": {
+            "predicted": "same",
+            "delta": 2,
+            "matched": false
+          },
+          "current_affairs_fan": {
+            "predicted": "same",
+            "delta": 0,
+            "matched": true
+          }
+        }
+      }
+    },
+    {
+      "round": 3,
+      "date": "2026-12-22",
+      "policy_version": "v2",
+      "base_policy_version": "v2",
+      "next_policy_version": "v3",
+      "rolled_back_to_best": false,
+      "words_solved": {
+        "sports_fan": 3,
+        "entertainment_fan": 7,
+        "current_affairs_fan": 6
+      },
+      "gave_up": {
+        "sports_fan": true,
+        "entertainment_fan": false,
+        "current_affairs_fan": false
+      },
+      "distances": {
+        "sports_fan": 2,
+        "entertainment_fan": 1,
+        "current_affairs_fan": 0
+      },
+      "loss": 3,
+      "difficulty_labels": {
+        "easy": 26,
+        "medium": 5,
+        "news_only": 12
+      },
+      "achieved_mix": {
+        "easy": 4,
+        "medium": 1,
+        "news_only": 3
+      },
+      "relaxations": [
+        "Relaxed difficulty mix by 1 word(s) from {'easy': 3, 'medium': 2, 'news_only': 3} to {'easy': 4, 'medium': 1, 'news_only': 3}"
+      ],
+      "diagnosis": "Sports fan underperformed with 3 solves due to high difficulty on news_only/headline items and giving up early. Entertainment fan is slightly above target at 7 solves, while current_affairs fan is on target at 6.",
+      "policy_diff": {
+        "difficulty_mix": {
+          "from": {
+            "easy": 3,
+            "medium": 2,
+            "news_only": 3
+          },
+          "to": {
+            "easy": 4,
+            "medium": 2,
+            "news_only": 2
+          }
+        }
+      },
+      "reasons": [
+        "Increase easy answers to help the struggling sports fan reach the target of 5 solves."
+      ],
+      "applied_changes": [
+        {
+          "field": "difficulty_mix",
+          "before": {
+            "easy": 3,
+            "medium": 2,
+            "news_only": 3
+          },
+          "after": {
+            "easy": 4,
+            "medium": 2,
+            "news_only": 2
+          },
+          "reason": "Increase easy answers to help the struggling sports fan reach the target of 5 solves.",
+          "predicted_effect": {
+            "sports_fan": "up",
+            "entertainment_fan": "same",
+            "current_affairs_fan": "same",
+            "summary": "Sports fan solves more easy clues and reaches the target range."
+          }
+        }
+      ],
+      "skipped_notes": [],
+      "predicted_effect": {
+        "sports_fan": "up",
+        "entertainment_fan": "same",
+        "current_affairs_fan": "same",
+        "summary": "Sports fan improves to target solve count, others remain stable."
+      },
+      "previous_prediction_came_true": {
+        "status": "true",
+        "matched_personas": 3,
+        "summary": "true (3/3): sports_fan: pred=up actual_delta=+1 (hit), entertainment_fan: pred=same actual_delta=+1 (hit), current_affairs_fan: pred=same actual_delta=+1 (hit)",
+        "per_persona": {
+          "sports_fan": {
+            "predicted": "up",
+            "delta": 1,
+            "matched": true
+          },
+          "entertainment_fan": {
+            "predicted": "same",
+            "delta": 1,
+            "matched": true
+          },
+          "current_affairs_fan": {
+            "predicted": "same",
+            "delta": 1,
+            "matched": true
+          }
+        }
+      }
+    },
+    {
+      "round": 4,
+      "date": "2026-12-23",
+      "policy_version": "v3",
+      "base_policy_version": "v1",
+      "next_policy_version": "v4",
+      "rolled_back_to_best": true,
+      "words_solved": {
+        "sports_fan": 3,
+        "entertainment_fan": 4,
+        "current_affairs_fan": 2
+      },
+      "gave_up": {
+        "sports_fan": true,
+        "entertainment_fan": false,
+        "current_affairs_fan": false
+      },
+      "distances": {
+        "sports_fan": 2,
+        "entertainment_fan": 1,
+        "current_affairs_fan": 3
+      },
+      "loss": 6,
+      "difficulty_labels": {
+        "easy": 16,
+        "medium": 8,
+        "news_only": 15
+      },
+      "achieved_mix": {
+        "easy": 4,
+        "medium": 2,
+        "news_only": 2
+      },
+      "relaxations": [],
+      "diagnosis": "Reverting to v1 base after regression. Sports and current affairs fans scored below target, needing better clue directness to boost solves.",
+      "policy_diff": {
+        "clue_directness": {
+          "from": {
+            "sports": 4,
+            "entertainment": 3,
+            "current_affairs": 3
+          },
+          "to": {
+            "sports": 5,
+            "entertainment": 3,
+            "current_affairs": 4
+          }
+        }
+      },
+      "reasons": [
+        "Increase sports and current affairs clue directness to help struggling personas reach the target solve range."
+      ],
+      "applied_changes": [
+        {
+          "field": "clue_directness",
+          "before": {
+            "sports": 4,
+            "entertainment": 3,
+            "current_affairs": 3
+          },
+          "after": {
+            "sports": 5,
+            "entertainment": 3,
+            "current_affairs": 4
+          },
+          "reason": "Increase sports and current affairs clue directness to help struggling personas reach the target solve range.",
+          "predicted_effect": {
+            "sports_fan": "up",
+            "entertainment_fan": "same",
+            "current_affairs_fan": "up",
+            "summary": "Boosts sports and current affairs solved counts."
+          }
+        }
+      ],
+      "skipped_notes": [],
+      "predicted_effect": {
+        "sports_fan": "up",
+        "entertainment_fan": "same",
+        "current_affairs_fan": "up",
+        "summary": "Targeted directness increases solves for lagging personas."
+      },
+      "previous_prediction_came_true": {
+        "status": "false",
+        "matched_personas": 0,
+        "summary": "false (0/3): sports_fan: pred=up actual_delta=+0 (miss), entertainment_fan: pred=same actual_delta=-3 (miss), current_affairs_fan: pred=same actual_delta=-4 (miss)",
+        "per_persona": {
+          "sports_fan": {
+            "predicted": "up",
+            "delta": 0,
+            "matched": false
+          },
+          "entertainment_fan": {
+            "predicted": "same",
+            "delta": -3,
+            "matched": false
+          },
+          "current_affairs_fan": {
+            "predicted": "same",
+            "delta": -4,
+            "matched": false
+          }
+        }
+      }
+    },
+    {
+      "round": 5,
+      "date": "2026-12-28",
+      "policy_version": "v4",
+      "base_policy_version": "v4",
+      "next_policy_version": "v5",
+      "rolled_back_to_best": false,
+      "words_solved": {
+        "sports_fan": 6,
+        "entertainment_fan": 4,
+        "current_affairs_fan": 5
+      },
+      "gave_up": {
+        "sports_fan": false,
+        "entertainment_fan": false,
+        "current_affairs_fan": false
+      },
+      "distances": {
+        "sports_fan": 0,
+        "entertainment_fan": 1,
+        "current_affairs_fan": 0
+      },
+      "loss": 1,
+      "difficulty_labels": {
+        "easy": 20,
+        "medium": 7,
+        "news_only": 11
+      },
+      "achieved_mix": {
+        "easy": 4,
+        "medium": 1,
+        "news_only": 3
+      },
+      "relaxations": [
+        "Relaxed topic quota by 1 word(s) from {'sports': 3, 'entertainment': 3, 'current_affairs': 2} to {'sports': 2, 'entertainment': 3, 'current_affairs': 3}",
+        "Relaxed difficulty mix by 1 word(s) from {'easy': 3, 'medium': 2, 'news_only': 3} to {'easy': 4, 'medium': 1, 'news_only': 3}"
+      ],
+      "diagnosis": "Entertainment fan underperformed at 4/8 solved due to slightly high clue difficulty on their entertainment items. Sports and current affairs met targets.",
+      "policy_diff": {
+        "clue_directness": {
+          "from": {
+            "sports": 5,
+            "entertainment": 3,
+            "current_affairs": 4
+          },
+          "to": {
+            "sports": 5,
+            "entertainment": 4,
+            "current_affairs": 4
+          }
+        }
+      },
+      "reasons": [
+        "Increase entertainment directness slightly from 3 to 4 to help entertainment fan reach the target of 5 solved."
+      ],
+      "applied_changes": [
+        {
+          "field": "clue_directness",
+          "before": {
+            "sports": 5,
+            "entertainment": 3,
+            "current_affairs": 4
+          },
+          "after": {
+            "sports": 5,
+            "entertainment": 4,
+            "current_affairs": 4
+          },
+          "reason": "Increase entertainment directness slightly from 3 to 4 to help entertainment fan reach the target of 5 solved.",
+          "predicted_effect": {
+            "sports_fan": "same",
+            "entertainment_fan": "up",
+            "current_affairs_fan": "same",
+            "summary": "Improves entertainment fan score to 5."
+          }
+        }
+      ],
+      "skipped_notes": [],
+      "predicted_effect": {
+        "sports_fan": "same",
+        "entertainment_fan": "up",
+        "current_affairs_fan": "same",
+        "summary": "All personas should now fall within the 5-6 solved target range."
+      },
+      "previous_prediction_came_true": {
+        "status": "true",
+        "matched_personas": 3,
+        "summary": "true (3/3): sports_fan: pred=up actual_delta=+3 (hit), entertainment_fan: pred=same actual_delta=+0 (hit), current_affairs_fan: pred=up actual_delta=+3 (hit)",
+        "per_persona": {
+          "sports_fan": {
+            "predicted": "up",
+            "delta": 3,
+            "matched": true
+          },
+          "entertainment_fan": {
+            "predicted": "same",
+            "delta": 0,
+            "matched": true
+          },
+          "current_affairs_fan": {
+            "predicted": "up",
+            "delta": 3,
+            "matched": true
+          }
+        }
+      }
+    }
+  ]
+}

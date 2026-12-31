@@ -1,0 +1,404 @@
+{
+  "round": 2,
+  "date": "2026-12-21",
+  "played_policy_version": "v1",
+  "base_policy_version": "v1",
+  "next_policy_version": "v2",
+  "next_policy_path": "D:\\TEST PROJECTS\\crossword\\policies\\v2.json",
+  "rolled_back_to_best": false,
+  "regression_note": null,
+  "metrics": {
+    "per_persona": {
+      "sports_fan": {
+        "words_solved": 2,
+        "gave_up": true,
+        "distance": 3
+      },
+      "entertainment_fan": {
+        "words_solved": 6,
+        "gave_up": false,
+        "distance": 0
+      },
+      "current_affairs_fan": {
+        "words_solved": 5,
+        "gave_up": false,
+        "distance": 0
+      }
+    },
+    "loss": 3
+  },
+  "word_table": [
+    {
+      "id": "1A",
+      "answer_length": 6,
+      "topic": "entertainment",
+      "label": "easy",
+      "word_type": "common",
+      "source_location": "body",
+      "directness": 3,
+      "clue": "Profession Frankie Valli's father wanted him to pursue",
+      "solved_by": [
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "failed_by": [
+        "sports_fan"
+      ],
+      "not_attempted_by": [],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": 4,
+          "crossing_letters_shown": "0/6 (______)",
+          "outcome": "failed",
+          "wrong_guess": "SINGER"
+        },
+        "entertainment_fan": {
+          "attempt_position": 1,
+          "crossing_letters_shown": "0/6 (______)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "current_affairs_fan": {
+          "attempt_position": 3,
+          "crossing_letters_shown": "0/6 (______)",
+          "outcome": "solved",
+          "wrong_guess": null
+        }
+      }
+    },
+    {
+      "id": "2D",
+      "answer_length": 9,
+      "topic": "entertainment",
+      "label": "news_only",
+      "word_type": "common",
+      "source_location": "body",
+      "directness": 3,
+      "clue": "Helpful hotel worker in The Shining",
+      "solved_by": [
+        "entertainment_fan"
+      ],
+      "failed_by": [
+        "sports_fan",
+        "current_affairs_fan"
+      ],
+      "not_attempted_by": [],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": 5,
+          "crossing_letters_shown": "2/9 (______D_R)",
+          "outcome": "failed",
+          "wrong_guess": "CARETAKER"
+        },
+        "entertainment_fan": {
+          "attempt_position": 6,
+          "crossing_letters_shown": "4/9 (B_R_E___R)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "current_affairs_fan": {
+          "attempt_position": 4,
+          "crossing_letters_shown": "2/9 (B_______R)",
+          "outcome": "failed",
+          "wrong_guess": "POLLARDIS"
+        }
+      }
+    },
+    {
+      "id": "3A",
+      "answer_length": 6,
+      "topic": "current_affairs",
+      "label": "easy",
+      "word_type": "common",
+      "source_location": "headline",
+      "directness": 3,
+      "clue": "Creative writing composed by an experimental AI model",
+      "solved_by": [
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "failed_by": [],
+      "not_attempted_by": [
+        "sports_fan"
+      ],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": null,
+          "crossing_letters_shown": null,
+          "outcome": "not_attempted",
+          "wrong_guess": null
+        },
+        "entertainment_fan": {
+          "attempt_position": 2,
+          "crossing_letters_shown": "0/6 (______)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "current_affairs_fan": {
+          "attempt_position": 6,
+          "crossing_letters_shown": "1/6 (P_____)",
+          "outcome": "solved",
+          "wrong_guess": null
+        }
+      }
+    },
+    {
+      "id": "3D",
+      "answer_length": 7,
+      "topic": "current_affairs",
+      "label": "news_only",
+      "word_type": "name",
+      "source_location": "body",
+      "directness": 3,
+      "clue": "Guyanese UN undersecretary appointed as caretaker secretary general",
+      "solved_by": [
+        "current_affairs_fan"
+      ],
+      "failed_by": [
+        "sports_fan",
+        "entertainment_fan"
+      ],
+      "not_attempted_by": [],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": 3,
+          "crossing_letters_shown": "0/7 (_______)",
+          "outcome": "failed",
+          "wrong_guess": ""
+        },
+        "entertainment_fan": {
+          "attempt_position": 4,
+          "crossing_letters_shown": "1/7 (P______)",
+          "outcome": "failed",
+          "wrong_guess": "INDRANI"
+        },
+        "current_affairs_fan": {
+          "attempt_position": 2,
+          "crossing_letters_shown": "0/7 (_______)",
+          "outcome": "solved",
+          "wrong_guess": null
+        }
+      }
+    },
+    {
+      "id": "4D",
+      "answer_length": 5,
+      "topic": "sports",
+      "label": "news_only",
+      "word_type": "name",
+      "source_location": "body",
+      "directness": 4,
+      "clue": "Delighted manager guiding his team to seventh",
+      "solved_by": [],
+      "failed_by": [
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "not_attempted_by": [
+        "sports_fan"
+      ],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": null,
+          "crossing_letters_shown": null,
+          "outcome": "not_attempted",
+          "wrong_guess": null
+        },
+        "entertainment_fan": {
+          "attempt_position": 8,
+          "crossing_letters_shown": "2/5 (__E_Y)",
+          "outcome": "failed",
+          "wrong_guess": "CLAMOUR"
+        },
+        "current_affairs_fan": {
+          "attempt_position": 8,
+          "crossing_letters_shown": "1/5 (____Y)",
+          "outcome": "failed",
+          "wrong_guess": "DERBY"
+        }
+      }
+    },
+    {
+      "id": "5A",
+      "answer_length": 7,
+      "topic": "entertainment",
+      "label": "news_only",
+      "word_type": "common",
+      "source_location": "body",
+      "directness": 3,
+      "clue": "Agatha Christie's great passion featured in Three-Act Tragedy",
+      "solved_by": [
+        "entertainment_fan"
+      ],
+      "failed_by": [
+        "current_affairs_fan"
+      ],
+      "not_attempted_by": [
+        "sports_fan"
+      ],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": null,
+          "crossing_letters_shown": null,
+          "outcome": "not_attempted",
+          "wrong_guess": null
+        },
+        "entertainment_fan": {
+          "attempt_position": 5,
+          "crossing_letters_shown": "0/7 (_______)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "current_affairs_fan": {
+          "attempt_position": 5,
+          "crossing_letters_shown": "0/7 (_______)",
+          "outcome": "failed",
+          "wrong_guess": "POISONS"
+        }
+      }
+    },
+    {
+      "id": "6A",
+      "answer_length": 5,
+      "topic": "sports",
+      "label": "easy",
+      "word_type": "name",
+      "source_location": "headline",
+      "directness": 4,
+      "clue": "Famous historic horse race held in June",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "failed_by": [],
+      "not_attempted_by": [],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": 2,
+          "crossing_letters_shown": "0/5 (_____)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "entertainment_fan": {
+          "attempt_position": 7,
+          "crossing_letters_shown": "1/5 (D____)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "current_affairs_fan": {
+          "attempt_position": 7,
+          "crossing_letters_shown": "0/5 (_____)",
+          "outcome": "solved",
+          "wrong_guess": null
+        }
+      }
+    },
+    {
+      "id": "7A",
+      "answer_length": 5,
+      "topic": "sports",
+      "label": "easy",
+      "word_type": "common",
+      "source_location": "headline",
+      "directness": 4,
+      "clue": "Pub sport played at Alexandra Palace",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "failed_by": [],
+      "not_attempted_by": [],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": 1,
+          "crossing_letters_shown": "0/5 (_____)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "entertainment_fan": {
+          "attempt_position": 3,
+          "crossing_letters_shown": "0/5 (_____)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "current_affairs_fan": {
+          "attempt_position": 1,
+          "crossing_letters_shown": "0/5 (_____)",
+          "outcome": "solved",
+          "wrong_guess": null
+        }
+      }
+    }
+  ],
+  "diagnosis": "Sports fan solved only 2 words due to high difficulty on news-only items. Entertainment and current affairs fans performed well (6 and 5). We need to make sports clues more direct to help the sports fan reach the target of 5.",
+  "applied_changes": [
+    {
+      "field": "clue_directness",
+      "before": {
+        "sports": 4,
+        "entertainment": 3,
+        "current_affairs": 3
+      },
+      "after": {
+        "sports": 5,
+        "entertainment": 3,
+        "current_affairs": 3
+      },
+      "reason": "Increase sports clue directness to 5 so the sports fan can solve more news-only sports clues.",
+      "predicted_effect": {
+        "sports_fan": "up",
+        "entertainment_fan": "same",
+        "current_affairs_fan": "same",
+        "summary": "Sports fan solves more due to direct clues."
+      }
+    }
+  ],
+  "skipped_notes": [],
+  "policy_diff": {
+    "clue_directness": {
+      "from": {
+        "sports": 4,
+        "entertainment": 3,
+        "current_affairs": 3
+      },
+      "to": {
+        "sports": 5,
+        "entertainment": 3,
+        "current_affairs": 3
+      }
+    }
+  },
+  "predicted_effect": {
+    "sports_fan": "up",
+    "entertainment_fan": "same",
+    "current_affairs_fan": "same",
+    "summary": "Sports fan improves performance while others remain stable."
+  },
+  "next_policy": {
+    "version": "v2",
+    "topic_quota": {
+      "sports": 3,
+      "entertainment": 3,
+      "current_affairs": 2
+    },
+    "difficulty_mix": {
+      "easy": 3,
+      "medium": 2,
+      "news_only": 3
+    },
+    "headline_answer_count": 2,
+    "clue_directness": {
+      "sports": 5,
+      "entertainment": 3,
+      "current_affairs": 3
+    },
+    "preferred_length_range": [
+      4,
+      8
+    ],
+    "clue_rules": [],
+    "parent_version": "v1"
+  }
+}

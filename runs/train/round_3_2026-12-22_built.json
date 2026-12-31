@@ -1,0 +1,380 @@
+{
+  "puzzle_id": "train-r3-2026-12-22",
+  "news_date": "2026-12-22",
+  "grid": [
+    "#CYCLIST#",
+    "######T#E",
+    "#E##N#A#N",
+    "#MUSEUM#G",
+    "#A##T#I#I",
+    "#I##B#N#N",
+    "#L#PARADE",
+    "####L###E",
+    "MEDALS##R"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "CYCLIST",
+      "clue": "Athlete competing on two wheels in races and trials",
+      "topic": "sports",
+      "source": {
+        "title": "Irish Olympian ‘heartbroken’ after medals stolen from her car in Cambridge",
+        "url": "https://www.theguardian.com/sport/2026/dec/22/alice-sharpe-irish-olympian-medals-stolen-cambridge",
+        "published_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "STAMINA",
+      "clue": "Physical endurance needed to run hard throughout a match",
+      "topic": "sports",
+      "source": {
+        "title": "Miles better? The running data that could help Premier League teams go the distance",
+        "url": "https://www.theguardian.com/football/2026/dec/22/miles-better-the-running-data-that-could-help-premier-league-teams-go-the-distance",
+        "published_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 9,
+      "answer": "ENGINEER",
+      "clue": "Tech worker who might use automated tools instead of writing raw code",
+      "topic": "current_affairs",
+      "source": {
+        "title": "‘Otherwise you’ll get replaced’: how AI is forcing entry-level workers to ‘seniorize’",
+        "url": "https://www.theguardian.com/technology/2026/dec/22/new-entry-level-jobs-ai",
+        "published_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 2,
+      "answer": "EMAIL",
+      "clue": "Medium used by director James Cameron to share a tribute",
+      "topic": "entertainment",
+      "source": {
+        "title": "James Cameron, Ben Stiller and more pay tribute to Lance Henriksen: ‘He always inspired me’",
+        "url": "https://www.theguardian.com/film/2026/dec/22/lance-henriksen-tributes-james-cameron-ben-stiller",
+        "published_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 5,
+      "answer": "NETBALL",
+      "clue": "Sport played by Pandora while Adrian fails to notice",
+      "topic": "entertainment",
+      "source": {
+        "title": "The Secret Diary of Adrian Mole Aged 13 ¾ review – maybe this TV version should never have happened",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/22/the-secret-diary-of-adrian-mole-aged-13-review-bbc",
+        "published_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 4,
+      "col": 2,
+      "answer": "MUSEUM",
+      "clue": "Hartlepool exhibition venue threatened with closure in council cost cuts",
+      "topic": "current_affairs",
+      "source": {
+        "title": "‘Cultural vandalism’: anger at Reform plan to shut town’s museum and gallery",
+        "url": "https://www.theguardian.com/politics/2026/dec/22/cultural-vandalism-anger-reform-plan-shut-hartlepool-museum-gallery",
+        "published_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 4,
+      "answer": "PARADE",
+      "clue": "Festive procession down Newport Beach mentioned in the review",
+      "topic": "entertainment",
+      "source": {
+        "title": "Mr Irrelevant review – David Corenswet sports drama has heft and heart",
+        "url": "https://www.theguardian.com/film/2026/dec/22/mr-irrelevant-movie-review-david-corenswet",
+        "published_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "MEDALS",
+      "clue": "Prizes awarded to top athletes for championship victories",
+      "topic": "sports",
+      "source": {
+        "title": "Irish Olympian ‘heartbroken’ after medals stolen from her car in Cambridge",
+        "url": "https://www.theguardian.com/sport/2026/dec/22/alice-sharpe-irish-olympian-medals-stolen-cambridge",
+        "published_date": "2026-12-22"
+      }
+    }
+  ],
+  "plays": [],
+  "build_info": {
+    "policy_version": "v2",
+    "crossings": 8,
+    "name_count": 0,
+    "common_count": 8,
+    "topic_quota_target": {
+      "sports": 3,
+      "entertainment": 3,
+      "current_affairs": 2
+    },
+    "topic_quota_achieved": {
+      "sports": 3,
+      "entertainment": 3,
+      "current_affairs": 2
+    },
+    "difficulty_mix_target": {
+      "easy": 3,
+      "medium": 2,
+      "news_only": 3
+    },
+    "difficulty_mix_achieved": {
+      "easy": 4,
+      "medium": 1,
+      "news_only": 3
+    },
+    "candidate_difficulty_labels": {
+      "easy": 26,
+      "medium": 5,
+      "news_only": 12
+    },
+    "relaxations": [
+      "Relaxed difficulty mix by 1 word(s) from {'easy': 3, 'medium': 2, 'news_only': 3} to {'easy': 4, 'medium': 1, 'news_only': 3}"
+    ],
+    "word_meta": {
+      "1A": {
+        "label": "easy",
+        "word_type": "common",
+        "answer_in_headline": false,
+        "directness": 5
+      },
+      "2D": {
+        "label": "easy",
+        "word_type": "common",
+        "answer_in_headline": false,
+        "directness": 5
+      },
+      "3D": {
+        "label": "news_only",
+        "word_type": "common",
+        "answer_in_headline": false,
+        "directness": 3
+      },
+      "4D": {
+        "label": "news_only",
+        "word_type": "common",
+        "answer_in_headline": false,
+        "directness": 3
+      },
+      "5D": {
+        "label": "medium",
+        "word_type": "common",
+        "answer_in_headline": false,
+        "directness": 3
+      },
+      "6A": {
+        "label": "news_only",
+        "word_type": "common",
+        "answer_in_headline": true,
+        "directness": 3
+      },
+      "7A": {
+        "label": "easy",
+        "word_type": "common",
+        "answer_in_headline": false,
+        "directness": 3
+      },
+      "8A": {
+        "label": "easy",
+        "word_type": "common",
+        "answer_in_headline": true,
+        "directness": 5
+      }
+    },
+    "stats": {
+      "raw_by_topic": {
+        "sports": 20,
+        "entertainment": 20,
+        "current_affairs": 20
+      },
+      "code_valid_by_topic": {
+        "sports": 15,
+        "entertainment": 16,
+        "current_affairs": 13
+      },
+      "final_by_topic": {
+        "sports": 15,
+        "entertainment": 16,
+        "current_affairs": 12
+      },
+      "common_by_topic": {
+        "sports": 10,
+        "entertainment": 15,
+        "current_affairs": 10
+      },
+      "names_by_topic": {
+        "sports": 5,
+        "entertainment": 1,
+        "current_affairs": 2
+      },
+      "raw_count": 60,
+      "code_rejected": 16,
+      "code_rejection_reasons": {
+        "not_whole_word_in_article": 5,
+        "invalid_format_or_length": 6,
+        "split_name_or_phrase_clue": 5
+      },
+      "editor_rejected": 1,
+      "editor_rejection_reasons": {
+        "obscure_name+fairness=3<4+enjoyment=3<4": 1
+      },
+      "rejection_examples": [
+        {
+          "answer": "CRICKET",
+          "topic": "sports",
+          "stage": "code",
+          "reason": "not_whole_word_in_article",
+          "clue": "Bat and ball sport played internationally by South Africa and England"
+        },
+        {
+          "answer": "STADIUM",
+          "topic": "sports",
+          "stage": "code",
+          "reason": "not_whole_word_in_article",
+          "clue": "Large sports arena holding crowds for matches and events"
+        },
+        {
+          "answer": "BASKETBALL",
+          "topic": "sports",
+          "stage": "code",
+          "reason": "invalid_format_or_length",
+          "clue": "Indoor court sport involving shooting hoops with a large ball"
+        },
+        {
+          "answer": "STADIUMS",
+          "topic": "sports",
+          "stage": "code",
+          "reason": "not_whole_word_in_article",
+          "clue": "Venues hosting large sporting events and packed match crowds"
+        },
+        {
+          "answer": "CAMBRIDGE",
+          "topic": "sports",
+          "stage": "code",
+          "reason": "split_name_or_phrase_clue",
+          "clue": "University city in England where an Olympian had medals stolen"
+        },
+        {
+          "answer": "SINGER",
+          "topic": "entertainment",
+          "stage": "code",
+          "reason": "not_whole_word_in_article",
+          "clue": "Performer delivering a multilingual chorus in jazz artist's release"
+        },
+        {
+          "answer": "TRUMPET",
+          "topic": "entertainment",
+          "stage": "code",
+          "reason": "split_name_or_phrase_clue",
+          "clue": "Wistful intro instrument played by Enrico Rava"
+        },
+        {
+          "answer": "DIARY",
+          "topic": "entertainment",
+          "stage": "code",
+          "reason": "split_name_or_phrase_clue",
+          "clue": "Secret book chronicling a thirteen-and-three-quarter-year-old intellectual"
+        },
+        {
+          "answer": "APARTMENT",
+          "topic": "entertainment",
+          "stage": "code",
+          "reason": "split_name_or_phrase_clue",
+          "clue": "Vancouver residence where a fellow actor first met Lance"
+        },
+        {
+          "answer": "DEFICIT",
+          "topic": "current_affairs",
+          "stage": "code",
+          "reason": "not_whole_word_in_article",
+          "clue": "Public finance hole likely caused by stricter rules on utility companies"
+        },
+        {
+          "answer": "HYPOTHERMIA",
+          "topic": "current_affairs",
+          "stage": "code",
+          "reason": "invalid_format_or_length",
+          "clue": "Fatal winter freezing condition claiming the lives of infants in Gaza"
+        },
+        {
+          "answer": "VANDALISM",
+          "topic": "current_affairs",
+          "stage": "code",
+          "reason": "split_name_or_phrase_clue",
+          "clue": "Cultural destruction term used by angry residents opposing facility shutdowns"
+        },
+        {
+          "answer": "HARTLEPOOL",
+          "topic": "current_affairs",
+          "stage": "code",
+          "reason": "invalid_format_or_length",
+          "clue": "North-east town seeing angry protests over planned cultural venue closures"
+        },
+        {
+          "answer": "AUTOMATION",
+          "topic": "current_affairs",
+          "stage": "code",
+          "reason": "invalid_format_or_length",
+          "clue": "Artificial intelligence force that quietly shifted workplace tasks"
+        },
+        {
+          "answer": "NEWSLETTER",
+          "topic": "current_affairs",
+          "stage": "code",
+          "reason": "invalid_format_or_length",
+          "clue": "Periodic digital email update featuring commentary on future employment trends"
+        },
+        {
+          "answer": "ASSASSINATION",
+          "topic": "current_affairs",
+          "stage": "code",
+          "reason": "invalid_format_or_length",
+          "clue": "Targeted killing of three Iranians driving along an Iraqi highway"
+        },
+        {
+          "answer": "EISENKOT",
+          "topic": "current_affairs",
+          "stage": "editor",
+          "reason": "obscure_name+fairness=3<4+enjoyment=3<4 (Too obscure for a general crossword name.)",
+          "clue": "New Israeli prime minister heading up a government facing aid criticism"
+        }
+      ],
+      "final_count": 43,
+      "difficulty_labels": {
+        "easy": 26,
+        "medium": 5,
+        "news_only": 12
+      },
+      "headline_answers": 11
+    }
+  }
+}

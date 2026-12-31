@@ -1,0 +1,25 @@
+{
+  "version": "v3",
+  "topic_quota": {
+    "sports": 3,
+    "entertainment": 3,
+    "current_affairs": 2
+  },
+  "difficulty_mix": {
+    "easy": 4,
+    "medium": 2,
+    "news_only": 2
+  },
+  "headline_answer_count": 2,
+  "clue_directness": {
+    "sports": 5,
+    "entertainment": 3,
+    "current_affairs": 3
+  },
+  "preferred_length_range": [
+    4,
+    8
+  ],
+  "clue_rules": [],
+  "parent_version": "v2"
+}

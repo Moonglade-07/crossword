@@ -1,0 +1,401 @@
+{
+  "round": 4,
+  "date": "2026-12-23",
+  "played_policy_version": "v3",
+  "base_policy_version": "v1",
+  "next_policy_version": "v4",
+  "next_policy_path": "D:\\TEST PROJECTS\\crossword\\policies\\v4.json",
+  "rolled_back_to_best": true,
+  "regression_note": "Policy v3 increased loss to 6 (worse than best_loss=3 achieved in Round 2 under v1). Changes that failed: {\"difficulty_mix\": {\"from\": {\"easy\": 3, \"medium\": 2, \"news_only\": 3}, \"to\": {\"easy\": 4, \"medium\": 2, \"news_only\": 2}}, \"clue_directness\": {\"from\": {\"sports\": 4, \"entertainment\": 3, \"current_affairs\": 3}, \"to\": {\"sports\": 5, \"entertainment\": 3, \"current_affairs\": 3}}}. Reverting base back to v1; propose new small changes from v1.",
+  "metrics": {
+    "per_persona": {
+      "sports_fan": {
+        "words_solved": 3,
+        "gave_up": true,
+        "distance": 2
+      },
+      "entertainment_fan": {
+        "words_solved": 4,
+        "gave_up": false,
+        "distance": 1
+      },
+      "current_affairs_fan": {
+        "words_solved": 2,
+        "gave_up": false,
+        "distance": 3
+      }
+    },
+    "loss": 6
+  },
+  "word_table": [
+    {
+      "id": "1D",
+      "answer_length": 8,
+      "topic": "sports",
+      "label": "medium",
+      "word_type": "common",
+      "source_location": "body",
+      "directness": 5,
+      "clue": "Three-times tournament winner marching on before Christmas",
+      "solved_by": [],
+      "failed_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "not_attempted_by": [],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": 2,
+          "crossing_letters_shown": "0/8 (________)",
+          "outcome": "failed",
+          "wrong_guess": "VANGERWEN"
+        },
+        "entertainment_fan": {
+          "attempt_position": 3,
+          "crossing_letters_shown": "0/8 (________)",
+          "outcome": "failed",
+          "wrong_guess": "GERWENEN"
+        },
+        "current_affairs_fan": {
+          "attempt_position": 4,
+          "crossing_letters_shown": "0/8 (________)",
+          "outcome": "failed",
+          "wrong_guess": "VANGERWEN"
+        }
+      }
+    },
+    {
+      "id": "2A",
+      "answer_length": 4,
+      "topic": "current_affairs",
+      "label": "medium",
+      "word_type": "common",
+      "source_location": "body",
+      "directness": 3,
+      "clue": "Festive musical piece originally written in Latin by J F Wade",
+      "solved_by": [],
+      "failed_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "not_attempted_by": [],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": 6,
+          "crossing_letters_shown": "0/4 (____)",
+          "outcome": "failed",
+          "wrong_guess": "VADE"
+        },
+        "entertainment_fan": {
+          "attempt_position": 2,
+          "crossing_letters_shown": "0/4 (____)",
+          "outcome": "failed",
+          "wrong_guess": "NOTE"
+        },
+        "current_affairs_fan": {
+          "attempt_position": 1,
+          "crossing_letters_shown": "0/4 (____)",
+          "outcome": "failed",
+          "wrong_guess": "ADEH"
+        }
+      }
+    },
+    {
+      "id": "3D",
+      "answer_length": 5,
+      "topic": "entertainment",
+      "label": "easy",
+      "word_type": "common",
+      "source_location": "body",
+      "directness": 3,
+      "clue": "City official whose death in Carmel recalled a famous actor's political past",
+      "solved_by": [
+        "entertainment_fan"
+      ],
+      "failed_by": [
+        "sports_fan",
+        "current_affairs_fan"
+      ],
+      "not_attempted_by": [],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": 7,
+          "crossing_letters_shown": "1/5 (___O_)",
+          "outcome": "failed",
+          "wrong_guess": "ADAMS"
+        },
+        "entertainment_fan": {
+          "attempt_position": 4,
+          "crossing_letters_shown": "0/5 (_____)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "current_affairs_fan": {
+          "attempt_position": 7,
+          "crossing_letters_shown": "0/5 (_____)",
+          "outcome": "failed",
+          "wrong_guess": "HOULT"
+        }
+      }
+    },
+    {
+      "id": "4D",
+      "answer_length": 5,
+      "topic": "entertainment",
+      "label": "news_only",
+      "word_type": "name",
+      "source_location": "headline",
+      "directness": 3,
+      "clue": "Legendary American actor and director who led Carmel and starred in westerns",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan"
+      ],
+      "failed_by": [
+        "current_affairs_fan"
+      ],
+      "not_attempted_by": [],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": 3,
+          "crossing_letters_shown": "0/5 (_____)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "entertainment_fan": {
+          "attempt_position": 1,
+          "crossing_letters_shown": "0/5 (_____)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "current_affairs_fan": {
+          "attempt_position": 3,
+          "crossing_letters_shown": "0/5 (_____)",
+          "outcome": "failed",
+          "wrong_guess": "EASTWOOD"
+        }
+      }
+    },
+    {
+      "id": "5D",
+      "answer_length": 5,
+      "topic": "entertainment",
+      "label": "news_only",
+      "word_type": "common",
+      "source_location": "body",
+      "directness": 3,
+      "clue": "Musical instrument of an acclaimed vocalist that tugs at the listener heartstrings",
+      "solved_by": [],
+      "failed_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "not_attempted_by": [],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": 8,
+          "crossing_letters_shown": "1/5 (__I__)",
+          "outcome": "failed",
+          "wrong_guess": ""
+        },
+        "entertainment_fan": {
+          "attempt_position": 5,
+          "crossing_letters_shown": "0/5 (_____)",
+          "outcome": "failed",
+          "wrong_guess": "CELLO"
+        },
+        "current_affairs_fan": {
+          "attempt_position": 8,
+          "crossing_letters_shown": "0/5 (_____)",
+          "outcome": "failed",
+          "wrong_guess": "CELLO"
+        }
+      }
+    },
+    {
+      "id": "6D",
+      "answer_length": 6,
+      "topic": "current_affairs",
+      "label": "easy",
+      "word_type": "common",
+      "source_location": "headline",
+      "directness": 3,
+      "clue": "Accommodations booked through parliamentary systems in fraudulent expenses claims",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "failed_by": [],
+      "not_attempted_by": [],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": 5,
+          "crossing_letters_shown": "1/6 (_O____)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "entertainment_fan": {
+          "attempt_position": 6,
+          "crossing_letters_shown": "0/6 (______)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "current_affairs_fan": {
+          "attempt_position": 2,
+          "crossing_letters_shown": "0/6 (______)",
+          "outcome": "solved",
+          "wrong_guess": null
+        }
+      }
+    },
+    {
+      "id": "7A",
+      "answer_length": 9,
+      "topic": "sports",
+      "label": "easy",
+      "word_type": "common",
+      "source_location": "body",
+      "directness": 5,
+      "clue": "Tier upgrade achieved by Derby in the mid-nineties",
+      "solved_by": [
+        "sports_fan"
+      ],
+      "failed_by": [
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "not_attempted_by": [],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": 4,
+          "crossing_letters_shown": "1/9 (________N)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "entertainment_fan": {
+          "attempt_position": 7,
+          "crossing_letters_shown": "3/9 (__O_O___N)",
+          "outcome": "failed",
+          "wrong_guess": ""
+        },
+        "current_affairs_fan": {
+          "attempt_position": 6,
+          "crossing_letters_shown": "1/9 (__O______)",
+          "outcome": "failed",
+          "wrong_guess": ""
+        }
+      }
+    },
+    {
+      "id": "8A",
+      "answer_length": 7,
+      "topic": "sports",
+      "label": "easy",
+      "word_type": "common",
+      "source_location": "body",
+      "directness": 5,
+      "clue": "Procedure undergone by forward Hugo Ekitiké for a ruptured tendon",
+      "solved_by": [
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "failed_by": [
+        "sports_fan"
+      ],
+      "not_attempted_by": [],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": 1,
+          "crossing_letters_shown": "0/7 (_______)",
+          "outcome": "failed",
+          "wrong_guess": "ACHILLES"
+        },
+        "entertainment_fan": {
+          "attempt_position": 8,
+          "crossing_letters_shown": "1/7 (S______)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "current_affairs_fan": {
+          "attempt_position": 5,
+          "crossing_letters_shown": "1/7 (S______)",
+          "outcome": "solved",
+          "wrong_guess": null
+        }
+      }
+    }
+  ],
+  "diagnosis": "Reverting to v1 base after regression. Sports and current affairs fans scored below target, needing better clue directness to boost solves.",
+  "applied_changes": [
+    {
+      "field": "clue_directness",
+      "before": {
+        "sports": 4,
+        "entertainment": 3,
+        "current_affairs": 3
+      },
+      "after": {
+        "sports": 5,
+        "entertainment": 3,
+        "current_affairs": 4
+      },
+      "reason": "Increase sports and current affairs clue directness to help struggling personas reach the target solve range.",
+      "predicted_effect": {
+        "sports_fan": "up",
+        "entertainment_fan": "same",
+        "current_affairs_fan": "up",
+        "summary": "Boosts sports and current affairs solved counts."
+      }
+    }
+  ],
+  "skipped_notes": [],
+  "policy_diff": {
+    "clue_directness": {
+      "from": {
+        "sports": 4,
+        "entertainment": 3,
+        "current_affairs": 3
+      },
+      "to": {
+        "sports": 5,
+        "entertainment": 3,
+        "current_affairs": 4
+      }
+    }
+  },
+  "predicted_effect": {
+    "sports_fan": "up",
+    "entertainment_fan": "same",
+    "current_affairs_fan": "up",
+    "summary": "Targeted directness increases solves for lagging personas."
+  },
+  "next_policy": {
+    "version": "v4",
+    "topic_quota": {
+      "sports": 3,
+      "entertainment": 3,
+      "current_affairs": 2
+    },
+    "difficulty_mix": {
+      "easy": 3,
+      "medium": 2,
+      "news_only": 3
+    },
+    "headline_answer_count": 2,
+    "clue_directness": {
+      "sports": 5,
+      "entertainment": 3,
+      "current_affairs": 4
+    },
+    "preferred_length_range": [
+      4,
+      8
+    ],
+    "clue_rules": [],
+    "parent_version": "v1"
+  }
+}

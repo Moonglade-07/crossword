@@ -1,0 +1,581 @@
+{
+  "puzzle_id": "train-r5-2026-12-28",
+  "news_date": "2026-12-28",
+  "grid": [
+    "#PEREIRA#",
+    "W#####E#D",
+    "I###I#T#E",
+    "N#W#N#A#B",
+    "SCIENTIST",
+    "T#T#I#L##",
+    "O#CANCER#",
+    "N#H#G#R##",
+    "####S####"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "PEREIRA",
+      "clue": "Managerial candidate who previously kept two Premier League clubs up",
+      "topic": "sports",
+      "source": {
+        "title": "Fulham eye Vítor Pereira as replacement for under-fire Arbeloa",
+        "url": "https://www.theguardian.com/football/2026/dec/28/fulham-vitor-pereira-alvaro-arbeloa-replacement-premier-league",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "RETAILER",
+      "clue": "Budget store chain facing potential administration and threatening thousands of jobs",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Poundstretcher nears administration, putting thousands of jobs at risk",
+        "url": "https://www.theguardian.com/business/2026/dec/28/poundstretcher-nears-administration-thousands-of-jobs-at-risk",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 1,
+      "answer": "WINSTON",
+      "clue": "Author Graham whose Poldark novels inspired a 1970s serialisation",
+      "topic": "entertainment",
+      "source": {
+        "title": "Jill Townsend obituary",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/28/jill-townsend-obituary",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 2,
+      "col": 9,
+      "answer": "DEBT",
+      "clue": "Government borrowing levels highlighted by international financial institutions as historically high",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Was 2026 the year that bitcoin ran out of hype?",
+        "url": "https://www.theguardian.com/technology/nils-pratley-on-finance/2026/dec/28/was-2026-the-year-that-bitcoin-ran-out-of-hype",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 5,
+      "answer": "INNINGS",
+      "clue": "Marathon batting stint that ended in emotional exhaustion for a century-maker",
+      "topic": "sports",
+      "source": {
+        "title": "Bullish Trescothick feels England can still do ‘something special’ against South Africa",
+        "url": "https://www.theguardian.com/sport/2026/dec/28/marcus-trescothick-england-david-bedingham-south-africa-second-test-day-three-cricket",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 4,
+      "col": 3,
+      "answer": "WITCH",
+      "clue": "Kiki is a young one tasked with figuring out her power",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Whenever I feel like I’ve lost my direction’: why Kiki’s Delivery Service is my feelgood movie",
+        "url": "https://www.theguardian.com/film/2026/dec/28/kikis-delivery-service-hayao-miyazaki-feelgood-movie",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "SCIENTIST",
+      "clue": "Marine professional Angela Ziltener studying wild Red Sea mammals",
+      "topic": "entertainment",
+      "source": {
+        "title": "Dolphins: My Close Encounters review – a beautiful love letter to the underwater world",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/28/dolphins-my-close-encounters-netflix-review",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 7,
+      "col": 3,
+      "answer": "CANCER",
+      "clue": "Life-threatening illness targeted by specialized pharmaceutical early access drug schemes",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Bayer to resume scheme giving UK patients early access to cancer drugs",
+        "url": "https://www.theguardian.com/business/2026/dec/28/bayer-early-uk-access-cancer-drugs-vat-lifted-pharma",
+        "published_date": "2026-12-28"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "PEREIRA"
+        },
+        {
+          "word": "2D",
+          "guess": "RETAILER"
+        },
+        {
+          "word": "8A",
+          "guess": "CANCER"
+        },
+        {
+          "word": "6D",
+          "guess": "ANIME"
+        },
+        {
+          "word": "3D",
+          "guess": "WINSTON"
+        },
+        {
+          "word": "5D",
+          "guess": "BEDINGH"
+        },
+        {
+          "word": "4D",
+          "guess": "DEBT"
+        },
+        {
+          "word": "7A",
+          "guess": "SCIENTIST"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "6D",
+          "guess": "KIKIS"
+        },
+        {
+          "word": "2D",
+          "guess": "POUNDSTR"
+        },
+        {
+          "word": "3D",
+          "guess": "WINSTON"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": "CANCER"
+        },
+        {
+          "word": "7A",
+          "guess": "SCIENTIST"
+        },
+        {
+          "word": "4D",
+          "guess": "DEBT"
+        },
+        {
+          "word": "5D",
+          "guess": "TENNIS"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "POUNDSTR"
+        },
+        {
+          "word": "1A",
+          "guess": "CORBERAN"
+        },
+        {
+          "word": "6D",
+          "guess": "WITCH"
+        },
+        {
+          "word": "4D",
+          "guess": "DEBT"
+        },
+        {
+          "word": "3D",
+          "guess": "WINSTON"
+        },
+        {
+          "word": "7A",
+          "guess": "SCIENTIST"
+        },
+        {
+          "word": "8A",
+          "guess": "CANCER"
+        },
+        {
+          "word": "5D",
+          "guess": "BEDINGHAM"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ],
+  "player_model": "gemini-3.5-flash-lite",
+  "player_sha256": "801a1aaae432f533bd554b074d86c338de7e5535ee0467f5b25a21674ece6620",
+  "build_info": {
+    "policy_version": "v4",
+    "crossings": 9,
+    "name_count": 2,
+    "common_count": 6,
+    "topic_quota_target": {
+      "sports": 3,
+      "entertainment": 3,
+      "current_affairs": 2
+    },
+    "topic_quota_achieved": {
+      "sports": 2,
+      "entertainment": 3,
+      "current_affairs": 3
+    },
+    "difficulty_mix_target": {
+      "easy": 3,
+      "medium": 2,
+      "news_only": 3
+    },
+    "difficulty_mix_achieved": {
+      "easy": 4,
+      "medium": 1,
+      "news_only": 3
+    },
+    "candidate_difficulty_labels": {
+      "easy": 20,
+      "medium": 7,
+      "news_only": 11
+    },
+    "relaxations": [
+      "Relaxed topic quota by 1 word(s) from {'sports': 3, 'entertainment': 3, 'current_affairs': 2} to {'sports': 2, 'entertainment': 3, 'current_affairs': 3}",
+      "Relaxed difficulty mix by 1 word(s) from {'easy': 3, 'medium': 2, 'news_only': 3} to {'easy': 4, 'medium': 1, 'news_only': 3}"
+    ],
+    "word_meta": {
+      "1A": {
+        "label": "news_only",
+        "word_type": "name",
+        "answer_in_headline": true,
+        "directness": 5
+      },
+      "2D": {
+        "label": "news_only",
+        "word_type": "common",
+        "answer_in_headline": false,
+        "directness": 4
+      },
+      "3D": {
+        "label": "easy",
+        "word_type": "name",
+        "answer_in_headline": false,
+        "directness": 3
+      },
+      "4D": {
+        "label": "easy",
+        "word_type": "common",
+        "answer_in_headline": false,
+        "directness": 4
+      },
+      "5D": {
+        "label": "easy",
+        "word_type": "common",
+        "answer_in_headline": false,
+        "directness": 5
+      },
+      "6D": {
+        "label": "easy",
+        "word_type": "common",
+        "answer_in_headline": false,
+        "directness": 3
+      },
+      "7A": {
+        "label": "news_only",
+        "word_type": "common",
+        "answer_in_headline": false,
+        "directness": 3
+      },
+      "8A": {
+        "label": "medium",
+        "word_type": "common",
+        "answer_in_headline": true,
+        "directness": 4
+      }
+    },
+    "stats": {
+      "raw_by_topic": {
+        "sports": 20,
+        "entertainment": 20,
+        "current_affairs": 20
+      },
+      "code_valid_by_topic": {
+        "sports": 12,
+        "entertainment": 10,
+        "current_affairs": 13
+      },
+      "final_by_topic": {
+        "sports": 10,
+        "entertainment": 9,
+        "current_affairs": 13
+      },
+      "common_by_topic": {
+        "sports": 6,
+        "entertainment": 7,
+        "current_affairs": 11
+      },
+      "names_by_topic": {
+        "sports": 4,
+        "entertainment": 2,
+        "current_affairs": 2
+      },
+      "raw_count": 60,
+      "code_rejected": 25,
+      "code_rejection_reasons": {
+        "duplicate_answer": 2,
+        "invalid_format_or_length": 9,
+        "not_whole_word_in_article": 11,
+        "clue_over_12_words": 3
+      },
+      "editor_rejected": 3,
+      "editor_rejection_reasons": {
+        "ambiguous+obscure_name+fairness=2<4+enjoyment=3<4": 1,
+        "enjoyment=3<4": 1,
+        "obscure_name+enjoyment=3<4": 1
+      },
+      "rejection_examples": [
+        {
+          "answer": "BREAKFAST",
+          "topic": "sports",
+          "stage": "code",
+          "reason": "duplicate_answer",
+          "clue": "Morning meal enjoyed before a chance encounter that revived a career"
+        },
+        {
+          "answer": "MOTORCYCLE",
+          "topic": "sports",
+          "stage": "code",
+          "reason": "invalid_format_or_length",
+          "clue": "Two-wheeled vehicle involved in a fatal accident in the Dominican Republic"
+        },
+        {
+          "answer": "RELEGATION",
+          "topic": "sports",
+          "stage": "code",
+          "reason": "invalid_format_or_length",
+          "clue": "Drop into lower tier trouble that puts a Premier League manager under pressure"
+        },
+        {
+          "answer": "DEFENDER",
+          "topic": "sports",
+          "stage": "code",
+          "reason": "not_whole_word_in_article",
+          "clue": "Backline player making significant defensive contributions in a thriller"
+        },
+        {
+          "answer": "THUNDERSTORM",
+          "topic": "sports",
+          "stage": "code",
+          "reason": "invalid_format_or_length",
+          "clue": "Weather event forecast to potentially interrupt play in a Test match"
+        },
+        {
+          "answer": "VICTORY",
+          "topic": "sports",
+          "stage": "code",
+          "reason": "not_whole_word_in_article",
+          "clue": "Helter-skelter win achieved in a festive rugby union fixture"
+        },
+        {
+          "answer": "BAVUMA",
+          "topic": "sports",
+          "stage": "code",
+          "reason": "clue_over_12_words",
+          "clue": "South Africa cricket captain who added a massive partnership for the third wicket"
+        },
+        {
+          "answer": "TRESCOTHICK",
+          "topic": "sports",
+          "stage": "code",
+          "reason": "invalid_format_or_length",
+          "clue": "England assistant coach feeling bullish about a record-breaking run chase"
+        },
+        {
+          "answer": "FREELANCER",
+          "topic": "entertainment",
+          "stage": "code",
+          "reason": "invalid_format_or_length",
+          "clue": "Worker who finds the gig economy unsustainable in their mid-20s"
+        },
+        {
+          "answer": "VILLAGE",
+          "topic": "entertainment",
+          "stage": "code",
+          "reason": "not_whole_word_in_article",
+          "clue": "Forest road leads four gen-Zers into endless mystery"
+        },
+        {
+          "answer": "DIVORCE",
+          "topic": "entertainment",
+          "stage": "code",
+          "reason": "not_whole_word_in_article",
+          "clue": "Legal separation that followed six years after a headline-grabbing wedding"
+        },
+        {
+          "answer": "ORCHESTRA",
+          "topic": "entertainment",
+          "stage": "code",
+          "reason": "not_whole_word_in_article",
+          "clue": "Group conducted by Frank Tours, a musical director on Broadway"
+        },
+        {
+          "answer": "KITCHEN",
+          "topic": "entertainment",
+          "stage": "code",
+          "reason": "not_whole_word_in_article",
+          "clue": "Spot for festive dinner involving KFC in an untitled song"
+        },
+        {
+          "answer": "TEENAGER",
+          "topic": "entertainment",
+          "stage": "code",
+          "reason": "not_whole_word_in_article",
+          "clue": "Young Briton driving record interest in Japanese anime and manga"
+        },
+        {
+          "answer": "RAISIN",
+          "topic": "entertainment",
+          "stage": "code",
+          "reason": "not_whole_word_in_article",
+          "clue": "Comic featuring super-powered panels loved by British youths"
+        },
+        {
+          "answer": "UNDERWATER",
+          "topic": "entertainment",
+          "stage": "code",
+          "reason": "invalid_format_or_length",
+          "clue": "Submerged realm explored in a meditative documentary love letter"
+        },
+        {
+          "answer": "MIZUKI",
+          "topic": "entertainment",
+          "stage": "code",
+          "reason": "not_whole_word_in_article",
+          "clue": "Director of the animated 1989 film Kiki’s Delivery Service"
+        },
+        {
+          "answer": "TAYLOR",
+          "topic": "entertainment",
+          "stage": "code",
+          "reason": "clue_over_12_words",
+          "clue": "Pop superstar who would be lucky to write You Say I Love You"
+        },
+        {
+          "answer": "DRONES",
+          "topic": "current_affairs",
+          "stage": "code",
+          "reason": "clue_over_12_words",
+          "clue": "Unmanned flying machines cited by the president as the justification for striking Cuba"
+        },
+        {
+          "answer": "MADURO",
+          "topic": "current_affairs",
+          "stage": "code",
+          "reason": "duplicate_answer",
+          "clue": "Venezuelan leader whose capture last January preceded heightened tensions with neighbours"
+        },
+        {
+          "answer": "BLOCKADE",
+          "topic": "current_affairs",
+          "stage": "code",
+          "reason": "not_whole_word_in_article",
+          "clue": "Fuel restriction policy that plunged a Caribbean island nation into a severe economic emergency"
+        },
+        {
+          "answer": "PROSECUTORS",
+          "topic": "current_affairs",
+          "stage": "code",
+          "reason": "invalid_format_or_length",
+          "clue": "Legal officials alleging trans-national corporate fraud involving computer equipment transfers"
+        },
+        {
+          "answer": "DONATION",
+          "topic": "current_affairs",
+          "stage": "code",
+          "reason": "not_whole_word_in_article",
+          "clue": "Charitable transfer of qualifying medical supplies exempted from value-added tax charges"
+        },
+        {
+          "answer": "ENCRYPTION",
+          "topic": "current_affairs",
+          "stage": "code",
+          "reason": "invalid_format_or_length",
+          "clue": "Digital security code protecting digital assets against quantum computing threats"
+        },
+        {
+          "answer": "INTELLIGENCE",
+          "topic": "current_affairs",
+          "stage": "code",
+          "reason": "invalid_format_or_length",
+          "clue": "Classified state information used by officials to estimate foreign military hardware acquisitions"
+        },
+        {
+          "answer": "STADIUM",
+          "topic": "sports",
+          "stage": "editor",
+          "reason": "ambiguous+obscure_name+fairness=2<4+enjoyment=3<4 (Vague definition; multiple venues could fit.)",
+          "clue": "Venue where fans sat on artificial pitches during the global tournament"
+        },
+        {
+          "answer": "ACADEMY",
+          "topic": "sports",
+          "stage": "editor",
+          "reason": "enjoyment=3<4 (A bit dry, but accurate and grammatical.)",
+          "clue": "Youth training setup where a coaching staff member previously worked"
+        },
+        {
+          "answer": "ANGELA",
+          "topic": "entertainment",
+          "stage": "editor",
+          "reason": "obscure_name+enjoyment=3<4 (Somewhat obscure proper name for general solvers.)",
+          "clue": "Swiss marine researcher devoted to protecting wild Red Sea pods"
+        }
+      ],
+      "final_count": 32,
+      "difficulty_labels": {
+        "easy": 17,
+        "medium": 6,
+        "news_only": 9
+      },
+      "headline_answers": 6
+    }
+  }
+}

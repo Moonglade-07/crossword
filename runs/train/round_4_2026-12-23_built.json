@@ -1,0 +1,409 @@
+{
+  "puzzle_id": "train-r4-2026-12-23",
+  "news_date": "2026-12-23",
+  "grid": [
+    "C########",
+    "H#HYMN##C",
+    "A###A#V#L",
+    "M#H#Y#O#I",
+    "PROMOTION",
+    "I#T#R#C#T",
+    "O#E###E##",
+    "N#L######",
+    "##SURGERY"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "CHAMPION",
+      "clue": "Three-times tournament winner marching on before Christmas",
+      "topic": "sports",
+      "source": {
+        "title": "Michael van Gerwen marches on but more seeds are sent home before Christmas",
+        "url": "https://www.theguardian.com/sport/2026/dec/23/pdc-world-championships-van-gerwen-barry-nijman-searle-woodhouse-heta",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "2A",
+      "direction": "across",
+      "row": 2,
+      "col": 3,
+      "answer": "HYMN",
+      "clue": "Festive musical piece originally written in Latin by J F Wade",
+      "topic": "current_affairs",
+      "source": {
+        "title": "The Christmas story is a rebuttal to the hard right",
+        "url": "https://www.theguardian.com/world/2026/dec/23/the-christmas-story-is-a-rebuttal-to-the-hard-right",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 5,
+      "answer": "MAYOR",
+      "clue": "City official whose death in Carmel recalled a famous actor's political past",
+      "topic": "entertainment",
+      "source": {
+        "title": "Most people thought Clint Eastwood was a Republican. The truth was complicated",
+        "url": "https://www.theguardian.com/global/2026/dec/23/clint-eastwood-politics",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 2,
+      "col": 9,
+      "answer": "CLINT",
+      "clue": "Legendary American actor and director who led Carmel and starred in westerns",
+      "topic": "entertainment",
+      "source": {
+        "title": "Most people thought Clint Eastwood was a Republican. The truth was complicated",
+        "url": "https://www.theguardian.com/global/2026/dec/23/clint-eastwood-politics",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 7,
+      "answer": "VOICE",
+      "clue": "Musical instrument of an acclaimed vocalist that tugs at the listener heartstrings",
+      "topic": "entertainment",
+      "source": {
+        "title": "The 10 best global albums of 2026",
+        "url": "https://www.theguardian.com/music/2026/dec/23/the-10-best-global-albums-of-2026",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 4,
+      "col": 3,
+      "answer": "HOTELS",
+      "clue": "Accommodations booked through parliamentary systems in fraudulent expenses claims",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Former Labour aide sentenced for £6,000 fraud on train tickets and hotels",
+        "url": "https://www.theguardian.com/politics/2026/dec/23/former-labour-aide-sentenced-for-expenses",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "PROMOTION",
+      "clue": "Tier upgrade achieved by Derby in the mid-nineties",
+      "topic": "sports",
+      "source": {
+        "title": "Russell Hoult, goalkeeper and hero of West Brom’s ‘great escape’, dies aged 54",
+        "url": "https://www.theguardian.com/football/2026/dec/23/russell-hoult-west-brom-goalkeeper-dies-aged-54",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "SURGERY",
+      "clue": "Procedure undergone by forward Hugo Ekitiké for a ruptured tendon",
+      "topic": "sports",
+      "source": {
+        "title": "Premier League news: Iraola dismisses Ngumoha Bayern links; Arteta wary of rushing Saka",
+        "url": "https://www.theguardian.com/football/2026/dec/23/premier-league-news-mikel-arteta-arsenal-bukayo-saka-injury-return-date-sunderland-liverpool",
+        "published_date": "2026-12-23"
+      }
+    }
+  ],
+  "plays": [],
+  "build_info": {
+    "policy_version": "v3",
+    "crossings": 7,
+    "name_count": 1,
+    "common_count": 7,
+    "topic_quota_target": {
+      "sports": 3,
+      "entertainment": 3,
+      "current_affairs": 2
+    },
+    "topic_quota_achieved": {
+      "sports": 3,
+      "entertainment": 3,
+      "current_affairs": 2
+    },
+    "difficulty_mix_target": {
+      "easy": 4,
+      "medium": 2,
+      "news_only": 2
+    },
+    "difficulty_mix_achieved": {
+      "easy": 4,
+      "medium": 2,
+      "news_only": 2
+    },
+    "candidate_difficulty_labels": {
+      "easy": 16,
+      "medium": 8,
+      "news_only": 15
+    },
+    "relaxations": [],
+    "word_meta": {
+      "1D": {
+        "label": "medium",
+        "word_type": "common",
+        "answer_in_headline": false,
+        "directness": 5
+      },
+      "2A": {
+        "label": "medium",
+        "word_type": "common",
+        "answer_in_headline": false,
+        "directness": 3
+      },
+      "3D": {
+        "label": "easy",
+        "word_type": "common",
+        "answer_in_headline": false,
+        "directness": 3
+      },
+      "4D": {
+        "label": "news_only",
+        "word_type": "name",
+        "answer_in_headline": true,
+        "directness": 3
+      },
+      "5D": {
+        "label": "news_only",
+        "word_type": "common",
+        "answer_in_headline": false,
+        "directness": 3
+      },
+      "6D": {
+        "label": "easy",
+        "word_type": "common",
+        "answer_in_headline": true,
+        "directness": 3
+      },
+      "7A": {
+        "label": "easy",
+        "word_type": "common",
+        "answer_in_headline": false,
+        "directness": 5
+      },
+      "8A": {
+        "label": "easy",
+        "word_type": "common",
+        "answer_in_headline": false,
+        "directness": 5
+      }
+    },
+    "stats": {
+      "raw_by_topic": {
+        "sports": 20,
+        "entertainment": 20,
+        "current_affairs": 20
+      },
+      "code_valid_by_topic": {
+        "sports": 15,
+        "entertainment": 15,
+        "current_affairs": 17
+      },
+      "final_by_topic": {
+        "sports": 11,
+        "entertainment": 14,
+        "current_affairs": 14
+      },
+      "common_by_topic": {
+        "sports": 11,
+        "entertainment": 13,
+        "current_affairs": 11
+      },
+      "names_by_topic": {
+        "sports": 0,
+        "entertainment": 1,
+        "current_affairs": 3
+      },
+      "raw_count": 60,
+      "code_rejected": 13,
+      "code_rejection_reasons": {
+        "invalid_format_or_length": 6,
+        "not_whole_word_in_article": 3,
+        "clue_over_12_words": 2,
+        "duplicate_answer": 1,
+        "split_name_or_phrase_clue": 1
+      },
+      "editor_rejected": 8,
+      "editor_rejection_reasons": {
+        "enjoyment=3<4": 7,
+        "obscure_name+fairness=3<4+enjoyment=3<4": 1
+      },
+      "rejection_examples": [
+        {
+          "answer": "GOALKEEPER",
+          "topic": "sports",
+          "stage": "code",
+          "reason": "invalid_format_or_length",
+          "clue": "Position played by the late Russell Hoult"
+        },
+        {
+          "answer": "RELEGATION",
+          "topic": "sports",
+          "stage": "code",
+          "reason": "invalid_format_or_length",
+          "clue": "Premier League drop avoided in West Brom's great escape"
+        },
+        {
+          "answer": "RESILIENCE",
+          "topic": "sports",
+          "stage": "code",
+          "reason": "invalid_format_or_length",
+          "clue": "Character trait shown by the South African side"
+        },
+        {
+          "answer": "SELECTION",
+          "topic": "sports",
+          "stage": "code",
+          "reason": "not_whole_word_in_article",
+          "clue": "Process behind compiling the Guardian Test XI of the year"
+        },
+        {
+          "answer": "CONSOLATION",
+          "topic": "sports",
+          "stage": "code",
+          "reason": "invalid_format_or_length",
+          "clue": "Late goal scored by Ilyas Ansah against Manchester City"
+        },
+        {
+          "answer": "RESTAURANT",
+          "topic": "entertainment",
+          "stage": "code",
+          "reason": "invalid_format_or_length",
+          "clue": "Festive dating venue decked out in mistletoe for seasonal romance"
+        },
+        {
+          "answer": "CINEMA",
+          "topic": "entertainment",
+          "stage": "code",
+          "reason": "clue_over_12_words",
+          "clue": "Big screen venue where a reader took their reluctant late dad to watch a film"
+        },
+        {
+          "answer": "FUTON",
+          "topic": "entertainment",
+          "stage": "code",
+          "reason": "clue_over_12_words",
+          "clue": "Temporary bed a struggling artist used to crash on in Sydney after gigs"
+        },
+        {
+          "answer": "CHART",
+          "topic": "entertainment",
+          "stage": "code",
+          "reason": "not_whole_word_in_article",
+          "clue": "Musical listing that fills up with the same old tired holiday hits every December"
+        },
+        {
+          "answer": "GUITAR",
+          "topic": "entertainment",
+          "stage": "code",
+          "reason": "duplicate_answer",
+          "clue": "Electric six-string playing a light-footed melody on a 1949 holiday song"
+        },
+        {
+          "answer": "CRYPTO",
+          "topic": "current_affairs",
+          "stage": "code",
+          "reason": "not_whole_word_in_article",
+          "clue": "Digital asset venture associated with the Trump family"
+        },
+        {
+          "answer": "CONGLOMERATE",
+          "topic": "current_affairs",
+          "stage": "code",
+          "reason": "invalid_format_or_length",
+          "clue": "Massive Indian parent organisation tied to an advisory board"
+        },
+        {
+          "answer": "RETAILERS",
+          "topic": "current_affairs",
+          "stage": "code",
+          "reason": "split_name_or_phrase_clue",
+          "clue": "Major shops that do not allow customers to directly delete accounts"
+        },
+        {
+          "answer": "RANKINGS",
+          "topic": "sports",
+          "stage": "editor",
+          "reason": "enjoyment=3<4 (Accurate and straightforward.)",
+          "clue": "World lists climbed by Wessel Nijman"
+        },
+        {
+          "answer": "WINGER",
+          "topic": "sports",
+          "stage": "editor",
+          "reason": "enjoyment=3<4 (Straightforward positional definition.)",
+          "clue": "Position played by Rio Ngumoha at Liverpool"
+        },
+        {
+          "answer": "RUNNERS",
+          "topic": "sports",
+          "stage": "editor",
+          "reason": "enjoyment=3<4 (Accurate category clue.)",
+          "clue": "Horses featured in the King George chase guide"
+        },
+        {
+          "answer": "STADIUM",
+          "topic": "sports",
+          "stage": "editor",
+          "reason": "enjoyment=3<4 (Accurate venue description.)",
+          "clue": "Paterson venue that drew few fans for home matches"
+        },
+        {
+          "answer": "ALBUM",
+          "topic": "entertainment",
+          "stage": "editor",
+          "reason": "enjoyment=3<4 (Standard definition.)",
+          "clue": "Recorded collection of musical tracks reviewed in a year-end global roundup"
+        },
+        {
+          "answer": "STOCKPORT",
+          "topic": "current_affairs",
+          "stage": "editor",
+          "reason": "enjoyment=3<4 (Accurate place name.)",
+          "clue": "Hometown of a sentenced former political aide"
+        },
+        {
+          "answer": "SALMON",
+          "topic": "current_affairs",
+          "stage": "editor",
+          "reason": "enjoyment=3<4 (Simple letter reference.)",
+          "clue": "Fish that went off the menu in recent years"
+        },
+        {
+          "answer": "TAHNOON",
+          "topic": "current_affairs",
+          "stage": "editor",
+          "reason": "obscure_name+fairness=3<4+enjoyment=3<4 (Too obscure for a general name slot.)",
+          "clue": "UAE national security adviser known as the spy sheikh"
+        }
+      ],
+      "final_count": 39,
+      "difficulty_labels": {
+        "easy": 16,
+        "medium": 8,
+        "news_only": 15
+      },
+      "headline_answers": 4
+    }
+  }
+}

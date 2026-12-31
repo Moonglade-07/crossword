@@ -1,0 +1,385 @@
+{
+  "puzzle_id": "train-r2-2026-12-21",
+  "news_date": "2026-12-21",
+  "grid": [
+    "#BARBER##",
+    "####A####",
+    "POETRY##E",
+    "O###T###M",
+    "L#THEATRE",
+    "L###N###R",
+    "A###DERBY",
+    "R###E####",
+    "D#DARTS##"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "BARBER",
+      "clue": "Profession Frankie Valli's father wanted him to pursue",
+      "topic": "entertainment",
+      "source": {
+        "title": "Frankie Valli obituary",
+        "url": "https://www.theguardian.com/music/2026/dec/21/frankie-valli-obituary",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "BARTENDER",
+      "clue": "Helpful hotel worker in The Shining",
+      "topic": "entertainment",
+      "source": {
+        "title": "Sick of Home Alone and Mariah Carey? Guardian writers share their alternative Christmas favourites",
+        "url": "https://www.theguardian.com/culture/2026/dec/21/alternative-christmas-film-tv-and-music-bjork-fantasia-sopranos-gremlins",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "POETRY",
+      "clue": "Creative writing composed by an experimental AI model",
+      "topic": "current_affairs",
+      "source": {
+        "title": "OpenAI shuts down test model after it creates ‘daughter’, holds group wedding and starts writing poetry",
+        "url": "https://www.theguardian.com/technology/2026/dec/21/openai-shuts-down-model-daughter-wedding-poetry",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 1,
+      "answer": "POLLARD",
+      "clue": "Guyanese UN undersecretary appointed as caretaker secretary general",
+      "topic": "current_affairs",
+      "source": {
+        "title": "UN forced to appoint caretaker secretary general as UK row with UAE deepens",
+        "url": "https://www.theguardian.com/world/2026/dec/21/un-caretaker-secretary-general-uk-row-uae-lana-nusseibeh",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "EMERY",
+      "clue": "Delighted manager guiding his team to seventh",
+      "topic": "sports",
+      "source": {
+        "title": "‘A soft situation’: Alonso unhappy with Chelsea defending after loss to 10-man Aston Villa",
+        "url": "https://www.theguardian.com/football/2026/dec/21/chelsea-aston-villa-xabi-alonso-unai-emery-reaction",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "THEATRE",
+      "clue": "Agatha Christie's great passion featured in Three-Act Tragedy",
+      "topic": "entertainment",
+      "source": {
+        "title": "Impossible puzzles, love triangles and corpses in the library: Agatha Christie’s greatest mysteries … ranked!",
+        "url": "https://www.theguardian.com/culture/2026/dec/21/impossible-puzzles-love-triangles-and-corpses-in-the-library-agatha-christies-greatest-mysteries-ranked",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 5,
+      "answer": "DERBY",
+      "clue": "Famous historic horse race held in June",
+      "topic": "sports",
+      "source": {
+        "title": "Clamour for switching Derby back to midweek slot is seriously misplaced",
+        "url": "https://www.theguardian.com/sport/2026/dec/21/clamour-switching-derby-wednesday-slot-seriously-misplaced-horse-racing",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "DARTS",
+      "clue": "Pub sport played at Alexandra Palace",
+      "topic": "sports",
+      "source": {
+        "title": "Beau Greaves steals the darts spotlight and proves she is world-class, full stop",
+        "url": "https://www.theguardian.com/sport/2026/dec/21/beau-greaves-darts-luke-littler-pdc-world-championship",
+        "published_date": "2026-12-21"
+      }
+    }
+  ],
+  "plays": [],
+  "build_info": {
+    "policy_version": "v1",
+    "crossings": 8,
+    "name_count": 3,
+    "common_count": 5,
+    "topic_quota_target": {
+      "sports": 3,
+      "entertainment": 3,
+      "current_affairs": 2
+    },
+    "topic_quota_achieved": {
+      "sports": 3,
+      "entertainment": 3,
+      "current_affairs": 2
+    },
+    "difficulty_mix_target": {
+      "easy": 3,
+      "medium": 2,
+      "news_only": 3
+    },
+    "difficulty_mix_achieved": {
+      "easy": 4,
+      "medium": 0,
+      "news_only": 4
+    },
+    "candidate_difficulty_labels": {
+      "easy": 22,
+      "medium": 2,
+      "news_only": 18
+    },
+    "relaxations": [
+      "Relaxed difficulty mix by 2 word(s) from {'easy': 3, 'medium': 2, 'news_only': 3} to {'easy': 4, 'medium': 0, 'news_only': 4}"
+    ],
+    "word_meta": {
+      "1A": {
+        "label": "easy",
+        "word_type": "common",
+        "answer_in_headline": false,
+        "directness": 3
+      },
+      "2D": {
+        "label": "news_only",
+        "word_type": "common",
+        "answer_in_headline": false,
+        "directness": 3
+      },
+      "3A": {
+        "label": "easy",
+        "word_type": "common",
+        "answer_in_headline": true,
+        "directness": 3
+      },
+      "3D": {
+        "label": "news_only",
+        "word_type": "name",
+        "answer_in_headline": false,
+        "directness": 3
+      },
+      "4D": {
+        "label": "news_only",
+        "word_type": "name",
+        "answer_in_headline": false,
+        "directness": 4
+      },
+      "5A": {
+        "label": "news_only",
+        "word_type": "common",
+        "answer_in_headline": false,
+        "directness": 3
+      },
+      "6A": {
+        "label": "easy",
+        "word_type": "name",
+        "answer_in_headline": true,
+        "directness": 4
+      },
+      "7A": {
+        "label": "easy",
+        "word_type": "common",
+        "answer_in_headline": true,
+        "directness": 4
+      }
+    },
+    "stats": {
+      "raw_by_topic": {
+        "sports": 20,
+        "entertainment": 20,
+        "current_affairs": 20
+      },
+      "code_valid_by_topic": {
+        "sports": 14,
+        "entertainment": 14,
+        "current_affairs": 14
+      },
+      "final_by_topic": {
+        "sports": 14,
+        "entertainment": 14,
+        "current_affairs": 14
+      },
+      "common_by_topic": {
+        "sports": 7,
+        "entertainment": 12,
+        "current_affairs": 8
+      },
+      "names_by_topic": {
+        "sports": 7,
+        "entertainment": 2,
+        "current_affairs": 6
+      },
+      "raw_count": 60,
+      "code_rejected": 18,
+      "code_rejection_reasons": {
+        "not_whole_word_in_article": 9,
+        "invalid_format_or_length": 8,
+        "split_name_or_phrase_clue": 1
+      },
+      "editor_rejected": 0,
+      "editor_rejection_reasons": {},
+      "rejection_examples": [
+        {
+          "answer": "DEFENDER",
+          "topic": "sports",
+          "stage": "code",
+          "reason": "not_whole_word_in_article",
+          "clue": "Football player whose error led to a goal"
+        },
+        {
+          "answer": "STRIKER",
+          "topic": "sports",
+          "stage": "code",
+          "reason": "not_whole_word_in_article",
+          "clue": "Forward player scoring goals up front"
+        },
+        {
+          "answer": "BOUCE",
+          "topic": "sports",
+          "stage": "code",
+          "reason": "not_whole_word_in_article",
+          "clue": "Pitch reaction that troubled the batsman"
+        },
+        {
+          "answer": "RELEGATION",
+          "topic": "sports",
+          "stage": "code",
+          "reason": "invalid_format_or_length",
+          "clue": "Dreaded drop out of the Premier League"
+        },
+        {
+          "answer": "STARS",
+          "topic": "sports",
+          "stage": "code",
+          "reason": "not_whole_word_in_article",
+          "clue": "Elite performers shining in the tournament"
+        },
+        {
+          "answer": "STADIUM",
+          "topic": "sports",
+          "stage": "code",
+          "reason": "not_whole_word_in_article",
+          "clue": "Large sporting venue hosting matches"
+        },
+        {
+          "answer": "MOVIEMAKERS",
+          "topic": "entertainment",
+          "stage": "code",
+          "reason": "invalid_format_or_length",
+          "clue": "Hollywood creators behind Angry Birds"
+        },
+        {
+          "answer": "PLAYWRIGHT",
+          "topic": "entertainment",
+          "stage": "code",
+          "reason": "invalid_format_or_length",
+          "clue": "Agatha Christie's role as a successful British writer"
+        },
+        {
+          "answer": "BLOCKBUSTER",
+          "topic": "entertainment",
+          "stage": "code",
+          "reason": "invalid_format_or_length",
+          "clue": "Surprise hit film You Can See Everything"
+        },
+        {
+          "answer": "DISCOTHEQUES",
+          "topic": "entertainment",
+          "stage": "code",
+          "reason": "invalid_format_or_length",
+          "clue": "Clubs that loved the track Beggin'"
+        },
+        {
+          "answer": "ROSGUM",
+          "topic": "entertainment",
+          "stage": "code",
+          "reason": "not_whole_word_in_article",
+          "clue": "Star of the TV thriller Furious"
+        },
+        {
+          "answer": "VIGILANTISM",
+          "topic": "entertainment",
+          "stage": "code",
+          "reason": "invalid_format_or_length",
+          "clue": "Moral line questioned in Emmy Rossum's show"
+        },
+        {
+          "answer": "COLLEGE",
+          "topic": "current_affairs",
+          "stage": "code",
+          "reason": "split_name_or_phrase_clue",
+          "clue": "Pembroke institution where chancellor kissed a student years ago"
+        },
+        {
+          "answer": "CIGARETTES",
+          "topic": "current_affairs",
+          "stage": "code",
+          "reason": "invalid_format_or_length",
+          "clue": "Lambert and Butler products made by tobacco firm Imperial Brands"
+        },
+        {
+          "answer": "SUPERMARKET",
+          "topic": "current_affairs",
+          "stage": "code",
+          "reason": "invalid_format_or_length",
+          "clue": "Woolworths retail giant hit by a major cyber-attack"
+        },
+        {
+          "answer": "AVALANCHE",
+          "topic": "current_affairs",
+          "stage": "code",
+          "reason": "not_whole_word_in_article",
+          "clue": "Catastrophic winter mountain slide threatening alpine regions"
+        },
+        {
+          "answer": "PROTEST",
+          "topic": "current_affairs",
+          "stage": "code",
+          "reason": "not_whole_word_in_article",
+          "clue": "Public demonstration or legal challenge against university action"
+        },
+        {
+          "answer": "RECESSION",
+          "topic": "current_affairs",
+          "stage": "code",
+          "reason": "not_whole_word_in_article",
+          "clue": "Severe economic downturn fuelling pessimism across Britain"
+        }
+      ],
+      "final_count": 42,
+      "difficulty_labels": {
+        "easy": 22,
+        "medium": 2,
+        "news_only": 18
+      },
+      "headline_answers": 13
+    }
+  }
+}

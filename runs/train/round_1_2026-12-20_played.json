@@ -1,0 +1,413 @@
+{
+  "puzzle_id": "train-r1-2026-12-20",
+  "news_date": "2026-12-20",
+  "grid": [
+    "##INJURY#",
+    "######E##",
+    "S#D#K#S#B",
+    "T#E#A#C#A",
+    "U#CIRCUIT",
+    "D#K#A#E#T",
+    "E#S#O###E",
+    "N###K###R",
+    "TICKETS#Y"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 3,
+      "answer": "INJURY",
+      "clue": "Ominous knee problem for a buzzing scrum-half",
+      "topic": "sports",
+      "source": {
+        "title": "Bristol hold off Harlequins to move into title contention before Barrett era starts",
+        "url": "https://www.theguardian.com/sport/2026/dec/20/bristol-harlequins-prem-rugby-union-match-report",
+        "published_date": "2026-12-20"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "RESCUE",
+      "clue": "Salim Patel acquisition saving the Poundland retail chain",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Who is the Blackburn property tycoon behind Poundland’s rescue?",
+        "url": "https://www.theguardian.com/business/2026/dec/20/blackburn-property-tycoon-poundland-salim-patel-adhan-group",
+        "published_date": "2026-12-20"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 1,
+      "answer": "STUDENT",
+      "clue": "Young adult mixing music during university years",
+      "topic": "entertainment",
+      "source": {
+        "title": "The gift that changed me: the DJ decks that redefined my student years",
+        "url": "https://www.theguardian.com/music/2026/dec/20/the-gift-that-changed-me-the-dj-decks-that-redefined-my-student-years",
+        "published_date": "2026-12-20"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 3,
+      "answer": "DECKS",
+      "clue": "Student turntable equipment received as a Christmas present",
+      "topic": "entertainment",
+      "source": {
+        "title": "The gift that changed me: the DJ decks that redefined my student years",
+        "url": "https://www.theguardian.com/music/2026/dec/20/the-gift-that-changed-me-the-dj-decks-that-redefined-my-student-years",
+        "published_date": "2026-12-20"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 5,
+      "answer": "KARAOKE",
+      "clue": "Singing entertainment activity performed with backing tracks",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘The song I want at my funeral? I’ll make my mind up on the day’: Shakin’ Stevens’ honest playlist",
+        "url": "https://www.theguardian.com/music/2026/dec/20/shakin-stevens-honest-playlist-interview-ray-charles-rolling-stones-dylan",
+        "published_date": "2026-12-20"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "BATTERY",
+      "clue": "Fading household power source used as a metaphor",
+      "topic": "sports",
+      "source": {
+        "title": "Stranger things: welcome to the upside down where Arsenal stumble and Maguire is majestic",
+        "url": "https://www.theguardian.com/football/2026/dec/20/mikel-arteta-mauricio-pochettino-arsenal-manchester-united-premier-league",
+        "published_date": "2026-12-20"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "CIRCUIT",
+      "clue": "Professional tour that young darts players join",
+      "topic": "sports",
+      "source": {
+        "title": "Beau Greaves produces electric comeback to steal Luke Littler’s thunder",
+        "url": "https://www.theguardian.com/sport/2026/dec/20/beau-greaves-gabriel-clemens-luke-littler-pdc-world-championship-darts",
+        "published_date": "2026-12-20"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "TICKETS",
+      "clue": "Paris Métro items being replaced by digital alternatives",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Paris Métro tickets and a homage to Sartre",
+        "url": "https://www.theguardian.com/world/2026/dec/20/paris-metro-tickets-and-a-homage-to-sartre",
+        "published_date": "2026-12-20"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "RANDAL"
+        },
+        {
+          "word": "7A",
+          "guess": "PDCMAIN"
+        },
+        {
+          "word": "4D",
+          "guess": "VINYL"
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 0
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "8A",
+          "guess": "TICKETS"
+        },
+        {
+          "word": "2D",
+          "guess": "NASEEM"
+        },
+        {
+          "word": "4D",
+          "guess": "DDJIN"
+        },
+        {
+          "word": "5D",
+          "guess": "KARAOKE"
+        },
+        {
+          "word": "7A",
+          "guess": "BERTRUN"
+        },
+        {
+          "word": "6D",
+          "guess": "BATTERY"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": "STUDENT"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "8A",
+          "guess": "TICKETS"
+        },
+        {
+          "word": "3D",
+          "guess": "STUDENT"
+        },
+        {
+          "word": "7A",
+          "guess": "DEVELOP"
+        },
+        {
+          "word": "4D",
+          "guess": "DECKS"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": "KARAOKE"
+        },
+        {
+          "word": "2D",
+          "guess": "ADHANS"
+        },
+        {
+          "word": "6D",
+          "guess": "BATTERY"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ],
+  "player_model": "gemini-3.5-flash-lite",
+  "player_sha256": "801a1aaae432f533bd554b074d86c338de7e5535ee0467f5b25a21674ece6620",
+  "build_info": {
+    "policy_version": "v0",
+    "crossings": 7,
+    "name_count": 0,
+    "common_count": 8,
+    "topic_quota_target": {
+      "sports": 3,
+      "entertainment": 3,
+      "current_affairs": 2
+    },
+    "topic_quota_achieved": {
+      "sports": 3,
+      "entertainment": 3,
+      "current_affairs": 2
+    },
+    "difficulty_mix_target": {
+      "easy": 3,
+      "medium": 2,
+      "news_only": 3
+    },
+    "difficulty_mix_achieved": {
+      "easy": 3,
+      "medium": 2,
+      "news_only": 3
+    },
+    "candidate_difficulty_labels": {
+      "easy": 22,
+      "medium": 9,
+      "news_only": 21
+    },
+    "relaxations": [],
+    "word_meta": {
+      "1A": {
+        "label": "medium",
+        "word_type": "common",
+        "answer_in_headline": false,
+        "directness": 3
+      },
+      "2D": {
+        "label": "news_only",
+        "word_type": "common",
+        "answer_in_headline": true,
+        "directness": 3
+      },
+      "3D": {
+        "label": "medium",
+        "word_type": "common",
+        "answer_in_headline": true,
+        "directness": 3
+      },
+      "4D": {
+        "label": "news_only",
+        "word_type": "common",
+        "answer_in_headline": true,
+        "directness": 3
+      },
+      "5D": {
+        "label": "easy",
+        "word_type": "common",
+        "answer_in_headline": false,
+        "directness": 3
+      },
+      "6D": {
+        "label": "easy",
+        "word_type": "common",
+        "answer_in_headline": false,
+        "directness": 3
+      },
+      "7A": {
+        "label": "news_only",
+        "word_type": "common",
+        "answer_in_headline": false,
+        "directness": 3
+      },
+      "8A": {
+        "label": "easy",
+        "word_type": "common",
+        "answer_in_headline": true,
+        "directness": 3
+      }
+    },
+    "stats": {
+      "raw_by_topic": {
+        "sports": 20,
+        "entertainment": 20,
+        "current_affairs": 20
+      },
+      "code_valid_by_topic": {
+        "sports": 18,
+        "entertainment": 18,
+        "current_affairs": 16
+      },
+      "final_by_topic": {
+        "sports": 18,
+        "entertainment": 18,
+        "current_affairs": 16
+      },
+      "common_by_topic": {
+        "sports": 12,
+        "entertainment": 14,
+        "current_affairs": 11
+      },
+      "names_by_topic": {
+        "sports": 6,
+        "entertainment": 4,
+        "current_affairs": 5
+      },
+      "raw_count": 60,
+      "code_rejected": 8,
+      "code_rejection_reasons": {
+        "invalid_format_or_length": 2,
+        "not_whole_word_in_article": 4,
+        "duplicate_answer": 2
+      },
+      "editor_rejected": 0,
+      "editor_rejection_reasons": {},
+      "rejection_examples": [
+        {
+          "answer": "APPRENTICE",
+          "topic": "sports",
+          "stage": "code",
+          "reason": "invalid_format_or_length",
+          "clue": "Young rider nurtured by Luca Cumani"
+        },
+        {
+          "answer": "OBLIGATION",
+          "topic": "sports",
+          "stage": "code",
+          "reason": "invalid_format_or_length",
+          "clue": "Conditional requirement to make a transfer permanent"
+        },
+        {
+          "answer": "AVATAR",
+          "topic": "entertainment",
+          "stage": "code",
+          "reason": "not_whole_word_in_article",
+          "clue": "Digital character body inhabited by teenage gamers"
+        },
+        {
+          "answer": "VILLAGE",
+          "topic": "entertainment",
+          "stage": "code",
+          "reason": "not_whole_word_in_article",
+          "clue": "Small residential community depicted in a holiday film"
+        },
+        {
+          "answer": "BATTERY",
+          "topic": "current_affairs",
+          "stage": "code",
+          "reason": "duplicate_answer",
+          "clue": "Electric car component facing charging limits over fire fears"
+        },
+        {
+          "answer": "BRIDGE",
+          "topic": "current_affairs",
+          "stage": "code",
+          "reason": "duplicate_answer",
+          "clue": "Crossing linking annexed Crimea to Russia attacked by Ukraine"
+        },
+        {
+          "answer": "RECALL",
+          "topic": "current_affairs",
+          "stage": "code",
+          "reason": "not_whole_word_in_article",
+          "clue": "Voluntary manufacturer action for certain electric car models"
+        },
+        {
+          "answer": "STORES",
+          "topic": "current_affairs",
+          "stage": "code",
+          "reason": "not_whole_word_in_article",
+          "clue": "Retail locations facing empty shelves during supply chain disruptions"
+        }
+      ],
+      "final_count": 52,
+      "difficulty_labels": {
+        "easy": 22,
+        "medium": 9,
+        "news_only": 21
+      },
+      "headline_answers": 18
+    }
+  }
+}

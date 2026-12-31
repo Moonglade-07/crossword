@@ -1,0 +1,401 @@
+{
+  "round": 3,
+  "date": "2026-12-22",
+  "played_policy_version": "v2",
+  "base_policy_version": "v2",
+  "next_policy_version": "v3",
+  "next_policy_path": "D:\\TEST PROJECTS\\crossword\\policies\\v3.json",
+  "rolled_back_to_best": false,
+  "regression_note": null,
+  "metrics": {
+    "per_persona": {
+      "sports_fan": {
+        "words_solved": 3,
+        "gave_up": true,
+        "distance": 2
+      },
+      "entertainment_fan": {
+        "words_solved": 7,
+        "gave_up": false,
+        "distance": 1
+      },
+      "current_affairs_fan": {
+        "words_solved": 6,
+        "gave_up": false,
+        "distance": 0
+      }
+    },
+    "loss": 3
+  },
+  "word_table": [
+    {
+      "id": "1A",
+      "answer_length": 7,
+      "topic": "sports",
+      "label": "easy",
+      "word_type": "common",
+      "source_location": "body",
+      "directness": 5,
+      "clue": "Athlete competing on two wheels in races and trials",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "failed_by": [],
+      "not_attempted_by": [],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": 1,
+          "crossing_letters_shown": "0/7 (_______)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "entertainment_fan": {
+          "attempt_position": 7,
+          "crossing_letters_shown": "0/7 (_______)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "current_affairs_fan": {
+          "attempt_position": 4,
+          "crossing_letters_shown": "0/7 (_______)",
+          "outcome": "solved",
+          "wrong_guess": null
+        }
+      }
+    },
+    {
+      "id": "2D",
+      "answer_length": 7,
+      "topic": "sports",
+      "label": "easy",
+      "word_type": "common",
+      "source_location": "body",
+      "directness": 5,
+      "clue": "Physical endurance needed to run hard throughout a match",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "failed_by": [],
+      "not_attempted_by": [],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": 3,
+          "crossing_letters_shown": "1/7 (S______)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "entertainment_fan": {
+          "attempt_position": 8,
+          "crossing_letters_shown": "3/7 (S__M__A)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "current_affairs_fan": {
+          "attempt_position": 6,
+          "crossing_letters_shown": "2/7 (S__M___)",
+          "outcome": "solved",
+          "wrong_guess": null
+        }
+      }
+    },
+    {
+      "id": "3D",
+      "answer_length": 8,
+      "topic": "current_affairs",
+      "label": "news_only",
+      "word_type": "common",
+      "source_location": "body",
+      "directness": 3,
+      "clue": "Tech worker who might use automated tools instead of writing raw code",
+      "solved_by": [],
+      "failed_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "not_attempted_by": [],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": 5,
+          "crossing_letters_shown": "0/8 (________)",
+          "outcome": "failed",
+          "wrong_guess": "PROMPTER"
+        },
+        "entertainment_fan": {
+          "attempt_position": 5,
+          "crossing_letters_shown": "1/8 (_____E__)",
+          "outcome": "failed",
+          "wrong_guess": "PROGRAMMER"
+        },
+        "current_affairs_fan": {
+          "attempt_position": 5,
+          "crossing_letters_shown": "0/8 (________)",
+          "outcome": "failed",
+          "wrong_guess": "PROMPTER"
+        }
+      }
+    },
+    {
+      "id": "4D",
+      "answer_length": 5,
+      "topic": "entertainment",
+      "label": "news_only",
+      "word_type": "common",
+      "source_location": "body",
+      "directness": 3,
+      "clue": "Medium used by director James Cameron to share a tribute",
+      "solved_by": [
+        "entertainment_fan"
+      ],
+      "failed_by": [
+        "sports_fan",
+        "current_affairs_fan"
+      ],
+      "not_attempted_by": [],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": 4,
+          "crossing_letters_shown": "0/5 (_____)",
+          "outcome": "failed",
+          "wrong_guess": "FILMS"
+        },
+        "entertainment_fan": {
+          "attempt_position": 3,
+          "crossing_letters_shown": "1/5 (_M___)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "current_affairs_fan": {
+          "attempt_position": 1,
+          "crossing_letters_shown": "0/5 (_____)",
+          "outcome": "failed",
+          "wrong_guess": "VIDEO"
+        }
+      }
+    },
+    {
+      "id": "5D",
+      "answer_length": 7,
+      "topic": "entertainment",
+      "label": "medium",
+      "word_type": "common",
+      "source_location": "body",
+      "directness": 3,
+      "clue": "Sport played by Pandora while Adrian fails to notice",
+      "solved_by": [
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "failed_by": [
+        "sports_fan"
+      ],
+      "not_attempted_by": [],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": 6,
+          "crossing_letters_shown": "1/7 (______L)",
+          "outcome": "failed",
+          "wrong_guess": "PINGPONG"
+        },
+        "entertainment_fan": {
+          "attempt_position": 6,
+          "crossing_letters_shown": "3/7 (_E__A_L)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "current_affairs_fan": {
+          "attempt_position": 3,
+          "crossing_letters_shown": "1/7 (_E_____)",
+          "outcome": "solved",
+          "wrong_guess": null
+        }
+      }
+    },
+    {
+      "id": "6A",
+      "answer_length": 6,
+      "topic": "current_affairs",
+      "label": "news_only",
+      "word_type": "common",
+      "source_location": "headline",
+      "directness": 3,
+      "clue": "Hartlepool exhibition venue threatened with closure in council cost cuts",
+      "solved_by": [
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "failed_by": [],
+      "not_attempted_by": [
+        "sports_fan"
+      ],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": null,
+          "crossing_letters_shown": null,
+          "outcome": "not_attempted",
+          "wrong_guess": null
+        },
+        "entertainment_fan": {
+          "attempt_position": 1,
+          "crossing_letters_shown": "0/6 (______)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "current_affairs_fan": {
+          "attempt_position": 2,
+          "crossing_letters_shown": "0/6 (______)",
+          "outcome": "solved",
+          "wrong_guess": null
+        }
+      }
+    },
+    {
+      "id": "7A",
+      "answer_length": 6,
+      "topic": "entertainment",
+      "label": "easy",
+      "word_type": "common",
+      "source_location": "body",
+      "directness": 3,
+      "clue": "Festive procession down Newport Beach mentioned in the review",
+      "solved_by": [
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "failed_by": [],
+      "not_attempted_by": [
+        "sports_fan"
+      ],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": null,
+          "crossing_letters_shown": null,
+          "outcome": "not_attempted",
+          "wrong_guess": null
+        },
+        "entertainment_fan": {
+          "attempt_position": 2,
+          "crossing_letters_shown": "0/6 (______)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "current_affairs_fan": {
+          "attempt_position": 7,
+          "crossing_letters_shown": "2/6 (_A_A__)",
+          "outcome": "solved",
+          "wrong_guess": null
+        }
+      }
+    },
+    {
+      "id": "8A",
+      "answer_length": 6,
+      "topic": "sports",
+      "label": "easy",
+      "word_type": "common",
+      "source_location": "headline",
+      "directness": 5,
+      "clue": "Prizes awarded to top athletes for championship victories",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "failed_by": [],
+      "not_attempted_by": [],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": 2,
+          "crossing_letters_shown": "0/6 (______)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "entertainment_fan": {
+          "attempt_position": 4,
+          "crossing_letters_shown": "0/6 (______)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "current_affairs_fan": {
+          "attempt_position": 8,
+          "crossing_letters_shown": "1/6 (____L_)",
+          "outcome": "solved",
+          "wrong_guess": null
+        }
+      }
+    }
+  ],
+  "diagnosis": "Sports fan underperformed with 3 solves due to high difficulty on news_only/headline items and giving up early. Entertainment fan is slightly above target at 7 solves, while current_affairs fan is on target at 6.",
+  "applied_changes": [
+    {
+      "field": "difficulty_mix",
+      "before": {
+        "easy": 3,
+        "medium": 2,
+        "news_only": 3
+      },
+      "after": {
+        "easy": 4,
+        "medium": 2,
+        "news_only": 2
+      },
+      "reason": "Increase easy answers to help the struggling sports fan reach the target of 5 solves.",
+      "predicted_effect": {
+        "sports_fan": "up",
+        "entertainment_fan": "same",
+        "current_affairs_fan": "same",
+        "summary": "Sports fan solves more easy clues and reaches the target range."
+      }
+    }
+  ],
+  "skipped_notes": [],
+  "policy_diff": {
+    "difficulty_mix": {
+      "from": {
+        "easy": 3,
+        "medium": 2,
+        "news_only": 3
+      },
+      "to": {
+        "easy": 4,
+        "medium": 2,
+        "news_only": 2
+      }
+    }
+  },
+  "predicted_effect": {
+    "sports_fan": "up",
+    "entertainment_fan": "same",
+    "current_affairs_fan": "same",
+    "summary": "Sports fan improves to target solve count, others remain stable."
+  },
+  "next_policy": {
+    "version": "v3",
+    "topic_quota": {
+      "sports": 3,
+      "entertainment": 3,
+      "current_affairs": 2
+    },
+    "difficulty_mix": {
+      "easy": 4,
+      "medium": 2,
+      "news_only": 2
+    },
+    "headline_answer_count": 2,
+    "clue_directness": {
+      "sports": 5,
+      "entertainment": 3,
+      "current_affairs": 3
+    },
+    "preferred_length_range": [
+      4,
+      8
+    ],
+    "clue_rules": [],
+    "parent_version": "v2"
+  }
+}

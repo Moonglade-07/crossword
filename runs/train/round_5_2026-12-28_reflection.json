@@ -1,0 +1,400 @@
+{
+  "round": 5,
+  "date": "2026-12-28",
+  "played_policy_version": "v4",
+  "base_policy_version": "v4",
+  "next_policy_version": "v5",
+  "next_policy_path": "D:\\TEST PROJECTS\\crossword\\policies\\v5.json",
+  "rolled_back_to_best": false,
+  "regression_note": null,
+  "metrics": {
+    "per_persona": {
+      "sports_fan": {
+        "words_solved": 6,
+        "gave_up": false,
+        "distance": 0
+      },
+      "entertainment_fan": {
+        "words_solved": 4,
+        "gave_up": false,
+        "distance": 1
+      },
+      "current_affairs_fan": {
+        "words_solved": 5,
+        "gave_up": false,
+        "distance": 0
+      }
+    },
+    "loss": 1
+  },
+  "word_table": [
+    {
+      "id": "1A",
+      "answer_length": 7,
+      "topic": "sports",
+      "label": "news_only",
+      "word_type": "name",
+      "source_location": "headline",
+      "directness": 5,
+      "clue": "Managerial candidate who previously kept two Premier League clubs up",
+      "solved_by": [
+        "sports_fan"
+      ],
+      "failed_by": [
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "not_attempted_by": [],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": 1,
+          "crossing_letters_shown": "0/7 (_______)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "entertainment_fan": {
+          "attempt_position": 4,
+          "crossing_letters_shown": "0/7 (_______)",
+          "outcome": "failed",
+          "wrong_guess": ""
+        },
+        "current_affairs_fan": {
+          "attempt_position": 2,
+          "crossing_letters_shown": "0/7 (_______)",
+          "outcome": "failed",
+          "wrong_guess": "CORBERAN"
+        }
+      }
+    },
+    {
+      "id": "2D",
+      "answer_length": 8,
+      "topic": "current_affairs",
+      "label": "news_only",
+      "word_type": "common",
+      "source_location": "body",
+      "directness": 4,
+      "clue": "Budget store chain facing potential administration and threatening thousands of jobs",
+      "solved_by": [
+        "sports_fan"
+      ],
+      "failed_by": [
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "not_attempted_by": [],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": 2,
+          "crossing_letters_shown": "1/8 (R_______)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "entertainment_fan": {
+          "attempt_position": 2,
+          "crossing_letters_shown": "0/8 (________)",
+          "outcome": "failed",
+          "wrong_guess": "POUNDSTR"
+        },
+        "current_affairs_fan": {
+          "attempt_position": 1,
+          "crossing_letters_shown": "0/8 (________)",
+          "outcome": "failed",
+          "wrong_guess": "POUNDSTR"
+        }
+      }
+    },
+    {
+      "id": "3D",
+      "answer_length": 7,
+      "topic": "entertainment",
+      "label": "easy",
+      "word_type": "name",
+      "source_location": "body",
+      "directness": 3,
+      "clue": "Author Graham whose Poldark novels inspired a 1970s serialisation",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "failed_by": [],
+      "not_attempted_by": [],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": 5,
+          "crossing_letters_shown": "0/7 (_______)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "entertainment_fan": {
+          "attempt_position": 3,
+          "crossing_letters_shown": "0/7 (_______)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "current_affairs_fan": {
+          "attempt_position": 5,
+          "crossing_letters_shown": "0/7 (_______)",
+          "outcome": "solved",
+          "wrong_guess": null
+        }
+      }
+    },
+    {
+      "id": "4D",
+      "answer_length": 4,
+      "topic": "current_affairs",
+      "label": "easy",
+      "word_type": "common",
+      "source_location": "body",
+      "directness": 4,
+      "clue": "Government borrowing levels highlighted by international financial institutions as historically high",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "failed_by": [],
+      "not_attempted_by": [],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": 7,
+          "crossing_letters_shown": "0/4 (____)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "entertainment_fan": {
+          "attempt_position": 7,
+          "crossing_letters_shown": "1/4 (___T)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "current_affairs_fan": {
+          "attempt_position": 4,
+          "crossing_letters_shown": "0/4 (____)",
+          "outcome": "solved",
+          "wrong_guess": null
+        }
+      }
+    },
+    {
+      "id": "5D",
+      "answer_length": 7,
+      "topic": "sports",
+      "label": "easy",
+      "word_type": "common",
+      "source_location": "body",
+      "directness": 5,
+      "clue": "Marathon batting stint that ended in emotional exhaustion for a century-maker",
+      "solved_by": [],
+      "failed_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "not_attempted_by": [],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": 6,
+          "crossing_letters_shown": "1/7 (____N__)",
+          "outcome": "failed",
+          "wrong_guess": "BEDINGH"
+        },
+        "entertainment_fan": {
+          "attempt_position": 8,
+          "crossing_letters_shown": "2/7 (__N_N__)",
+          "outcome": "failed",
+          "wrong_guess": "TENNIS"
+        },
+        "current_affairs_fan": {
+          "attempt_position": 8,
+          "crossing_letters_shown": "2/7 (__N_N__)",
+          "outcome": "failed",
+          "wrong_guess": "BEDINGHAM"
+        }
+      }
+    },
+    {
+      "id": "6D",
+      "answer_length": 5,
+      "topic": "entertainment",
+      "label": "easy",
+      "word_type": "common",
+      "source_location": "body",
+      "directness": 3,
+      "clue": "Kiki is a young one tasked with figuring out her power",
+      "solved_by": [
+        "current_affairs_fan"
+      ],
+      "failed_by": [
+        "sports_fan",
+        "entertainment_fan"
+      ],
+      "not_attempted_by": [],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": 4,
+          "crossing_letters_shown": "1/5 (___C_)",
+          "outcome": "failed",
+          "wrong_guess": "ANIME"
+        },
+        "entertainment_fan": {
+          "attempt_position": 1,
+          "crossing_letters_shown": "0/5 (_____)",
+          "outcome": "failed",
+          "wrong_guess": "KIKIS"
+        },
+        "current_affairs_fan": {
+          "attempt_position": 3,
+          "crossing_letters_shown": "0/5 (_____)",
+          "outcome": "solved",
+          "wrong_guess": null
+        }
+      }
+    },
+    {
+      "id": "7A",
+      "answer_length": 9,
+      "topic": "entertainment",
+      "label": "news_only",
+      "word_type": "common",
+      "source_location": "body",
+      "directness": 3,
+      "clue": "Marine professional Angela Ziltener studying wild Red Sea mammals",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "failed_by": [],
+      "not_attempted_by": [],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": 8,
+          "crossing_letters_shown": "3/9 (S_____I_T)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "entertainment_fan": {
+          "attempt_position": 6,
+          "crossing_letters_shown": "1/9 (S________)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "current_affairs_fan": {
+          "attempt_position": 6,
+          "crossing_letters_shown": "3/9 (S_I_____T)",
+          "outcome": "solved",
+          "wrong_guess": null
+        }
+      }
+    },
+    {
+      "id": "8A",
+      "answer_length": 6,
+      "topic": "current_affairs",
+      "label": "medium",
+      "word_type": "common",
+      "source_location": "headline",
+      "directness": 4,
+      "clue": "Life-threatening illness targeted by specialized pharmaceutical early access drug schemes",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "failed_by": [],
+      "not_attempted_by": [],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": 3,
+          "crossing_letters_shown": "1/6 (____E_)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "entertainment_fan": {
+          "attempt_position": 5,
+          "crossing_letters_shown": "0/6 (______)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "current_affairs_fan": {
+          "attempt_position": 7,
+          "crossing_letters_shown": "1/6 (C_____)",
+          "outcome": "solved",
+          "wrong_guess": null
+        }
+      }
+    }
+  ],
+  "diagnosis": "Entertainment fan underperformed at 4/8 solved due to slightly high clue difficulty on their entertainment items. Sports and current affairs met targets.",
+  "applied_changes": [
+    {
+      "field": "clue_directness",
+      "before": {
+        "sports": 5,
+        "entertainment": 3,
+        "current_affairs": 4
+      },
+      "after": {
+        "sports": 5,
+        "entertainment": 4,
+        "current_affairs": 4
+      },
+      "reason": "Increase entertainment directness slightly from 3 to 4 to help entertainment fan reach the target of 5 solved.",
+      "predicted_effect": {
+        "sports_fan": "same",
+        "entertainment_fan": "up",
+        "current_affairs_fan": "same",
+        "summary": "Improves entertainment fan score to 5."
+      }
+    }
+  ],
+  "skipped_notes": [],
+  "policy_diff": {
+    "clue_directness": {
+      "from": {
+        "sports": 5,
+        "entertainment": 3,
+        "current_affairs": 4
+      },
+      "to": {
+        "sports": 5,
+        "entertainment": 4,
+        "current_affairs": 4
+      }
+    }
+  },
+  "predicted_effect": {
+    "sports_fan": "same",
+    "entertainment_fan": "up",
+    "current_affairs_fan": "same",
+    "summary": "All personas should now fall within the 5-6 solved target range."
+  },
+  "next_policy": {
+    "version": "v5",
+    "topic_quota": {
+      "sports": 3,
+      "entertainment": 3,
+      "current_affairs": 2
+    },
+    "difficulty_mix": {
+      "easy": 3,
+      "medium": 2,
+      "news_only": 3
+    },
+    "headline_answer_count": 2,
+    "clue_directness": {
+      "sports": 5,
+      "entertainment": 4,
+      "current_affairs": 4
+    },
+    "preferred_length_range": [
+      4,
+      8
+    ],
+    "clue_rules": [],
+    "parent_version": "v4"
+  }
+}

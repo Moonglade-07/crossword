@@ -1,0 +1,403 @@
+{
+  "round": 1,
+  "date": "2026-12-20",
+  "played_policy_version": "v0",
+  "base_policy_version": "v0",
+  "next_policy_version": "v1",
+  "next_policy_path": "D:\\TEST PROJECTS\\crossword\\policies\\v1.json",
+  "rolled_back_to_best": false,
+  "regression_note": null,
+  "metrics": {
+    "per_persona": {
+      "sports_fan": {
+        "words_solved": 0,
+        "gave_up": true,
+        "distance": 5
+      },
+      "entertainment_fan": {
+        "words_solved": 4,
+        "gave_up": false,
+        "distance": 1
+      },
+      "current_affairs_fan": {
+        "words_solved": 5,
+        "gave_up": false,
+        "distance": 0
+      }
+    },
+    "loss": 6
+  },
+  "word_table": [
+    {
+      "id": "1A",
+      "answer_length": 6,
+      "topic": "sports",
+      "label": "medium",
+      "word_type": "common",
+      "source_location": "body",
+      "directness": 3,
+      "clue": "Ominous knee problem for a buzzing scrum-half",
+      "solved_by": [],
+      "failed_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "not_attempted_by": [],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": 1,
+          "crossing_letters_shown": "0/6 (______)",
+          "outcome": "failed",
+          "wrong_guess": "RANDAL"
+        },
+        "entertainment_fan": {
+          "attempt_position": 7,
+          "crossing_letters_shown": "0/6 (______)",
+          "outcome": "failed",
+          "wrong_guess": ""
+        },
+        "current_affairs_fan": {
+          "attempt_position": 5,
+          "crossing_letters_shown": "0/6 (______)",
+          "outcome": "failed",
+          "wrong_guess": ""
+        }
+      }
+    },
+    {
+      "id": "2D",
+      "answer_length": 6,
+      "topic": "current_affairs",
+      "label": "news_only",
+      "word_type": "common",
+      "source_location": "headline",
+      "directness": 3,
+      "clue": "Salim Patel acquisition saving the Poundland retail chain",
+      "solved_by": [],
+      "failed_by": [
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "not_attempted_by": [
+        "sports_fan"
+      ],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": null,
+          "crossing_letters_shown": null,
+          "outcome": "not_attempted",
+          "wrong_guess": null
+        },
+        "entertainment_fan": {
+          "attempt_position": 2,
+          "crossing_letters_shown": "0/6 (______)",
+          "outcome": "failed",
+          "wrong_guess": "NASEEM"
+        },
+        "current_affairs_fan": {
+          "attempt_position": 7,
+          "crossing_letters_shown": "0/6 (______)",
+          "outcome": "failed",
+          "wrong_guess": "ADHANS"
+        }
+      }
+    },
+    {
+      "id": "3D",
+      "answer_length": 7,
+      "topic": "entertainment",
+      "label": "medium",
+      "word_type": "common",
+      "source_location": "headline",
+      "directness": 3,
+      "clue": "Young adult mixing music during university years",
+      "solved_by": [
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "failed_by": [],
+      "not_attempted_by": [
+        "sports_fan"
+      ],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": null,
+          "crossing_letters_shown": null,
+          "outcome": "not_attempted",
+          "wrong_guess": null
+        },
+        "entertainment_fan": {
+          "attempt_position": 8,
+          "crossing_letters_shown": "1/7 (______T)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "current_affairs_fan": {
+          "attempt_position": 2,
+          "crossing_letters_shown": "1/7 (______T)",
+          "outcome": "solved",
+          "wrong_guess": null
+        }
+      }
+    },
+    {
+      "id": "4D",
+      "answer_length": 5,
+      "topic": "entertainment",
+      "label": "news_only",
+      "word_type": "common",
+      "source_location": "headline",
+      "directness": 3,
+      "clue": "Student turntable equipment received as a Christmas present",
+      "solved_by": [
+        "current_affairs_fan"
+      ],
+      "failed_by": [
+        "sports_fan",
+        "entertainment_fan"
+      ],
+      "not_attempted_by": [],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": 3,
+          "crossing_letters_shown": "0/5 (_____)",
+          "outcome": "failed",
+          "wrong_guess": "VINYL"
+        },
+        "entertainment_fan": {
+          "attempt_position": 3,
+          "crossing_letters_shown": "0/5 (_____)",
+          "outcome": "failed",
+          "wrong_guess": "DDJIN"
+        },
+        "current_affairs_fan": {
+          "attempt_position": 4,
+          "crossing_letters_shown": "0/5 (_____)",
+          "outcome": "solved",
+          "wrong_guess": null
+        }
+      }
+    },
+    {
+      "id": "5D",
+      "answer_length": 7,
+      "topic": "entertainment",
+      "label": "easy",
+      "word_type": "common",
+      "source_location": "body",
+      "directness": 3,
+      "clue": "Singing entertainment activity performed with backing tracks",
+      "solved_by": [
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "failed_by": [],
+      "not_attempted_by": [
+        "sports_fan"
+      ],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": null,
+          "crossing_letters_shown": null,
+          "outcome": "not_attempted",
+          "wrong_guess": null
+        },
+        "entertainment_fan": {
+          "attempt_position": 4,
+          "crossing_letters_shown": "1/7 (______E)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "current_affairs_fan": {
+          "attempt_position": 6,
+          "crossing_letters_shown": "1/7 (______E)",
+          "outcome": "solved",
+          "wrong_guess": null
+        }
+      }
+    },
+    {
+      "id": "6D",
+      "answer_length": 7,
+      "topic": "sports",
+      "label": "easy",
+      "word_type": "common",
+      "source_location": "body",
+      "directness": 3,
+      "clue": "Fading household power source used as a metaphor",
+      "solved_by": [
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "failed_by": [],
+      "not_attempted_by": [
+        "sports_fan"
+      ],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": null,
+          "crossing_letters_shown": null,
+          "outcome": "not_attempted",
+          "wrong_guess": null
+        },
+        "entertainment_fan": {
+          "attempt_position": 6,
+          "crossing_letters_shown": "0/7 (_______)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "current_affairs_fan": {
+          "attempt_position": 8,
+          "crossing_letters_shown": "0/7 (_______)",
+          "outcome": "solved",
+          "wrong_guess": null
+        }
+      }
+    },
+    {
+      "id": "7A",
+      "answer_length": 7,
+      "topic": "sports",
+      "label": "news_only",
+      "word_type": "common",
+      "source_location": "body",
+      "directness": 3,
+      "clue": "Professional tour that young darts players join",
+      "solved_by": [],
+      "failed_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "not_attempted_by": [],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": 2,
+          "crossing_letters_shown": "0/7 (_______)",
+          "outcome": "failed",
+          "wrong_guess": "PDCMAIN"
+        },
+        "entertainment_fan": {
+          "attempt_position": 5,
+          "crossing_letters_shown": "1/7 (__R____)",
+          "outcome": "failed",
+          "wrong_guess": "BERTRUN"
+        },
+        "current_affairs_fan": {
+          "attempt_position": 3,
+          "crossing_letters_shown": "0/7 (_______)",
+          "outcome": "failed",
+          "wrong_guess": "DEVELOP"
+        }
+      }
+    },
+    {
+      "id": "8A",
+      "answer_length": 7,
+      "topic": "current_affairs",
+      "label": "easy",
+      "word_type": "common",
+      "source_location": "headline",
+      "directness": 3,
+      "clue": "Paris Métro items being replaced by digital alternatives",
+      "solved_by": [
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "failed_by": [],
+      "not_attempted_by": [
+        "sports_fan"
+      ],
+      "per_persona": {
+        "sports_fan": {
+          "attempt_position": null,
+          "crossing_letters_shown": null,
+          "outcome": "not_attempted",
+          "wrong_guess": null
+        },
+        "entertainment_fan": {
+          "attempt_position": 1,
+          "crossing_letters_shown": "0/7 (_______)",
+          "outcome": "solved",
+          "wrong_guess": null
+        },
+        "current_affairs_fan": {
+          "attempt_position": 1,
+          "crossing_letters_shown": "0/7 (_______)",
+          "outcome": "solved",
+          "wrong_guess": null
+        }
+      }
+    }
+  ],
+  "diagnosis": "Sports fan completely failed (0/8) due to excessive difficulty and zero solved words, while entertainment and current affairs performed decently (4 and 5 solved). Sports directness needs to increase to help the sports fan.",
+  "applied_changes": [
+    {
+      "field": "clue_directness",
+      "before": {
+        "sports": 3,
+        "entertainment": 3,
+        "current_affairs": 3
+      },
+      "after": {
+        "sports": 4,
+        "entertainment": 3,
+        "current_affairs": 3
+      },
+      "reason": "Increase sports clue directness to make sports clues more accessible and help the struggling sports fan solve words.",
+      "predicted_effect": {
+        "sports_fan": "up",
+        "entertainment_fan": "same",
+        "current_affairs_fan": "same",
+        "summary": "Improves sports persona performance without disrupting others."
+      }
+    }
+  ],
+  "skipped_notes": [],
+  "policy_diff": {
+    "clue_directness": {
+      "from": {
+        "sports": 3,
+        "entertainment": 3,
+        "current_affairs": 3
+      },
+      "to": {
+        "sports": 4,
+        "entertainment": 3,
+        "current_affairs": 3
+      }
+    }
+  },
+  "predicted_effect": {
+    "sports_fan": "up",
+    "entertainment_fan": "same",
+    "current_affairs_fan": "same",
+    "summary": "Sports fan gets closer to the target range of 5-6 solved words."
+  },
+  "next_policy": {
+    "version": "v1",
+    "topic_quota": {
+      "sports": 3,
+      "entertainment": 3,
+      "current_affairs": 2
+    },
+    "difficulty_mix": {
+      "easy": 3,
+      "medium": 2,
+      "news_only": 3
+    },
+    "headline_answer_count": 2,
+    "clue_directness": {
+      "sports": 4,
+      "entertainment": 3,
+      "current_affairs": 3
+    },
+    "preferred_length_range": [
+      4,
+      8
+    ],
+    "clue_rules": [],
+    "parent_version": "v0"
+  }
+}

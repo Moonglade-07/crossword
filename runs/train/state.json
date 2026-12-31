@@ -1,0 +1,7 @@
+{
+  "completed_rounds": 5,
+  "best_round": 5,
+  "best_loss": 1,
+  "best_policy_version": "v4",
+  "last_produced_version": "v5"
+}
