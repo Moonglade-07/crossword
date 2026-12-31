@@ -164,8 +164,8 @@ def _cand_diff(cand: dict[str, Any]) -> str:
     return label if label in DIFFICULTY_LABELS else "medium"
 
 
-def _mix_swaps(diff_counts: dict[str, int], target_mix: dict[str, int]) -> int:
-    return sum(max(0, diff_counts.get(lbl, 0) - target_mix.get(lbl, 0)) for lbl in DIFFICULTY_LABELS)
+def _count_swaps(counts: dict[str, int], target: dict[str, int], keys: tuple[str, ...]) -> int:
+    return sum(max(0, counts.get(k, 0) - target.get(k, 0)) for k in keys)
 
 
 def _quota_feasible(
@@ -179,6 +179,8 @@ def _quota_feasible(
     min_per_topic: int,
     min_headline_answers: int,
     max_names: int | None,
+    target_topics: dict[str, int] | None,
+    max_topic_swaps: int | None,
     target_mix: dict[str, int] | None,
     max_mix_swaps: int | None,
 ) -> bool:
@@ -194,11 +196,16 @@ def _quota_feasible(
     if needed_headline > remaining_slots:
         return False
 
+    topic_overshoot = 0
+    if target_topics is not None and max_topic_swaps is not None:
+        topic_overshoot = _count_swaps(topic_counts, target_topics, TOPICS)
+        if topic_overshoot > max_topic_swaps:
+            return False
+
+    mix_overshoot = 0
     if target_mix is not None and max_mix_swaps is not None:
-        current_overshoot = sum(
-            max(0, diff_counts.get(lbl, 0) - target_mix.get(lbl, 0)) for lbl in DIFFICULTY_LABELS
-        )
-        if current_overshoot > max_mix_swaps:
+        mix_overshoot = _count_swaps(diff_counts, target_mix, DIFFICULTY_LABELS)
+        if mix_overshoot > max_mix_swaps:
             return False
 
     avail_by_topic: dict[str, int] = {t: 0 for t in TOPICS}
@@ -231,24 +238,37 @@ def _quota_feasible(
     if needed_headline > avail_headline:
         return False
 
+    if target_topics is not None and max_topic_swaps is not None:
+        topic_deficit = sum(
+            max(0, target_topics[t] - (topic_counts.get(t, 0) + avail_by_topic[t]))
+            for t in TOPICS
+        )
+        if max(topic_overshoot, topic_deficit) > max_topic_swaps:
+            return False
+
     if target_mix is not None and max_mix_swaps is not None:
-        forced_deficit = sum(
-            max(0, target_mix.get(lbl, 0) - (diff_counts.get(lbl, 0) + avail_by_diff[lbl]))
+        mix_deficit = sum(
+            max(0, target_mix[lbl] - (diff_counts.get(lbl, 0) + avail_by_diff[lbl]))
             for lbl in DIFFICULTY_LABELS
         )
-        if max(current_overshoot, forced_deficit) > max_mix_swaps:
+        if max(mix_overshoot, mix_deficit) > max_mix_swaps:
             return False
 
     return True
 
 
-def _normalize_mix(difficulty_mix: dict[str, int] | None) -> dict[str, int] | None:
-    if difficulty_mix is None:
+def _normalize_target_dict(
+    raw: dict[str, int] | None,
+    keys: tuple[str, ...],
+    min_val: int,
+    name: str,
+) -> dict[str, int] | None:
+    if raw is None:
         return None
-    norm = {lbl: int(difficulty_mix.get(lbl, 0)) for lbl in DIFFICULTY_LABELS}
-    if any(v < 0 for v in norm.values()) or sum(norm.values()) != TARGET_WORDS:
+    norm = {k: int(raw.get(k, 0)) for k in keys}
+    if any(v < min_val for v in norm.values()) or sum(norm.values()) != TARGET_WORDS:
         raise ValueError(
-            f"difficulty_mix must have non-negative counts summing to {TARGET_WORDS}, got {difficulty_mix}"
+            f"{name} must have values >= {min_val} summing to {TARGET_WORDS}, got {raw}"
         )
     return norm
 
@@ -256,23 +276,27 @@ def _normalize_mix(difficulty_mix: dict[str, int] | None) -> dict[str, int] | No
 def _build_quota_levels(
     min_per_topic: int,
     min_headline_answers: int,
+    target_topics: dict[str, int] | None,
     target_mix: dict[str, int] | None,
     *,
     relax_topic_quota: bool = False,
-) -> list[tuple[int, int, int | None, str | None]]:
-    """Build ordered (min_per_topic, min_headline_answers, max_mix_swaps, relaxation_note) levels.
-
-    Relaxes difficulty mix by the smallest step (1 swap at a time). Never relaxes max_names.
-    """
-    levels: list[tuple[int, int, int | None, str | None]] = []
+) -> list[tuple[int, int, int | None, int | None, str | None]]:
+    """Build ordered (min_per_topic, min_headline, max_topic_swaps, max_mix_swaps, note) levels."""
+    levels: list[tuple[int, int, int | None, int | None, str | None]] = []
+    t_cap = 0 if target_topics is not None else None
+    t_relaxed = TARGET_WORDS if target_topics is not None else None
 
     if target_mix is None:
-        levels.append((min_per_topic, min_headline_answers, None, None))
+        levels.append((min_per_topic, min_headline_answers, t_cap, None, None))
+        if t_cap is not None:
+            levels.append((min_per_topic, min_headline_answers, 1, None, "Relaxed topic_quota by 1 word"))
+            levels.append((min_per_topic, min_headline_answers, t_relaxed, None, "Relaxed topic_quota to >=2 per topic"))
         if min_headline_answers > 1:
             levels.append(
                 (
                     min_per_topic,
                     min_headline_answers - 1,
+                    t_relaxed,
                     None,
                     f"Relaxed headline-answer quota from {min_headline_answers} to {min_headline_answers - 1}",
                 )
@@ -282,29 +306,43 @@ def _build_quota_levels(
                 (
                     min_per_topic,
                     0,
+                    t_relaxed,
                     None,
                     f"Relaxed headline-answer quota from {min_headline_answers} to 0",
                 )
             )
     else:
-        # Strict target mix first, then smallest difficulty-mix relaxations (swaps=1, 2, ...),
-        # relaxing headline-answer quota only if needed before wider difficulty steps.
-        levels.append((min_per_topic, min_headline_answers, 0, None))
+        # Strictest target first (0 topic swaps, 0 mix swaps), then small steps.
+        levels.append((min_per_topic, min_headline_answers, t_cap, 0, None))
+        if t_cap is not None:
+            levels.append((min_per_topic, min_headline_answers, 1, 0, "Relaxed topic_quota by 1 word"))
         for swaps in range(1, TARGET_WORDS + 1):
             levels.append(
                 (
                     min_per_topic,
                     min_headline_answers,
+                    t_cap,
                     swaps,
                     f"Relaxed difficulty mix by {swaps} word(s) from {target_mix}",
                 )
             )
+            if t_cap is not None:
+                levels.append(
+                    (
+                        min_per_topic,
+                        min_headline_answers,
+                        t_relaxed,
+                        swaps,
+                        f"Relaxed topic_quota to >=2 per topic and difficulty mix by {swaps} word(s)",
+                    )
+                )
             if swaps == 1 and min_headline_answers > 0:
                 for h_min in range(min_headline_answers - 1, -1, -1):
                     levels.append(
                         (
                             min_per_topic,
                             h_min,
+                            t_relaxed,
                             1,
                             f"Relaxed difficulty mix by 1 word and headline-answer quota from {min_headline_answers} to {h_min}",
                         )
@@ -314,8 +352,9 @@ def _build_quota_levels(
                 (
                     min_per_topic,
                     0,
+                    t_relaxed,
                     TARGET_WORDS,
-                    f"Relaxed difficulty mix completely and headline-answer quota from {min_headline_answers} to 0",
+                    f"Relaxed difficulty mix and headline-answer quota from {min_headline_answers} to 0",
                 )
             )
 
@@ -327,6 +366,7 @@ def _build_quota_levels(
                 (
                     min_per_topic - 1,
                     hl_target,
+                    t_relaxed,
                     mix_cap,
                     f"Relaxed topic quota from {min_per_topic} to {min_per_topic - 1} per topic",
                 )
@@ -336,6 +376,7 @@ def _build_quota_levels(
                     (
                         min_per_topic - 1,
                         0,
+                        t_relaxed,
                         mix_cap,
                         f"Relaxed topic quota from {min_per_topic} to {min_per_topic - 1} per topic and headline-answer quota to 0",
                     )
@@ -345,24 +386,27 @@ def _build_quota_levels(
                 (
                     0,
                     0,
+                    t_relaxed,
                     mix_cap,
                     "Relaxed topic quota and headline-answer quota to 0",
                 )
             )
 
-    deduped: list[tuple[int, int, int | None, str | None]] = []
-    seen: set[tuple[int, int, int | None]] = set()
-    for t_min, h_min, swaps, note in levels:
-        key = (t_min, h_min, swaps)
+    deduped: list[tuple[int, int, int | None, int | None, str | None]] = []
+    seen: set[tuple[int, int, int | None, int | None]] = set()
+    for t_min, h_min, t_swaps, m_swaps, note in levels:
+        key = (t_min, h_min, t_swaps, m_swaps)
         if key not in seen:
             seen.add(key)
-            deduped.append((t_min, h_min, swaps, note))
+            deduped.append((t_min, h_min, t_swaps, m_swaps, note))
     return deduped
 
 
-def _length_score(length: int) -> float:
-    if 4 <= length <= 8:
-        return 1.5 + (0.5 if 4 <= length <= 7 else 0.0)
+def _length_score(length: int, preferred_range: tuple[int, int]) -> float:
+    lo, hi = preferred_range
+    if lo <= length <= hi:
+        mid = (lo + hi) / 2.0
+        return 2.0 + max(0.0, 0.5 - 0.1 * abs(length - mid))
     return 0.0
 
 
@@ -372,15 +416,18 @@ def _solve_for_quota(
     min_per_topic: int,
     min_headline_answers: int,
     max_names: int | None,
+    target_topics: dict[str, int] | None,
+    max_topic_swaps: int | None,
     target_mix: dict[str, int] | None,
     max_mix_swaps: int | None,
+    preferred_range: tuple[int, int],
     rng: random.Random,
     deadline: float,
     restarts: int = 120,
     max_nodes_per_restart: int = 450,
 ) -> tuple[list[str], list[_Placement], int] | None:
     n_cands = len(candidates)
-    best_solution: tuple[list[str], list[_Placement], int, tuple[int, int, int]] | None = None
+    best_solution: tuple[list[str], list[_Placement], int, tuple[int, int, int, int]] | None = None
     first_solution_restart: int | None = None
     effective_deadline = deadline
 
@@ -401,7 +448,7 @@ def _solve_for_quota(
                     if dist > 4.5:
                         continue
                     score = (
-                        _length_score(w_len)
+                        _length_score(w_len, preferred_range)
                         + common_bonus
                         + mix_bonus
                         - 0.35 * dist
@@ -465,7 +512,10 @@ def _solve_for_quota(
                     return
                 if hl_count < min_headline_answers:
                     return
-                swaps_used = _mix_swaps(diff_counts, target_mix) if target_mix is not None else 0
+                t_swaps = _count_swaps(topic_counts, target_topics, TOPICS) if target_topics is not None else 0
+                if target_topics is not None and max_topic_swaps is not None and t_swaps > max_topic_swaps:
+                    return
+                swaps_used = _count_swaps(diff_counts, target_mix, DIFFICULTY_LABELS) if target_mix is not None else 0
                 if target_mix is not None and max_mix_swaps is not None and swaps_used > max_mix_swaps:
                     return
                 grid_rows = ["".join(row) for row in board]
@@ -484,9 +534,18 @@ def _solve_for_quota(
                     if target_mix is not None
                     else 0
                 )
+                in_pref_len = sum(
+                    1
+                    for p in placed
+                    if preferred_range[0] <= len(candidates[p.cand_idx]["answer"]) <= preferred_range[1]
+                )
                 found_in_restart = True
-                # Rank: smallest difficulty deviation first, then crossings and common words.
-                rank_key = (-swaps_used, -endpoint_dev, total_crossings * 10 + common_count * 4)
+                rank_key = (
+                    -swaps_used,
+                    -t_swaps,
+                    -endpoint_dev,
+                    total_crossings * 10 + common_count * 4 + in_pref_len * 3,
+                )
                 if best_solution is None or rank_key > best_solution[3]:
                     best_solution = (grid_rows, list(placed), total_crossings, rank_key)
                 if first_solution_restart is None:
@@ -505,6 +564,8 @@ def _solve_for_quota(
                 min_per_topic,
                 min_headline_answers,
                 max_names,
+                target_topics,
+                max_topic_swaps,
                 target_mix,
                 max_mix_swaps,
             ):
@@ -530,6 +591,13 @@ def _solve_for_quota(
                         is_name = _is_name_cand(candidates[idx])
                         if max_names is not None and is_name and name_count >= max_names:
                             continue
+                        topic = candidates[idx]["topic"]
+                        if (
+                            target_topics is not None
+                            and max_topic_swaps == 0
+                            and topic_counts.get(topic, 0) >= target_topics.get(topic, 0)
+                        ):
+                            continue
                         lbl = _cand_diff(candidates[idx])
                         if (
                             target_mix is not None
@@ -553,8 +621,8 @@ def _solve_for_quota(
                             if crossings is None or crossings < 1:
                                 continue
 
-                            topic = candidates[idx]["topic"]
-                            topic_deficit = max(0, min_per_topic - topic_counts.get(topic, 0))
+                            topic_target = target_topics[topic] if target_topics is not None else min_per_topic
+                            topic_deficit = max(0, topic_target - topic_counts.get(topic, 0))
                             diff_deficit = (
                                 max(0, target_mix[lbl] - diff_counts[lbl])
                                 if target_mix is not None
@@ -572,7 +640,7 @@ def _solve_for_quota(
                                 + diff_deficit * 4.0
                                 + topic_deficit * 3.5
                                 + hl_deficit * 2.5
-                                + _length_score(len(word))
+                                + _length_score(len(word), preferred_range)
                                 + rng.random() * 0.7
                             )
                             scored_moves.append(
@@ -691,7 +759,9 @@ def build_grid(
     min_per_topic: int = 2,
     min_headline_answers: int = 2,
     max_names: int | None = 3,
+    topic_quota: dict[str, int] | None = None,
     difficulty_mix: dict[str, int] | None = DEFAULT_DIFFICULTY_MIX,
+    preferred_length_range: tuple[int, int] | list[int] = (4, 8),
     relax_topic_quota: bool = False,
     seed: int = 42,
     time_limit: float = 15.0,
@@ -702,7 +772,10 @@ def build_grid(
             f"Need at least {TARGET_WORDS} candidates to build grid, got {len(candidates)}."
         )
 
-    target_mix = _normalize_mix(difficulty_mix)
+    target_topics = _normalize_target_dict(topic_quota, TOPICS, min_per_topic, "topic_quota")
+    target_mix = _normalize_target_dict(difficulty_mix, DIFFICULTY_LABELS, 0, "difficulty_mix")
+    pref_range = (int(preferred_length_range[0]), int(preferred_length_range[1]))
+
     ordered_cands = sorted(candidates, key=lambda c: (c["answer"], c["topic"]))
     letter_positions: list[dict[str, list[int]]] = []
     for cand in ordered_cands:
@@ -723,12 +796,18 @@ def build_grid(
     levels = _build_quota_levels(
         min_per_topic,
         min_headline_answers,
+        target_topics,
         target_mix,
         relax_topic_quota=relax_topic_quota,
     )
     overall_start = time.monotonic()
 
-    def _level_possible(t_min: int, h_min: int, max_swaps: int | None) -> bool:
+    def _level_possible(
+        t_min: int,
+        h_min: int,
+        t_swaps: int | None,
+        m_swaps: int | None,
+    ) -> bool:
         if any(pool_topics.get(t, 0) < t_min for t in TOPICS) or pool_headlines < h_min:
             return False
         if max_names is not None:
@@ -736,24 +815,30 @@ def build_grid(
             required_names_for_topics = sum(max(0, t_min - non_name_by_topic.get(t, 0)) for t in TOPICS)
             if required_names_for_topics > max_names:
                 return False
-        if target_mix is not None and max_swaps is not None:
+        if target_topics is not None and t_swaps is not None:
+            topic_deficit = sum(
+                max(0, target_topics[t] - pool_topics.get(t, 0))
+                for t in TOPICS
+            )
+            if topic_deficit > t_swaps:
+                return False
+        if target_mix is not None and m_swaps is not None:
             forced_deficit = sum(
                 max(0, target_mix[lbl] - pool_diff.get(lbl, 0))
                 for lbl in DIFFICULTY_LABELS
             )
-            if forced_deficit > max_swaps:
+            if forced_deficit > m_swaps:
                 return False
         return True
 
     feasible_levels = [
-        (idx, lvl) for idx, lvl in enumerate(levels) if _level_possible(lvl[0], lvl[1], lvl[2])
+        (idx, lvl) for idx, lvl in enumerate(levels) if _level_possible(lvl[0], lvl[1], lvl[2], lvl[3])
     ]
     feasible_total = max(1, len(feasible_levels))
     feasible_seen = 0
-    tried_notes: list[str] = []
 
-    for idx, (t_min, h_min, max_swaps, note) in enumerate(levels):
-        if not _level_possible(t_min, h_min, max_swaps):
+    for idx, (t_min, h_min, t_swaps, m_swaps, note) in enumerate(levels):
+        if not _level_possible(t_min, h_min, t_swaps, m_swaps):
             continue
 
         remaining_time = max(0.5, time_limit - (time.monotonic() - overall_start))
@@ -772,8 +857,11 @@ def build_grid(
             min_per_topic=t_min,
             min_headline_answers=h_min,
             max_names=max_names,
+            target_topics=target_topics,
+            max_topic_swaps=t_swaps,
             target_mix=target_mix,
-            max_mix_swaps=max_swaps,
+            max_mix_swaps=m_swaps,
+            preferred_range=pref_range,
             rng=rng,
             deadline=level_deadline,
         )
@@ -781,14 +869,21 @@ def build_grid(
             grid_rows, placements, crossings = solved
             words = _format_words(grid_rows, placements, ordered_cands)
             name_count = sum(1 for p in placements if _is_name_cand(ordered_cands[p.cand_idx]))
+            achieved_topics_counter = Counter(ordered_cands[p.cand_idx]["topic"] for p in placements)
+            achieved_topics = {t: achieved_topics_counter.get(t, 0) for t in TOPICS}
             achieved_mix_counter = Counter(_cand_diff(ordered_cands[p.cand_idx]) for p in placements)
             achieved_mix = {lbl: achieved_mix_counter.get(lbl, 0) for lbl in DIFFICULTY_LABELS}
 
             relaxations: list[str] = []
-            if target_mix is not None and achieved_mix != target_mix:
-                swaps_used = _mix_swaps(achieved_mix, target_mix)
+            if target_topics is not None and achieved_topics != target_topics:
+                swaps_t = _count_swaps(achieved_topics, target_topics, TOPICS)
                 relaxations.append(
-                    f"Relaxed difficulty mix by {swaps_used} word(s) from {target_mix} to {achieved_mix}"
+                    f"Relaxed topic quota by {swaps_t} word(s) from {target_topics} to {achieved_topics}"
+                )
+            if target_mix is not None and achieved_mix != target_mix:
+                swaps_m = _count_swaps(achieved_mix, target_mix, DIFFICULTY_LABELS)
+                relaxations.append(
+                    f"Relaxed difficulty mix by {swaps_m} word(s) from {target_mix} to {achieved_mix}"
                 )
             if h_min < min_headline_answers:
                 relaxations.append(
@@ -807,12 +902,12 @@ def build_grid(
                 "crossings": crossings,
                 "name_count": name_count,
                 "common_count": TARGET_WORDS - name_count,
+                "topic_quota_target": target_topics,
+                "topic_quota_achieved": achieved_topics,
                 "difficulty_mix_target": target_mix,
                 "difficulty_mix_achieved": achieved_mix,
                 "relaxations": relaxations,
             }
-        if note is not None:
-            tried_notes.append(note)
 
     raise GridBuildError(
         "Failed to find an 8-word connected 9x9 crossword layout respecting topic and name quotas."

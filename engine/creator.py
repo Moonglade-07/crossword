@@ -9,7 +9,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
-from engine import config, control, llm, news
+from engine import config, control, llm, news, policy as policy_mod
 
 CANDIDATES_PER_TOPIC = 20
 TOPICS = ("sports", "entertainment", "current_affairs")
@@ -464,11 +464,28 @@ def _infer_body_proper_name(answer_upper: str, body: str, llm_word_type: str) ->
     return "common"
 
 
+_DIRECTNESS_GUIDANCE: dict[int, str] = {
+    1: "Clue directness = 1/5 (INDIRECT): Use clever, lateral, or conceptual crossword definitions without obvious keywords from the story sentence.",
+    2: "Clue directness = 2/5 (MODERATELY INDIRECT): Paraphrase conceptually rather than lifting wording from the article.",
+    3: "Clue directness = 3/5 (BALANCED): Standard crisp crossword clues tying definition to the news.",
+    4: "Clue directness = 4/5 (DIRECT): Use clear, straightforward descriptive phrasing closely tied to the story's concrete details.",
+    5: "Clue directness = 5/5 (NEAR PARAPHRASE): Make clues very clear and accessible, closely paraphrasing the article's description while never leaking the answer or its forms.",
+}
+
+
 def _build_topic_generation_prompt(
     topic: str,
     topic_articles: dict[str, dict[str, str]],
     exclude_answers: set[str] | None = None,
+    *,
+    policy: policy_mod.Policy | None = None,
 ) -> str:
+    pol = policy or policy_mod.default_v0_policy()
+    directness = int(pol.clue_directness.get(topic, 3))
+    min_len, max_len = pol.preferred_length_range
+    headline_target = int(pol.headline_answer_count)
+    clue_rules = list(pol.clue_rules)
+
     article_blocks = [
         f"[ID: {aid}]\nHEADLINE: {art['headline']}\nBODY: {art['body']}"
         for aid, art in topic_articles.items()
@@ -481,6 +498,20 @@ def _build_topic_generation_prompt(
             + ".\n"
         )
 
+    length_pref = f"{min_len}-{max_len}"
+    extra_directives: list[str] = []
+    if directness != 3:
+        extra_directives.append(_DIRECTNESS_GUIDANCE.get(directness, _DIRECTNESS_GUIDANCE[3]))
+    if headline_target > 2:
+        extra_directives.append(
+            f"HEADLINE EMPHASIS: Include at least {min(12, max(6, headline_target * 2))} candidates whose exact answer appears in an article HEADLINE."
+        )
+    if clue_rules:
+        extra_directives.append(
+            "ADDITIONAL CLUE RULES:\n" + "\n".join(f"- {rule}" for rule in clue_rules)
+        )
+    extra_block = ("\n" + "\n".join(extra_directives) + "\n") if extra_directives else ""
+
     return (
         f"You are writing entries for a high-quality 9x9 daily news crossword puzzle.\n"
         f"Using ONLY the '{topic}' articles below, propose {CANDIDATES_PER_TOPIC} crossword "
@@ -491,7 +522,7 @@ def _build_topic_generation_prompt(
         "At least 14 of the 20 candidates should have word_type='common'.\n"
         "2. At most 4-6 candidates may have word_type='name', and ONLY for widely known people or "
         "well-known places (never obscure local names, minor reporters, or unknown individuals).\n"
-        "3. answer: A-Z uppercase ONLY, 3-9 letters, STRONGLY PREFER 4-8 letters. Must be ONE single "
+        f"3. answer: A-Z uppercase ONLY, 3-9 letters, STRONGLY PREFER {length_pref} letters. Must be ONE single "
         "word or surname (NO joined phrases like HOUSELORDS, NO acronyms like BBC/NHS/UEFA/CEO).\n"
         "4. The exact answer MUST appear as a standalone whole word in the cited article's HEADLINE or BODY.\n\n"
         "CLUE QUALITY RULES (VERY IMPORTANT):\n"
@@ -505,6 +536,7 @@ def _build_topic_generation_prompt(
         "or dependent on another clue/article.\n"
         "8. NEVER include the answer, any substring of it, or any inflected/root form of it in the clue.\n"
         "9. All 20 answers in your list must be unique.\n"
+        f"{extra_block}"
         f"{exclude_clause}\n"
         f"{topic.upper()} ARTICLES:\n\n"
         + "\n\n---\n\n".join(article_blocks)
@@ -655,8 +687,10 @@ def generate_candidates(
     *,
     batch_index: int = 0,
     exclude_answers: set[str] | None = None,
+    policy: policy_mod.Policy | None = None,
 ) -> dict[str, Any]:
-    """Generate per-topic candidates (20 each), validate in code, and run strict editor review."""
+    """Generate per-topic candidates (20 each), validate in code, edit, and control-label."""
+    pol = policy_mod.normalize_policy(policy) if policy is not None else policy_mod.default_v0_policy()
     if articles is None:
         articles = news.load_news(date_str)
     if not articles:
@@ -690,6 +724,7 @@ def generate_candidates(
             topic,
             topic_articles,
             exclude_answers=seen_answers if batch_index > 0 else None,
+            policy=pol,
         )
         suffix = f"-b{batch_index}" if batch_index > 0 else ""
         resp = llm.generate_json(
@@ -788,6 +823,7 @@ def generate_candidates(
             final_cand["word_type"] = eff_word_type
             final_cand["fairness"] = fairness
             final_cand["enjoyment"] = enjoyment
+            final_cand["directness"] = int(pol.clue_directness.get(cand["topic"], 3))
             final_candidates.append(final_cand)
 
     final_candidates = control.label_candidates(
