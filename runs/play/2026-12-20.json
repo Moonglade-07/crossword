@@ -1,0 +1,256 @@
+{
+  "puzzle_id": "build-2026-12-20",
+  "news_date": "2026-12-20",
+  "grid": [
+    "##TARIFFS",
+    "#B####U#T",
+    "#U####N#U",
+    "TRUMP#E#N",
+    "#T##R#R#T",
+    "HOSPITAL#",
+    "#N##S#L##",
+    "####O####",
+    "TRAINER##"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 3,
+      "answer": "TARIFFS",
+      "clue": "Donald Trump measures creating headwinds for carmakers",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Thousands of Jaguar owners face EV charging limit over battery fire fears",
+        "url": "https://www.theguardian.com/business/2026/dec/20/jaguar-i-pace-ev-car-owners-charging-limit-battery-fire-risk",
+        "published_date": "2026-12-20"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "FUNERAL",
+      "clue": "Solemn ceremony discussed in a musical interview",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘The song I want at my funeral? I’ll make my mind up on the day’: Shakin’ Stevens’ honest playlist",
+        "url": "https://www.theguardian.com/music/2026/dec/20/shakin-stevens-honest-playlist-interview-ray-charles-rolling-stones-dylan",
+        "published_date": "2026-12-20"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "STUNT",
+      "clue": "Daring performance feat performed over the Thames",
+      "topic": "entertainment",
+      "source": {
+        "title": "Dynamo vs Houdini review – these magic tricks are so implausible that they’re just annoying",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/20/dynamo-vs-houdini-review-steven-frayne",
+        "published_date": "2026-12-20"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 2,
+      "col": 2,
+      "answer": "BURTON",
+      "clue": "Welsh actor who co-starred in Anne of the Thousand Days",
+      "topic": "entertainment",
+      "source": {
+        "title": "Geneviève Bujold obituary",
+        "url": "https://www.theguardian.com/film/2026/dec/20/genevieve-bujold-obituary",
+        "published_date": "2026-12-20"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "TRUMP",
+      "clue": "US leader whose announced trade measures worry car manufacturers",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Thousands of Jaguar owners face EV charging limit over battery fire fears",
+        "url": "https://www.theguardian.com/business/2026/dec/20/jaguar-i-pace-ev-car-owners-charging-limit-battery-fire-risk",
+        "published_date": "2026-12-20"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 4,
+      "col": 5,
+      "answer": "PRISON",
+      "clue": "High-security facility featured in a breakout escape stunt",
+      "topic": "entertainment",
+      "source": {
+        "title": "Dynamo vs Houdini review – these magic tricks are so implausible that they’re just annoying",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/20/dynamo-vs-houdini-review-steven-frayne",
+        "published_date": "2026-12-20"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "HOSPITAL",
+      "clue": "Medical facility visited for neck injury tests",
+      "topic": "sports",
+      "source": {
+        "title": "Everton’s Hikaru Kitagawa out of hospital after neck injury scare in WSL",
+        "url": "https://www.theguardian.com/football/2026/dec/20/everton-manchester-city-tottenham-united-arsenal-wsl",
+        "published_date": "2026-12-20"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "TRAINER",
+      "clue": "Equine professional who prepared over 2,000 winners",
+      "topic": "sports",
+      "source": {
+        "title": "Luca Cumani obituary",
+        "url": "https://www.theguardian.com/sport/2026/dec/20/luca-cumani-obituary",
+        "published_date": "2026-12-20"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "7A",
+          "guess": "HOSPITAL"
+        },
+        {
+          "word": "8A",
+          "guess": "CUMANIS"
+        },
+        {
+          "word": "4D",
+          "guess": "BUJOLD"
+        },
+        {
+          "word": "5A",
+          "guess": "TRUMP"
+        },
+        {
+          "word": "6D",
+          "guess": "PRISON"
+        },
+        {
+          "word": "3D",
+          "guess": "BIGBEN"
+        },
+        {
+          "word": "1A",
+          "guess": "TARRIFS"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 3
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "4D",
+          "guess": "BUJOLD"
+        },
+        {
+          "word": "5A",
+          "guess": "TRUMP"
+        },
+        {
+          "word": "6D",
+          "guess": "PRISON"
+        },
+        {
+          "word": "7A",
+          "guess": "HOSPITAL"
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": "REQUIEM"
+        },
+        {
+          "word": "1A",
+          "guess": "TARIFFS"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "5A",
+          "guess": "TRUMP"
+        },
+        {
+          "word": "7A",
+          "guess": "KITAGAWA"
+        },
+        {
+          "word": "1A",
+          "guess": "TARIFFS"
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": "BUJOLD"
+        },
+        {
+          "word": "2D",
+          "guess": "FUNERAL"
+        },
+        {
+          "word": "6D",
+          "guess": "PRISON"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    }
+  ],
+  "player_model": "gemini-3.5-flash-lite",
+  "player_sha256": "c2cc62827ee9291dbb0664517dddeb436f25cecbe070dfb61bcd33f5d9c38ec9",
+  "build_info": {
+    "crossings": 8,
+    "name_count": 2,
+    "common_count": 6,
+    "relaxations": []
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "puzzle_id": "build-2026-12-22",
+  "news_date": "2026-12-22",
+  "grid": [
+    "TREASURY#",
+    "O#M######",
+    "T#A#####R",
+    "T#I#A#G#E",
+    "E#L#C#U#F",
+    "N##STRIKE",
+    "H###I#T#R",
+    "A###N#A#E",
+    "MANAGER#E"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "TREASURY",
+      "clue": "Government department warned about billions added to public liabilities",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Tough new rules for water firms could blow £4bn hole in public finances, No 10 told",
+        "url": "https://www.theguardian.com/business/2026/dec/22/tough-new-rules-for-water-firms-could-blow-4bn-hole-in-public-finances-no-10-told",
+        "published_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "TOTTENHAM",
+      "clue": "Premier League club managed by Roberto De Zerbi",
+      "topic": "sports",
+      "source": {
+        "title": "‘I prefer to lose than be dishonest’: De Zerbi claims Spurs will not play-act for penalties",
+        "url": "https://www.theguardian.com/football/2026/dec/22/roberto-de-zerbi-spurs-not-play-act-penalties",
+        "published_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 3,
+      "answer": "EMAIL",
+      "clue": "Medium used by director James Cameron to share a tribute",
+      "topic": "entertainment",
+      "source": {
+        "title": "James Cameron, Ben Stiller and more pay tribute to Lance Henriksen: ‘He always inspired me’",
+        "url": "https://www.theguardian.com/film/2026/dec/22/lance-henriksen-tributes-james-cameron-ben-stiller",
+        "published_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "REFEREE",
+      "clue": "Match official whose decisions frustrated De Zerbi",
+      "topic": "sports",
+      "source": {
+        "title": "‘I prefer to lose than be dishonest’: De Zerbi claims Spurs will not play-act for penalties",
+        "url": "https://www.theguardian.com/football/2026/dec/22/roberto-de-zerbi-spurs-not-play-act-penalties",
+        "published_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 4,
+      "col": 5,
+      "answer": "ACTING",
+      "clue": "Craft approached with absolute love by late star Lance",
+      "topic": "entertainment",
+      "source": {
+        "title": "James Cameron, Ben Stiller and more pay tribute to Lance Henriksen: ‘He always inspired me’",
+        "url": "https://www.theguardian.com/film/2026/dec/22/lance-henriksen-tributes-james-cameron-ben-stiller",
+        "published_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 4,
+      "col": 7,
+      "answer": "GUITAR",
+      "clue": "Fuzz-scorcher instrument played by Mary Halvorson on quartet album",
+      "topic": "entertainment",
+      "source": {
+        "title": "The 10 best jazz albums of 2026",
+        "url": "https://www.theguardian.com/music/2026/dec/22/the-10-best-jazz-albums-of-2026",
+        "published_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 6,
+      "col": 4,
+      "answer": "STRIKE",
+      "clue": "Military attack by America that eliminated three foreign citizens in Iraq",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Tehran vows ‘painful revenge’ after US strike kills three Iranians inside Iraq",
+        "url": "https://www.theguardian.com/world/2026/dec/22/iran-vows-painful-revenge-us-attack-iraq",
+        "published_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "MANAGER",
+      "clue": "Boss role sought by Anthony Barry",
+      "topic": "sports",
+      "source": {
+        "title": "England assistant Anthony Barry in talks to become Ipswich manager",
+        "url": "https://www.theguardian.com/football/2026/dec/22/ipswich-england-assistant-anthony-barry-new-manager",
+        "published_date": "2026-12-22"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "TOTTENHAM"
+        },
+        {
+          "word": "7A",
+          "guess": "BARRY"
+        },
+        {
+          "word": "3D",
+          "guess": "REFKAVANAGH"
+        },
+        {
+          "word": "1A",
+          "guess": "TREASURY"
+        },
+        {
+          "word": "2D",
+          "guess": "VIDEO"
+        },
+        {
+          "word": "6A",
+          "guess": "USSTRIKE"
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 2
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "7A",
+          "guess": "IPSWICH"
+        },
+        {
+          "word": "6A",
+          "guess": "AIRSTRIKE"
+        },
+        {
+          "word": "3D",
+          "guess": "COOPER"
+        },
+        {
+          "word": "2D",
+          "guess": "X"
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 0
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "6A",
+          "guess": "STRIKE"
+        },
+        {
+          "word": "7A",
+          "guess": "IPSWICH"
+        },
+        {
+          "word": "1A",
+          "guess": "TREASURY"
+        },
+        {
+          "word": "2D",
+          "guess": "XBOX"
+        },
+        {
+          "word": "4D",
+          "guess": "HENRIK"
+        },
+        {
+          "word": "1D",
+          "guess": "BRIGHTON"
+        },
+        {
+          "word": "3D",
+          "guess": "REFEREE"
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 3
+    }
+  ],
+  "player_model": "gemini-3.5-flash-lite",
+  "player_sha256": "c2cc62827ee9291dbb0664517dddeb436f25cecbe070dfb61bcd33f5d9c38ec9",
+  "build_info": {
+    "crossings": 8,
+    "name_count": 2,
+    "common_count": 6,
+    "relaxations": []
+  }
+}
