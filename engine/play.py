@@ -2,14 +2,16 @@
 
 from __future__ import annotations
 
+import re
 import unicodedata
 from typing import Any
 
 from engine import config, news, player
-from engine.player import PERSONA_LIMITS, PublicPuzzle, PublicWord
+from engine.player import PERSONA_LIMITS, PublicPuzzle, PublicWord, format_pattern_with_length
 
 GRID_SIZE = 9
 PERSONA_ORDER = ("sports_fan", "entertainment_fan", "current_affairs_fan")
+_ALPHA_UPPER_RE = re.compile(r"^[A-Z]+$")
 
 
 def to_public_puzzle(puzzle: dict[str, Any]) -> PublicPuzzle:
@@ -78,6 +80,20 @@ def _normalize_guess(raw_guess: str) -> str:
     return ascii_only.strip().upper()
 
 
+def _validate_guess_against_pattern(guess: str, pattern: str) -> str | None:
+    """Return an error reason if non-empty `guess` has wrong length or contradicts `pattern`."""
+    if not guess:
+        return None
+    if not _ALPHA_UPPER_RE.fullmatch(guess):
+        return f"guess {guess!r} must contain uppercase A-Z letters only"
+    if len(guess) != len(pattern):
+        return f"guess {guess!r} has {len(guess)} letters, expected {len(pattern)}"
+    for ch_g, ch_p in zip(guess, pattern):
+        if ch_p != "_" and ch_g != ch_p:
+            return f"guess {guess!r} contradicts known pattern {format_pattern_with_length(pattern, len(pattern))}"
+    return None
+
+
 def play_persona(
     puzzle: dict[str, Any],
     persona: str,
@@ -119,6 +135,7 @@ def play_persona(
             is_reask=False,
         )
         chosen_id = raw_word.strip().upper()
+        force_miss = False
 
         if chosen_id not in untried_set:
             reask_msg = (
@@ -140,17 +157,48 @@ def play_persona(
             if chosen_id2 in untried_set:
                 chosen_id = chosen_id2
                 guess = _normalize_guess(raw_guess2)
+                if _validate_guess_against_pattern(guess, patterns[chosen_id]) is not None:
+                    force_miss = True
             else:
                 chosen_id = untried_ids[0]
                 guess = ""
+                force_miss = True
         else:
             guess = _normalize_guess(raw_guess)
+            conflict = _validate_guess_against_pattern(guess, patterns[chosen_id])
+            if conflict is not None:
+                display_pat = format_pattern_with_length(patterns[chosen_id], len(patterns[chosen_id]))
+                reask_msg = (
+                    f"Your guess {guess!r} for word {chosen_id} is invalid ({conflict}). "
+                    f"Try word {chosen_id} again: match pattern {display_pat} with uppercase A-Z letters, "
+                    "or return '' if unsure."
+                )
+                raw_word2, raw_guess2 = player.choose_attempt(
+                    puzzle=public_puzzle,
+                    persona=persona,
+                    articles=player_articles,
+                    patterns=patterns,
+                    untried_ids=list(untried_ids),
+                    attempt_history=list(attempt_history),
+                    step_index=step_idx,
+                    is_reask=True,
+                    extra_instruction=reask_msg,
+                )
+                chosen_id2 = raw_word2.strip().upper()
+                guess2 = _normalize_guess(raw_guess2)
+                if chosen_id2 != chosen_id:
+                    guess = ""
+                    force_miss = True
+                else:
+                    guess = guess2
+                    if _validate_guess_against_pattern(guess, patterns[chosen_id]) is not None:
+                        force_miss = True
 
         untried_set.remove(chosen_id)
         untried_ids.remove(chosen_id)
 
         target_answer = answer_by_id[chosen_id]
-        is_right = (guess == target_answer)
+        is_right = (not force_miss) and (guess == target_answer)
         if is_right:
             solved.add(chosen_id)
             _reveal_word_on_board(word_by_id[chosen_id], target_answer, solved_board)

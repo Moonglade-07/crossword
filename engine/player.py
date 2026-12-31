@@ -64,8 +64,11 @@ class GuessDecision(BaseModel):
     """Structured single-attempt response from the player model."""
 
     word: str = Field(description="One untried word ID from the puzzle, such as 1A or 3D")
+    reasoning: str = Field(
+        description="One concise sentence explaining your deduction from the clue, pattern, and news"
+    )
     guess: str = Field(
-        description="Uppercase A-Z guess matching word length and known letters, or '' if unsure"
+        description="Uppercase A-Z guess of exact required length matching known letters, or '' if unsure"
     )
 
 
@@ -97,6 +100,11 @@ def _format_news_for_persona(persona: str, articles: list[dict[str, Any]]) -> st
     return "\n\n".join(parts)
 
 
+def format_pattern_with_length(pattern: str, length: int) -> str:
+    """Format a letter pattern like '_ _ T _ _ (5 letters)'."""
+    return f"{' '.join(pattern)} ({length} letters)"
+
+
 def build_attempt_prompt(
     puzzle: PublicPuzzle,
     persona: str,
@@ -117,10 +125,11 @@ def build_attempt_prompt(
     for word in puzzle.words:
         if word.id not in untried_set:
             continue
-        pattern = patterns.get(word.id, "_" * word.length)
+        raw_pattern = patterns.get(word.id, "_" * word.length)
+        display_pattern = format_pattern_with_length(raw_pattern, word.length)
         untried_lines.append(
             f"- {word.id} ({word.direction}, row {word.row}, col {word.col}, "
-            f"length {word.length}, pattern {pattern}): {word.clue}"
+            f"pattern: {display_pattern}): {word.clue}"
         )
 
     history_lines = [
@@ -136,15 +145,12 @@ def build_attempt_prompt(
     return (
         f"{PERSONA_DESCRIPTIONS[persona]}\n"
         f"You are playing a 9x9 news crossword for {puzzle.news_date}. "
-        f"You give up if you miss {limit} times in a row (each wrong or empty guess adds 1 miss; "
-        f"a right guess resets consecutive misses to 0).\n\n"
+        f"You give up after {limit} misses in a row.\n\n"
         "RULES:\n"
-        "1. Choose ONE untried word ID from UNTRIED CLUES below. Pick the clue you are most "
-        "confident you can solve first so its crossing letters help with the remaining words.\n"
-        "2. Your guess must be uppercase letters A-Z only (no spaces or punctuation), matching "
-        "the word's exact length and every already-revealed letter in its pattern.\n"
-        "3. Use the supplied text and everyday knowledge; return \"\" if unsure instead of inventing.\n"
-        "4. If no remaining clue looks solvable with confidence, choose any untried word ID and return \"\".\n"
+        "1. Start with the clue you are most confident about. Choose ONE untried word ID from UNTRIED CLUES.\n"
+        "2. Explain your reasoning in one sentence, then give your guess.\n"
+        "3. Your guess must be uppercase A-Z letters only, matching the exact length and any revealed letters in its pattern.\n"
+        "4. Use the supplied text and everyday knowledge; return \"\" if unsure instead of inventing.\n"
         f"{extra_block}\n"
         "PREVIOUS ATTEMPTS IN THIS PUZZLE:\n"
         f"{history_block}\n\n"
@@ -167,7 +173,7 @@ def choose_attempt(
     is_reask: bool = False,
     extra_instruction: str | None = None,
 ) -> tuple[str, str]:
-    """Make one stateless LLM call as `persona` to pick {word, guess}."""
+    """Make one stateless LLM call as `persona` to pick {word, reasoning, guess}."""
     prompt = build_attempt_prompt(
         puzzle=puzzle,
         persona=persona,
